@@ -41,9 +41,7 @@ def pending(target):
     if not base.is_dir() or not (base == ROOT or ROOT in base.parents):
         sys.exit(f"error: no such folder in the repository: {target}")
     todo, done, skipped, seen = [], 0, [], {}
-    # Visit 10-K8s before 04-K8s so identical copies count against 04-K8s.
-    notes = sorted(ROOT.rglob("*.md"),
-                   key=lambda p: (p.relative_to(ROOT).parts[0] == "04-K8s", str(p)))
+    notes = sorted(ROOT.rglob("*.md"))
     for note in notes:
         rel = note.relative_to(ROOT).as_posix()
         parts = note.relative_to(ROOT).parts

@@ -6,15 +6,15 @@ Guidance for Claude Code when working in this repository.
 
 Markdown notes that teach DevOps tools to students. There is no build, test suite or linter. The only application code is the mini project under `12-DevOps_Using_AI/Mini-Projects/`.
 
-`README.md` is the student-facing index. Update it when you add, rename or move a topic, and update the `README.md` inside `00-Linux/Topicwise-Notes`, `01-Git/TopicWise-Notes` or `AWS` when changing files there.
+`README.md` is the student-facing index. Update it when you add, rename or move a topic, and update the `README.md` inside `00-Linux/Topicwise-Notes`, `01-Git/TopicWise-Notes`, `04-K8s` or `AWS` when changing files there.
 
 ## Things the layout doesn't tell you
 
-- **Two Kubernetes folders.** `10-K8s` is the modular track and `04-K8s` is a flat set that overlaps it. The manual cluster, EKS and Minikube guides are byte-identical in both, and the ConfigMaps/Secrets/Vault notes are near-copies. Put new content in `10-K8s`. When fixing a duplicated file, fix both copies.
+- **Kubernetes is one flat folder.** `04-K8s` holds every lesson, numbered in study order; its `README.md` groups them into parts. The former `10-K8s` was merged into it. Some topics have two notes that overlap: 01 with 02 and 09, 14 with 15, 16 with 17, and 22 with 19 to 21. Carry corrections across.
 - **Linux and Git exist twice.** `00-Linux/01-Introduction.md` and `01-Git/01-Introduction.md` are the long source notes; the topic-wise folders reorganise them. The Linux lessons are complete; the Git lessons leave out hooks, submodules, bisect, internals and more. Carry corrections across. The Git interview questions and Git DevSecOps notes also appear in both places.
-- **Empty placeholders.** The AKS, GKE and Kind setup files in both K8s folders contain no content.
+- **Empty placeholders.** The AKS, GKE and Kind setup files in `04-K8s` contain no content.
 - **Numbering has gaps** (for example, no `06-` in the Git topic-wise notes). Don't renumber files to close them; links depend on the names.
-- **Misspelled names are the real paths**: `Miscelleneous`, `Miscellaneuous`, `Questionaire`, `Dyanmic`, `Inompleted`. Don't rename them unless asked.
+- **Misspelled names are the real paths**: `Miscelleneous`, `Questionaire`, `Dyanmic`, `Inompleted`. Don't rename them unless asked.
 - **`Topicwise-Notes` (Linux) and `TopicWise-Notes` (Git)** differ in case.
 - Many paths contain spaces, `&`, commas and parentheses. Quote them in the shell and percent-encode spaces and parentheses in Markdown links.
 - `Manuscript/` folders hold Hinglish video scripts for the notes beside them. `00-Linux/Topicwise-Notes/Manuscript/` has the original prompt and samples. All other notes are in English.

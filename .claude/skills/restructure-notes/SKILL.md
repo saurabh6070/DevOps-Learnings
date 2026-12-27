@@ -1,6 +1,6 @@
 ---
 name: restructure-notes
-description: "Reorganises a topic folder's notes into ordered topic-wise lessons without losing or rewording any line. Use when asked to restructure, reorganise, split, merge, renumber or rename notes, for example 03-Docker, 02-Ansible, AWS, or 04-K8s and 10-K8s. Shows a map for approval before moving anything."
+description: "Reorganises a topic folder's notes into ordered topic-wise lessons without losing or rewording any line. Use when asked to restructure, reorganise, split, merge, renumber or rename notes, for example 03-Docker, 02-Ansible, 04-K8s or AWS. Shows a map for approval before moving anything."
 ---
 
 # Restructure Notes
@@ -20,7 +20,7 @@ NN-Tool/
 └── Manuscript/            added later by create-manuscript
 ```
 
-Create only the parts that have content. Keep existing folder names, such as `TopicWise-Notes` in `01-Git`, and leave files that already fit where they are. Kubernetes and AWS already use module folders; keep those and tidy inside them.
+Create only the parts that have content. Keep existing folder names, such as `TopicWise-Notes` in `01-Git`, and leave files that already fit where they are. AWS already uses module folders; keep those and tidy inside them. `04-K8s` is one flat, numbered folder; keep it flat.
 
 ## 1. Map
 
@@ -53,7 +53,7 @@ Show the user a table of lessons with their sources, the files that will disappe
 7. Move existing manuscripts so they still sit beside their lesson, under the same name.
 8. Run the check again, then check that every relative link resolves.
 
-For identical copies, as in `04-K8s` and `10-K8s`, compare the files first. Drop a copy only if the approved map says so, then use `--moved --dedupe` and read the list it prints.
+For identical copies, compare the files first. Drop a copy only if the approved map says so, then use `--moved --dedupe` and read the list it prints.
 
 Never edit the check, or its options, to make a restructure pass.
 

@@ -10,7 +10,7 @@ Hands-on notes for students learning DevOps, from Linux basics to Kubernetes, AW
 | 2 | 🌿 Git | [Topic-wise notes](01-Git/TopicWise-Notes/README.md) | Everyday workflow, branching, undoing changes, rebase, Git security |
 | 3 | 🤖 Ansible | [Introduction](02-Ansible/01-Introduction.md) | Configuration management, playbooks, logging, dynamic inventory |
 | 4 | 🐳 Docker | [Introduction](03-Docker/01-Introduction.md) | Containers, common commands, networking, container security |
-| 5 | ☸️ Kubernetes | [Introduction](10-K8s/01-Kubernetes-Introduction/01-Introduction/01-Introduction.md) | Cluster setup, workloads, security, storage, networking, troubleshooting |
+| 5 | ☸️ Kubernetes | [Study order](04-K8s/README.md) | Cluster setup, workloads, security, storage, networking, troubleshooting |
 | 6 | 🏗️ Terraform | [IaC security](05-Terraform/02-DevSecOps-Guidelines.md) | Securing infrastructure as code (no Terraform basics yet) |
 | 7 | ☁️ AWS | [AWS overview](AWS/README.md) | Core services and architecture for Solution Architect preparation |
 | 8 | 🧠 DevOps using AI | [Day-by-day plan](12-DevOps_Using_AI/01-Introduction.md) | Prompting, local LLMs with Ollama, AI agents, AI in CI/CD, AIOps |
@@ -19,27 +19,29 @@ New to DevOps? Follow the table from top to bottom. Linux and Git come first bec
 
 ## ☸️ Kubernetes Modules
 
-[`10-K8s`](10-K8s) is the structured track, organised as modules:
+All Kubernetes notes are in [`04-K8s`](04-K8s/README.md), numbered in study order:
 
-1. [Introduction and installation](10-K8s/01-Kubernetes-Introduction)
-2. [Core object management](10-K8s/02-Core-Object-Management)
-3. [Pods and containers](10-K8s/03-Pods%20&%20Containers)
-4. [Workloads](10-K8s/04-Workloads)
-5. [Security and access control](10-K8s/05-Security%20&%20Access%20Control%20%28Authentication%20&%20Authorization%29)
-6. [Configuration and storage](10-K8s/06-Advanced%20Resource%20Configuration%20&%20Storage)
-7. [Resource management and scheduling](10-K8s/07-Resource%20Management%20&%20Advanced%20Placement%20Logic)
-8. [Networking and network policies](10-K8s/08-Cluster%20Networking%20&%20Security%20Policies)
-9. [Observability, maintenance and upgrades](10-K8s/09-Observability,%20Maintenance,%20&%20Cluster%20Upgrades)
-10. [Troubleshooting lab](10-K8s/10-Comprehensive%20Cluster%20Troubleshooting%20Lab)
-11. [Miscellaneous](10-K8s/11-Miscellaneuous): Helm, Istio, operators, HPA, Prometheus and Grafana, EFK/ELK, CKA commands
-
-[`04-K8s`](04-K8s) holds an alternative set of notes that overlaps with these modules, including a longer [architecture introduction](04-K8s/01-Introduction.md).
+1. [Foundations](04-K8s/01-Introduction.md) (lessons 01–02)
+2. [Set up a cluster](04-K8s/03-Setting-Minikube.md) (lessons 03–08)
+3. [Objects, Pods and workloads](04-K8s/09-Kubernetes-Objects-Management.md) (lessons 09–13)
+4. [Services](04-K8s/14-Networking.md) (lessons 14–15)
+5. [Configuration and secrets](04-K8s/16-ConfigMaps%2C%20Secrets%2C%20SecretManager%2C%20Vault.md) (lessons 16–17)
+6. [Storage](04-K8s/18-Docker-Storage-and-CSI-Interfaces.md) (lessons 18–23)
+7. [Resources and scheduling](04-K8s/24-Requests%2C%20Limits%2C%20LimitRange.md) (lessons 24–29)
+8. [Access control](04-K8s/30-ServiceAccounts-and-Tokens.md) (lessons 30–32)
+9. [Networking in depth](04-K8s/33-Linux-Networking-Fundamentals.md) (lessons 33–41)
+10. [Packaging and operators](04-K8s/42-Helm.md) (lessons 42–43)
+11. [Backup and upgrades](04-K8s/44-ETCD-Backup%2C%20Restore%2C%20Troubleshooting.md) (lessons 44–46)
+12. [Troubleshooting](04-K8s/47-Pod-Troubleshooting.md) (lessons 47–50)
+13. [Monitoring and logging](04-K8s/51-Prometheus-and-Grafana.md) (lessons 51–53)
+14. [Advanced topics](04-K8s/54-Istio.md) (lessons 54–56)
+15. [Command references](04-K8s/57-Imperative-Commands-Daily-Use.md) (lessons 57–58)
 
 ## 🧪 Practice
 
 - **Assignments:** [Git](01-Git/Assignments) and [Ansible](02-Ansible/Assignments). Try each problem before reading its solution.
 - **Mini project:** [Local AI log analyser](12-DevOps_Using_AI/Mini-Projects/01-Local-AI-Analyser/README.md), built with Python, Docker and Ollama.
-- **Kubernetes:** [Troubleshooting lab](10-K8s/10-Comprehensive%20Cluster%20Troubleshooting%20Lab) and [CKA imperative commands](10-K8s/11-Miscellaneuous/15-Imperative-Commands%20for%20CKA.md).
+- **Kubernetes:** [Troubleshooting lessons](04-K8s/47-Pod-Troubleshooting.md) (47–50) and [CKA imperative commands](04-K8s/58-Imperative-Commands-for-CKA.md).
 
 ## 🎯 Interview Preparation
 
@@ -49,7 +51,7 @@ New to DevOps? Follow the table from top to bottom. Linux and Git come first bec
 
 ## 🔐 DevSecOps Track
 
-Security notes for each tool: [Git](01-Git/02-DevSecOps%20in%20Git.md) → [Docker](03-Docker/05-DevSecOps-Docker.md) → [Kubernetes](10-K8s/11-Miscellaneuous/09-DevSecOps-Kubernetes.md) → [Terraform](05-Terraform/02-DevSecOps-Guidelines.md)
+Security notes for each tool: [Git](01-Git/02-DevSecOps%20in%20Git.md) → [Docker](03-Docker/05-DevSecOps-Docker.md) → [Kubernetes](04-K8s/55-DevSecOps-Kubernetes.md) → [Terraform](05-Terraform/02-DevSecOps-Guidelines.md)
 
 ## 💻 Getting Started
 

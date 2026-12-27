@@ -7,7 +7,7 @@ description: "Finds important topics missing from a tool's notes and returns a p
 
 Compare a tool's notes with what a working DevOps engineer needs, and list the important topics that are missing. This skill only reports: don't create or edit notes.
 
-If the user names no tool, ask which one. For "all tools", give each its own list. For Kubernetes, check `10-K8s` and `04-K8s` together.
+If the user names no tool, ask which one. For "all tools", give each its own list.
 
 ## 1. Learn what exists
 
