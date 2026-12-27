@@ -51,4 +51,4 @@ For teaching these topics effectively, use this simple pattern for each service:
 5. Show a Terraform example for automation.
 6. Finish with interview-style questions and common mistakes.
 
-A ready reference for this pattern is available in [AWS/10-Exam Prep & Misc/02-Teaching-Playbook.md](AWS/10-Exam%20Prep%20&%20Misc/02-Teaching-Playbook.md).
+A ready reference for this pattern is available in [AWS/10-Exam Prep & Misc/02-Teaching-Playbook.md](10-Exam%20Prep%20&%20Misc/02-Teaching-Playbook.md).

@@ -45,7 +45,7 @@ Step 6 :- Create Ansible Playbook :-
     Master #cat task1.yml
     ---
     - name: Install Java on slave1
-    hosts: slave1
+      hosts: slave1
       tasks:
         - name: Install OpenJDK 11
           apt:
