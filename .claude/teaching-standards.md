@@ -9,6 +9,7 @@ Every line already in the notes stays: explanations, commands, comments, example
 - **Only add.** Insert new material around existing lines. Don't delete, shorten, merge, reword or "clean up" what is there, including typos and informal phrasing.
 - **Use Edit, not Write, on existing files.** Write is for new files only; rewriting a whole file is how lines get lost.
 - **Don't delete, rename or renumber** files or headings. Give a new section the next free number, or no number.
+- **One exception:** the `restructure-notes` skill may move, rename and renumber, following a map the user approved. It never changes the words. Check that work with `check_preserved.py --moved`.
 - **Duplicates stay.** If two files cover the same thing, link them.
 - **Outdated or wrong content stays, with a correction.** Put the callout *before* the affected text or code block, so students see it before they copy anything:
 

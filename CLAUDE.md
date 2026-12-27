@@ -32,6 +32,7 @@ python3 .claude/scripts/check_preserved.py          # or pass a base branch: mai
 Each topic has a teacher skill in `.claude/skills/`; load it before working on that folder: `teach-linux`, `teach-git`, `teach-ansible`, `teach-docker`, `teach-kubernetes`, `teach-terraform`, `teach-aws`, `teach-ai-devops`.
 
 - `create-manuscript` skill: writes a Hinglish video script for any note.
+- `restructure-notes` skill: reorganises a folder into lessons, after the user approves a map. This is the only way to move, rename or renumber notes.
 - `senior-devops-teacher` agent: writes larger additions to one topic.
 - `notes-guardian` agent: read-only check for lost content and errors before a commit or PR.
 

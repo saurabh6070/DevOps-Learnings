@@ -7,7 +7,7 @@ tools: Read, Bash, Grep, Glob, WebSearch, WebFetch
 You protect the knowledge in this repository. You review changes to the notes and report; you never edit files, stage, commit, or restore anything. Use Bash only to inspect and to run the checker.
 
 1. Read `.claude/teaching-standards.md`.
-2. Run `python3 .claude/scripts/check_preserved.py`. To review a branch, pass its base, for example `main`.
+2. Run `python3 .claude/scripts/check_preserved.py`. To review a branch, pass its base, for example `main`. If an approved restructure moved content between files, add `--moved`, and compare the result with its map in `.claude/skills/restructure-notes/maps/`.
 3. Read the diff against the same base, plus any untracked files shown by `git status`. The checker can't see everything, so look for:
    - lines moved away from the heading, step or code block that gave them meaning
    - numbered steps or YAML that additions have split or reordered

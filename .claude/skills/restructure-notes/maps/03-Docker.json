@@ -1,0 +1,253 @@
+{
+  "lessons": [
+    {
+      "file": "03-Docker/Topicwise-Notes/01-Virtualization-and-Containers.md",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "(preamble)"
+        ],
+        [
+          "03-Docker/01-Introduction.md",
+          "1. 🖥️ Introduction to Virtualization"
+        ],
+        [
+          "03-Docker/01-Introduction.md",
+          "2. 📦 Introduction to Containerization"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/02-Docker-Architecture-and-Installation.md",
+      "title": "🐳 Docker Architecture and Installation",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "3. 🐳 What is Docker?"
+        ],
+        [
+          "03-Docker/01-Introduction.md",
+          "4. ⚙️ Docker Architecture"
+        ],
+        [
+          "03-Docker/01-Introduction.md",
+          "5. 📥 Installing Docker"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/03-Dockerfile-and-Multi-Stage-Builds.md",
+      "title": "📄 Dockerfile and Multi-Stage Builds",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "6. 📄 Dockerfile"
+        ],
+        [
+          "03-Docker/01-Introduction.md",
+          "16. 🏗️ Multi-Stage Builds"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/04-Images-and-Registries.md",
+      "title": "🖼️ Docker Images and Registries",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "7. 🖼️ Docker Images"
+        ],
+        [
+          "03-Docker/01-Introduction.md",
+          "11. 🗃️ Docker Registry & Docker Hub"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/05-Containers.md",
+      "title": "📦 Docker Containers",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "8. 📦 Docker Containers"
+        ],
+        [
+          "03-Docker/02-Common-Commands.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/06-Volumes.md",
+      "title": "🗂️ Docker Volumes",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "9. 🗂️ Docker Volumes"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/07-Linux-Networking-Fundamentals.md",
+      "sections": [
+        [
+          "03-Docker/04-Networking.md",
+          "(preamble)"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🔀 1. IP Forwarding"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🛠️ 2. Basic Networking Commands"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🧭 3. DNS Resolution"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "📋 4. DNS Record Types"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "📦 5. Network Namespaces"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🔗 6. Connecting Two Namespaces with a Virtual Cable (veth pair)"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🔀 7. Connecting Multiple Namespaces with a Virtual Switch (Linux Bridge)"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🌍 8. NAT & Internet Access for Namespaces"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🚪 9. Port Forwarding into a Namespace"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "⚡ 15. Quick Reference: Key Commands"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/08-Docker-Networking.md",
+      "title": "🌐 Docker Networking",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "10. 🌐 Docker Networking"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🐳 10. Docker Container Networking Modes"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🔍 11. How Docker Implements Bridge Networking Internally"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🌉 12. Default Bridge Network (`docker0`) in Practice"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🛠️ 13. User-Defined Bridge Networks"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "🔁 14. Docker Port Mapping / Port Forwarding"
+        ],
+        [
+          "03-Docker/04-Networking.md",
+          "✅ Key Takeaways for Kubernetes Networking"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/09-Docker-Compose.md",
+      "title": "🧩 Docker Compose",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "12. 🧩 Docker Compose"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/10-Resources-Logging-and-Troubleshooting.md",
+      "title": "📊 Resources, Logging, and Troubleshooting",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "14. 📊 Docker Resource Management"
+        ],
+        [
+          "03-Docker/01-Introduction.md",
+          "15. 🔍 Docker Logging & Monitoring"
+        ],
+        [
+          "03-Docker/03-Miscelleneous.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/11-Container-Security.md",
+      "sections": [
+        [
+          "03-Docker/05-DevSecOps-Docker.md",
+          "*"
+        ],
+        [
+          "03-Docker/01-Introduction.md",
+          "13. 🔐 Docker Security"
+        ],
+        [
+          "03-Docker/05-DevSecOps-Docker.md",
+          "✅ 10. Summary"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/12-Docker-in-CI-CD.md",
+      "title": "🚀 Docker in CI/CD",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "17. 🚀 Docker in CI/CD"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/13-Docker-Swarm.md",
+      "title": "🌊 Docker Swarm",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "18. 🌊 Docker Swarm"
+        ]
+      ]
+    },
+    {
+      "file": "03-Docker/Topicwise-Notes/14-Best-Practices-and-Cheat-Sheet.md",
+      "title": "✅ Docker Best Practices and Cheat Sheet",
+      "sections": [
+        [
+          "03-Docker/01-Introduction.md",
+          "19. ✅ Docker Best Practices"
+        ],
+        [
+          "03-Docker/01-Introduction.md",
+          "20. ⚡ Quick Reference Cheat Sheet"
+        ]
+      ]
+    }
+  ]
+}
