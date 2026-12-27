@@ -11,13 +11,31 @@ Markdown notes that teach DevOps tools to students. There is no build, test suit
 ## Things the layout doesn't tell you
 
 - **Two Kubernetes folders.** `10-K8s` is the modular track and `04-K8s` is a flat set that overlaps it. The manual cluster, EKS and Minikube guides are byte-identical in both, and the ConfigMaps/Secrets/Vault notes are near-copies. Put new content in `10-K8s`. When fixing a duplicated file, fix both copies.
-- **Linux and Git exist twice.** `00-Linux/01-Introduction.md` and `01-Git/01-Introduction.md` are the long source notes; the topic-wise folders reorganise the same content. Carry corrections across. The Git interview questions and Git DevSecOps notes also appear in both places.
+- **Linux and Git exist twice.** `00-Linux/01-Introduction.md` and `01-Git/01-Introduction.md` are the long source notes; the topic-wise folders reorganise them. The Linux lessons are complete; the Git lessons leave out hooks, submodules, bisect, internals and more. Carry corrections across. The Git interview questions and Git DevSecOps notes also appear in both places.
 - **Empty placeholders.** The AKS, GKE and Kind setup files in both K8s folders contain no content.
 - **Numbering has gaps** (for example, no `06-` in the Git topic-wise notes). Don't renumber files to close them; links depend on the names.
 - **Misspelled names are the real paths**: `Miscelleneous`, `Miscellaneuous`, `Questionaire`, `Dyanmic`, `Inompleted`. Don't rename them unless asked.
 - **`Topicwise-Notes` (Linux) and `TopicWise-Notes` (Git)** differ in case.
 - Many paths contain spaces, `&`, commas and parentheses. Quote them in the shell and percent-encode spaces and parentheses in Markdown links.
-- `00-Linux/Topicwise-Notes/Manuscript/` holds Hinglish video scripts, generated with the prompt in `00-Prompt-Manuscript-Gen`. All other notes are in English.
+- `Manuscript/` folders hold Hinglish video scripts for the notes beside them. `00-Linux/Topicwise-Notes/Manuscript/` has the original prompt and samples. All other notes are in English.
+
+## Never remove existing knowledge
+
+Only add to the notes. Don't delete, shorten or reword existing lines, even outdated ones: keep them and put a correction callout before them. The full rules are in `.claude/teaching-standards.md`. After editing notes, run:
+
+```bash
+python3 .claude/scripts/check_preserved.py          # or pass a base branch: main
+```
+
+## Skills and agents
+
+Each topic has a teacher skill in `.claude/skills/`; load it before working on that folder: `teach-linux`, `teach-git`, `teach-ansible`, `teach-docker`, `teach-kubernetes`, `teach-terraform`, `teach-aws`, `teach-ai-devops`.
+
+- `create-manuscript` skill: writes a Hinglish video script for any note.
+- `senior-devops-teacher` agent: writes larger additions to one topic.
+- `notes-guardian` agent: read-only check for lost content and errors before a commit or PR.
+
+When you add a topic folder, add a matching skill and list it here and in the `senior-devops-teacher` agent.
 
 ## Writing notes
 
@@ -26,7 +44,6 @@ Markdown notes that teach DevOps tools to students. There is no build, test suit
 - Use one `#` title, then numbered `##` sections. Headings carry an emoji, usually before the number: `## ⚙️ 2. How HPA Works`. Match the file you are editing where it differs.
 - Tag code fences with a language (`bash`, `yaml`, `hcl`). Explain non-obvious flags, and show how to verify the result.
 - Use tables for comparisons and `>` callouts for warnings and key ideas. Diagrams are Mermaid in `AWS` and ASCII elsewhere.
-- Keep the author's existing explanations and examples when restructuring; don't drop commands.
 - Students run these commands as written. Check version-specific ones (Kubernetes, Helm, package repositories) against official docs, and warn before destructive or billable steps.
 - Use obvious placeholders for credentials, such as `AKIAIOSFODNN7EXAMPLE`. Never add real keys, emails or account IDs.
 
