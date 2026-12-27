@@ -1,0 +1,76 @@
+{
+  "title": "Where the data lives",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "Container",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "ed",
+      "label": "emptyDir",
+      "note": "lost with the Pod",
+      "at": [
+        0,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "hp",
+      "label": "hostPath",
+      "note": "stays on this node",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "pv",
+      "label": "PersistentVolume",
+      "note": "network disk, survives both",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Node",
+      "nodes": [
+        "c",
+        "ed",
+        "hp"
+      ]
+    },
+    {
+      "label": "Pod",
+      "nodes": [
+        "c",
+        "ed"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "ed"
+    },
+    {
+      "from": "c",
+      "to": "hp"
+    },
+    {
+      "from": "c",
+      "to": "pv"
+    }
+  ]
+}

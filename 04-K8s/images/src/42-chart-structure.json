@@ -1,0 +1,50 @@
+{
+  "title": "What is inside a Helm chart",
+  "shows": "structure",
+  "tree": [
+    [
+      "mychart/",
+      "created by helm create mychart"
+    ],
+    [
+      "  Chart.yaml",
+      "name, version and description"
+    ],
+    [
+      "  values.yaml",
+      "default settings; users override these"
+    ],
+    [
+      "  charts/",
+      "other charts this one depends on"
+    ],
+    [
+      "  templates/",
+      "YAML with placeholders"
+    ],
+    [
+      "    deployment.yaml",
+      "becomes a Deployment"
+    ],
+    [
+      "    service.yaml",
+      "becomes a Service"
+    ],
+    [
+      "    ingress.yaml",
+      "becomes an Ingress"
+    ],
+    [
+      "    _helpers.tpl",
+      "reusable snippets, creates no object"
+    ],
+    [
+      "    NOTES.txt",
+      "text shown after installing"
+    ],
+    [
+      "  .helmignore",
+      "files left out of the package"
+    ]
+  ]
+}

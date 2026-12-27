@@ -31,6 +31,10 @@ A **Pod** is the smallest deployable unit in Kubernetes. It wraps one or more ti
 - Share **storage volumes** — data can be exchanged via mounted volumes
 - Are scheduled and scaled **together** on the same node
 
+![Diagram: an application container and a log shipper in one Pod share the same network namespace and the same volume](images/10-pod-shared-resources.png)
+
+*Containers in one Pod share its network and its volumes*
+
 **When to use multiple containers in one Pod (sidecar pattern):**
 - A log collector running alongside your application
 - A proxy (like Envoy) injected next to a service
@@ -65,6 +69,17 @@ spec:
 ### 1.3 Container Lifecycle
 
 When a Pod is scheduled, here is what happens to each container:
+
+![Animated flow: the image is pulled, init containers run, the main container starts, probes begin, the container serves traffic, and finally it is terminated](images/01-container-lifecycle.gif)
+
+*The six stages of a container's life*
+
+1. The kubelet has the image pulled from the registry, unless the node already has it.
+2. Init containers run one at a time. Each must finish before the next one starts.
+3. The main containers start through the container runtime.
+4. The startup, liveness and readiness probes begin to check them.
+5. Once ready, the container receives traffic. Probes keep running.
+6. On deletion the container gets SIGTERM to shut down cleanly, then SIGKILL if it is still running after the grace period.
 
 ```
 1. Image Pull      → kubelet pulls the image from the registry (if not cached)
@@ -126,6 +141,16 @@ In a multi-container Pod, each container is expected to run a process that stays
 But at times you may want to run a process that runs **to completion** inside a container. For example:
 - A process that pulls code or a binary from a repository, to be used by the main web application — a task that runs only once when the Pod is first created
 - A process that waits for an external service or database to be up before the actual application starts
+
+![Animated flow: the first init container finishes, then the second, and only then do the app and logging containers start together](images/10-init-containers.gif)
+
+*Init containers run in order; the main containers start together*
+
+1. The first init container runs alone. The application has not started yet.
+2. It exits successfully, so the second init container starts.
+3. When the last init container has finished, the app container starts.
+4. The logging container starts too. Both keep running for the life of the Pod.
+5. If an init container fails, it is tried again until it succeeds, and the app keeps waiting.
 
 That's where **initContainers** come in.
 

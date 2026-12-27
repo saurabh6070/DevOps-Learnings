@@ -20,6 +20,10 @@ In short: CNI is the *contract* between the container runtime and the networking
 
 CNI splits responsibilities between two parties: the **Container Runtime** and the **Plugin**.
 
+![Diagram: the container runtime creates the namespace and calls the plugin, and the plugin creates the interface, assigns the IP and sets routes](images/36-cni-responsibilities.png)
+
+*CNI is the contract between the two sides*
+
 ### 🐳 Responsibilities of the Container Runtime
 *(In this context, the Container Runtime is Docker)*
 
@@ -55,6 +59,19 @@ Kubernetes networking is built on three fundamental rules that every CNI plugin 
 ## ⚙️ How Kubelet Invokes the CNI Plugin
 
 Whenever a container is **created** or **deleted**, `kubelet` follows a defined sequence to hand networking off to the CNI plugin:
+
+![Animated flow: the config folder is read to learn which plugin to use, the plugin binary is run with ADD, and it sets up the Pod's network](images/36-kubelet-cni-invoke.gif)
+
+*First the configuration, then the binary*
+
+1. The first file in alphabetical order says which plugin to use, for example bridge.
+2. The binary with that name is run with ADD, the container ID and the network namespace.
+3. The plugin creates the interface, assigns an IP and adds the routes.
+4. When the Pod is deleted, the same binary is run with DEL.
+
+> 💡 Since Kubernetes 1.24 the kubelet no longer has the `--cni-conf-dir` and `--cni-bin-dir` options. The container runtime, such as containerd, reads these folders and runs the plugin. See [Network Plugins](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/).
+
+**In more detail:**
 
 1. **Kubelet reads its configuration file** to find the path of the CNI **configuration directory**.
    - This path is passed as an argument when kubelet is installed:
@@ -312,6 +329,16 @@ kubectl describe cm kube-proxy -n kube-system | grep -i clusterCIDR
 ### 📦 Packet Flow Between Pods on Different Nodes
 
 When Pod-1 (on Node-1) sends a packet to Pod-2 (on Node-2):
+
+![Animated flow: a packet goes from Pod A through the Weave bridge to the Weave agent, which wraps it, sends it across the network to the agent on node 2, which unwraps it and delivers it to Pod B](images/37-weave-cross-node.gif)
+
+*The physical network sees only node IPs*
+
+1. Pod A sends a packet to Pod B's IP. It reaches the Weave bridge on node 1.
+2. Pod B is on another node, so the packet goes to Weave.
+3. Weave puts it inside another packet addressed to node 2 and sends it over the physical network.
+4. Weave on node 2 takes out the original packet.
+5. The bridge delivers it to Pod B.
 
 ```
 Pod-1 (Node-1)

@@ -1,0 +1,114 @@
+{
+  "title": "Upgrading the control plane node",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "k",
+      "label": "1. kubeadm",
+      "note": "install new version",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p",
+      "label": "2. upgrade plan",
+      "note": "check only",
+      "at": [
+        1,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "a",
+      "label": "3. upgrade apply",
+      "note": "control plane Pods",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "kl",
+      "label": "4. kubelet, kubectl",
+      "note": "drain, install, restart",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "u",
+      "label": "5. Uncordon",
+      "note": "node is Ready",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "w",
+      "label": "Workers",
+      "note": "one by one",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "k",
+      "to": "p"
+    },
+    {
+      "from": "p",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "kl"
+    },
+    {
+      "from": "kl",
+      "to": "u"
+    },
+    {
+      "from": "u",
+      "to": "w"
+    }
+  ],
+  "steps": [
+    {
+      "node": "k",
+      "text": "Back up etcd first. Then unhold kubeadm, install the target version and hold it again."
+    },
+    {
+      "edge": "k>p",
+      "text": "kubeadm upgrade plan checks the cluster and shows the versions you can go to."
+    },
+    {
+      "edge": "p>a",
+      "text": "kubeadm upgrade apply upgrades the API server, controller manager, scheduler, etcd, kube-proxy and CoreDNS."
+    },
+    {
+      "edge": "a>kl",
+      "text": "Drain the node, install the new kubelet and kubectl, then reload systemd and restart the kubelet."
+    },
+    {
+      "edge": "kl>u",
+      "text": "kubectl get nodes now shows the new version. Uncordon the node."
+    },
+    {
+      "edge": "u>w",
+      "text": "Upgrade the worker nodes, one at a time."
+    }
+  ]
+}

@@ -63,6 +63,16 @@ Manually running `kubectl logs` on every pod does not scale. This is where the *
 
 ### 🔗 Standard Log Flow
 
+![Animated flow: Filebeat on each node reads the log files and ships them to Logstash, which filters them and sends them to Elasticsearch, where Kibana searches them](images/53-elk-flow.gif)
+
+*Filebeat ships, Logstash processes*
+
+1. The containers' output is saved in files on the node, and Filebeat reads them.
+2. Filebeat ships the lines to Logstash and remembers how far it has read.
+3. Logstash parses the text into fields, for example with grok, and can drop what you do not need.
+4. It sends the structured documents to Elasticsearch, which indexes them.
+5. Kibana searches them and draws the dashboards.
+
 ```
 Application Pods
       │  (writes logs to stdout/stderr)

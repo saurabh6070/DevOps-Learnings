@@ -4,6 +4,17 @@
 
 Every Kubernetes resource is an **object** — a persistent record of intent stored in etcd. All objects share the same fundamental model:
 
+![Animated flow: you ask for three replicas, the ReplicaSet controller sees only two Pods, creates one more, and the status matches the spec](images/01-spec-status-reconcile.gif)
+
+*Kubernetes keeps working until the status matches the spec*
+
+1. You ask for 3 replicas. This is the spec, the state you want.
+2. Only 2 Pods are running. This is the status, the state that exists.
+3. The ReplicaSet controller sees that the two do not match.
+4. It asks the API server to create 1 more Pod.
+5. The new Pod is scheduled and started.
+6. The status is now 3, the same as the spec. The controller keeps watching for the next difference.
+
 | Field | Description |
 |---|---|
 | `spec` | **Desired state** — what you want (defined by you) |
@@ -24,6 +35,17 @@ Status shows 2 Pods running
 ### 1.2 Defining Objects — YAML Manifests
 
 Objects are declared in YAML (or JSON) and submitted to the API server. This is the **declarative** approach — you describe what you want, Kubernetes figures out how to achieve it.
+
+![Animated flow: kubectl sends a Deployment to the API server, which stores it in etcd; the controller manager creates Pods, the scheduler picks a node, and the kubelet starts the containers](images/01-kubectl-apply-flow.gif)
+
+*How a Deployment manifest becomes running containers*
+
+1. kubectl sends your manifest to the API server, which checks who you are and whether the YAML is valid.
+2. The API server saves the Deployment in etcd. This is the desired state.
+3. The controller manager notices the Deployment and creates a ReplicaSet, then the Pods, through the API server.
+4. The scheduler finds Pods without a node, picks one for each, and records the choice.
+5. The kubelet on that node sees that a Pod has been assigned to it.
+6. The kubelet asks the container runtime to pull the image and start the containers.
 
 ```yaml
 # Example: Deployment manifest
@@ -226,6 +248,10 @@ metadata:
 ### 3.2 Labels and Selectors
 
 **Labels** are key/value pairs attached to objects. They are the primary way to organize and select groups of objects.
+
+![Diagram: the selector app=web, env=prod matches two Pods that carry both labels and ignores a Pod labelled env=dev](images/09-labels-selectors.png)
+
+*Only Pods that carry every requested label match*
 
 ```yaml
 metadata:
@@ -461,6 +487,17 @@ versions:
 
 Finalizers are **pre-deletion hooks** that prevent an object from being deleted until cleanup is complete.
 
+![Animated flow: you delete an object, the API server only marks it for deletion, the controller cleans up and removes the finalizer, and then the object is deleted](images/01-finalizer-flow.gif)
+
+*Deletion waits until every finalizer is gone*
+
+1. You ask the API server to delete the object.
+2. It is not deleted yet. The API server only sets metadata.deletionTimestamp on it.
+3. The responsible controller sees that the object is waiting to be deleted.
+4. The controller does the clean-up work, such as removing a cloud disk.
+5. It then removes its key from metadata.finalizers.
+6. The list is empty, so the API server really deletes the object. If the controller is broken, the object stays in Terminating.
+
 How they work:
 1. You (or a controller) add a finalizer key to `metadata.finalizers`
 2. When you delete the object, Kubernetes sets `metadata.deletionTimestamp` instead of deleting immediately
@@ -484,6 +521,10 @@ metadata:
 ### 6.2 Owners and Dependents
 
 Kubernetes tracks parent-child relationships between objects via `ownerReferences`.
+
+![Diagram: a Deployment owns a ReplicaSet, and the ReplicaSet owns three Pods](images/01-owner-references.png)
+
+*Delete the Deployment, and the objects it owns are cleaned up too*
 
 ```
 Deployment → owns → ReplicaSet → owns → Pods

@@ -1,0 +1,98 @@
+{
+  "title": "How a quota stops a Pod",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "You",
+      "note": "new Pod",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "q",
+      "label": "ResourceQuota",
+      "note": "used and hard",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "etcd",
+      "label": "etcd",
+      "note": "Pod saved",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "api",
+      "label": "create"
+    },
+    {
+      "from": "api",
+      "to": "q",
+      "label": "fits?"
+    },
+    {
+      "from": "q",
+      "to": "api",
+      "label": "answer"
+    },
+    {
+      "from": "api",
+      "to": "etcd",
+      "label": "save"
+    },
+    {
+      "from": "api",
+      "to": "user",
+      "label": "Forbidden"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "user>api",
+      "text": "You create a Pod in a namespace that has a quota."
+    },
+    {
+      "edge": "api>q",
+      "text": "The ResourceQuota admission controller adds the Pod's requests and limits to what is already used."
+    },
+    {
+      "edge": "q>api",
+      "text": "If the total stays within the hard values, the Pod is allowed."
+    },
+    {
+      "edge": "api>etcd",
+      "text": "The Pod is saved, and the used values go up."
+    },
+    {
+      "edge": "api>q",
+      "text": "Another Pod arrives, and this time the total would be too high."
+    },
+    {
+      "edge": "api>user",
+      "text": "It is rejected with 403 Forbidden: exceeded quota. With a Deployment, you see this in the events of its ReplicaSet."
+    }
+  ]
+}

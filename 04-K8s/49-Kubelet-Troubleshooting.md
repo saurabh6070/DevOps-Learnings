@@ -14,6 +14,10 @@ Troubleshooting kubelet issues generally falls into two buckets, depending on **
 1. Control-plane components running as **static Pods** (typical `kubeadm` setup)
 2. Control-plane components running as **systemd services**
 
+![Diagram: with kubeadm the control plane runs as static Pods, checked with kubectl logs or crictl; in a manual setup it runs as systemd services, checked with systemctl and journalctl](images/49-control-plane-as-pods-or-services.png)
+
+*How it was installed decides which commands you use*
+
 ---
 
 ## 🧩 1. Control-Plane Deployed as Pods (kubeadm setup)
@@ -85,6 +89,17 @@ sudo journalctl -u kube-scheduler
 ## 🔌 3. Container Runtime Socket Connectivity Issues
 
 A very common source of kubelet failures is the kubelet being unable to reach the **container runtime** (containerd, CRI-O, Docker via cri-dockerd, etc.) through its **CRI (Container Runtime Interface) socket**.
+
+![Animated flow: the kubelet talks to containerd through a socket file, containerd runs the containers, and the kubelet reports to the API server; if the socket fails, the node becomes NotReady](images/49-kubelet-runtime-socket.gif)
+
+*A broken socket makes the whole node NotReady*
+
+1. The kubelet sends its requests through /run/containerd/containerd.sock.
+2. containerd listens on this socket.
+3. It pulls images and starts the containers.
+4. The kubelet reports to the API server that the node is Ready.
+5. Now containerd stops, or the socket path in the kubelet's settings is wrong.
+6. The kubelet cannot reach the runtime, so it reports NotReady. Check containerd first, then the kubelet.
 
 ### 🔍 Common Symptoms
 

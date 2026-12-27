@@ -8,6 +8,17 @@ cert-manager is a Kubernetes-native certificate management controller that helps
 
 It integrates with Let's Encrypt, HashiCorp Vault, Venafi, and other external or internal certificate authorities (CAs) to request and issue certificates.
 
+![Animated flow: you create a Certificate, cert-manager reads the Issuer, asks Vault or Let's Encrypt to sign, stores the result in a Secret, and the Ingress uses it](images/56-cert-manager-vault-flow.gif)
+
+*The certificate is renewed in the same way before it expires*
+
+1. You create a Certificate resource for a domain.
+2. cert-manager reads the Issuer or ClusterIssuer to learn which CA to use.
+3. It creates a private key and sends a signing request to the CA.
+4. The CA checks the request and returns a signed certificate. Let's Encrypt first asks for proof that you control the domain.
+5. cert-manager stores the key and the certificate in a Kubernetes Secret.
+6. The Ingress uses this Secret for HTTPS.
+
 ✅ Why Use cert-manager?
 Here’s why cert-manager is so useful:
 

@@ -1,0 +1,64 @@
+{
+  "title": "A selector finds Pods by label",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "sel",
+      "label": "Selector",
+      "note": "app=web, env=prod",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p1",
+      "label": "Pod 1",
+      "note": "app=web, env=prod",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "p2",
+      "label": "Pod 2",
+      "note": "app=web, env=prod",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "p3",
+      "label": "Pod 3",
+      "note": "app=web, env=dev",
+      "at": [
+        1,
+        2
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "sel",
+      "to": "p1",
+      "label": "match"
+    },
+    {
+      "from": "sel",
+      "to": "p2",
+      "label": "match"
+    },
+    {
+      "from": "sel",
+      "to": "p3",
+      "label": "no match",
+      "dashed": true
+    }
+  ]
+}

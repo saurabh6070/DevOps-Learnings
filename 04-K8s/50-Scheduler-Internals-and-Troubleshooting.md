@@ -105,6 +105,17 @@ kubectl logs my-scheduler -n kube-system
 
 The scheduler processes each Pod through a well-defined internal pipeline before it is finally bound to a Node.
 
+![Animated flow: a Pod waits in a queue sorted by priority, unsuitable nodes are filtered out, the rest are scored, and the Pod is bound to the best node](images/50-scheduling-pipeline.gif)
+
+*Filter first, then score*
+
+1. A new Pod waits in the queue. Pods with a higher priority come first.
+2. The scheduler takes one Pod and looks at all the nodes.
+3. Node 1 does not have enough free CPU, so it is filtered out. Taints and affinity are checked here too.
+4. The nodes that are left are scored. Node 2 gets 60 and Node 3 gets 85.
+5. The highest score wins.
+6. The Pod is bound to Node 3, and the kubelet there starts it.
+
 ### 🔄 Scheduling Steps
 
 | Step | Description |

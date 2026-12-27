@@ -1,0 +1,69 @@
+{
+  "title": "Volume mount and bind mount",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "v",
+      "label": "Docker volume",
+      "note": "/var/lib/docker/volumes",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "b",
+      "label": "Any host folder",
+      "note": "/data/mysql",
+      "at": [
+        0,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "c1",
+      "label": "MySQL container",
+      "note": "/var/lib/mysql",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "c2",
+      "label": "MySQL container",
+      "note": "/var/lib/mysql",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Docker host",
+      "nodes": [
+        "v",
+        "b",
+        "c1",
+        "c2"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "v",
+      "to": "c1",
+      "label": "volume mount"
+    },
+    {
+      "from": "b",
+      "to": "c2",
+      "label": "bind mount"
+    }
+  ]
+}

@@ -4,6 +4,10 @@
 Minikube is a lightweight Kubernetes implementation that runs a single-node cluster on your local machine.  
 It’s ideal for **testing and learning Kubernetes** before moving to production-grade clusters like EKS.  
 
+![Diagram: on the Ubuntu VM, minikube start uses Docker to run one container that acts as a full Kubernetes node, and kubectl talks to its control plane](images/03-minikube-layout.png)
+
+*With the Docker driver, the whole cluster is one container*
+
 ⚠️ Note: Minikube stops whenever the VM is stopped/restarted. You must restart Minikube manually or configure a **startup script**.
 
 ---

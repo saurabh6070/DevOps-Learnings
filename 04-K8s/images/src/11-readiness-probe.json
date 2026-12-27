@@ -1,0 +1,100 @@
+{
+  "title": "Readiness probe: pause traffic",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "Client",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "svc",
+      "label": "Service",
+      "note": "ready Pods only",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p1",
+      "label": "Pod 1",
+      "note": "ready",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "p2",
+      "label": "Pod 2",
+      "note": "sometimes not ready",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "kubelet",
+      "label": "kubelet",
+      "note": "runs the probe",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "svc"
+    },
+    {
+      "from": "svc",
+      "to": "p1"
+    },
+    {
+      "from": "svc",
+      "to": "p2"
+    },
+    {
+      "from": "kubelet",
+      "to": "p2",
+      "label": "probe"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "user>svc",
+      "text": "Clients call the Service, not the Pods."
+    },
+    {
+      "edge": "svc>p2",
+      "text": "While both Pods are ready, both receive traffic."
+    },
+    {
+      "edge": "kubelet>p2",
+      "text": "Pod 2 fails its readiness probe, perhaps because its database is slow."
+    },
+    {
+      "edge": "svc>p1",
+      "text": "Pod 2 is taken out of the Service's endpoints. Pod 1 gets all the traffic."
+    },
+    {
+      "edge": "kubelet>p2",
+      "text": "The kubelet keeps probing. Pod 2 answers again."
+    },
+    {
+      "edge": "svc>p2",
+      "text": "Pod 2 is added back and receives traffic. It was never restarted."
+    }
+  ]
+}

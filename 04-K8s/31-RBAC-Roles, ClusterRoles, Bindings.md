@@ -14,6 +14,10 @@
 | 🔗 RoleBinding | Binds a Role (permissions) to a subject (SA/User/Group) | Namespace |
 | 🔗 ClusterRoleBinding | Binds a ClusterRole to a subject cluster-wide | Cluster-wide |
 
+![Diagram: a RoleBinding connects a ServiceAccount to a Role within one namespace, and a ClusterRoleBinding connects a subject to a ClusterRole for the whole cluster](images/31-rbac-objects.png)
+
+*The binding connects who with what*
+
 > 💡 **Key idea:** A **Role/ClusterRole** defines *what* can be done. A **RoleBinding/ClusterRoleBinding** defines *who* gets to do it. Neither works without the other.
 
 ---
@@ -207,6 +211,16 @@ roleRef:
 ---
 
 ## 🧩 End-to-End Example: SA + Role + Binding + Pod
+
+![Animated flow: a Pod sends a request with its token, the API server identifies the ServiceAccount, checks the bindings and roles, and either answers or returns 403 Forbidden](images/31-rbac-request-check.gif)
+
+*First who you are, then what you may do*
+
+1. The Pod asks to list Pods and sends its ServiceAccount token.
+2. The token is valid, so the API server knows which ServiceAccount is asking.
+3. RBAC looks for a binding from this account to a Role that allows list on pods.
+4. The Role pod-reader allows it, so the list is returned.
+5. For a request that no Role allows, such as deleting a Pod, the answer is 403 Forbidden.
 
 ### 1️⃣ Create the ServiceAccount
 

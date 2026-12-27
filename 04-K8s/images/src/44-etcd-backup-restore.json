@@ -1,0 +1,103 @@
+{
+  "title": "Backing up and restoring etcd",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "etcd",
+      "label": "etcd",
+      "note": "the live database",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "snap",
+      "label": "snapshot.db",
+      "note": "copy it off the node",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "dir",
+      "label": "New data folder",
+      "note": "etcd-from-backup",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "man",
+      "label": "etcd.yaml",
+      "note": "static Pod manifest",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "etcd",
+      "to": "snap",
+      "label": "save"
+    },
+    {
+      "from": "snap",
+      "to": "dir",
+      "label": "restore"
+    },
+    {
+      "from": "dir",
+      "to": "man",
+      "label": "new path"
+    },
+    {
+      "from": "man",
+      "to": "etcd",
+      "label": "restart"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "etcd>snap",
+      "text": "Before any trouble: etcdctl snapshot save writes the whole cluster state to one file."
+    },
+    {
+      "node": "api",
+      "text": "To recover, stop the API server first, so that nothing writes to etcd."
+    },
+    {
+      "edge": "snap>dir",
+      "text": "etcdctl snapshot restore unpacks the file into a new data folder."
+    },
+    {
+      "edge": "dir>man",
+      "text": "Change the hostPath in the etcd manifest to the new folder."
+    },
+    {
+      "edge": "man>etcd",
+      "text": "The kubelet notices the change and restarts etcd with the restored data."
+    },
+    {
+      "node": "api",
+      "text": "Start the API server again. The cluster is back to the moment of the snapshot; later changes are lost."
+    }
+  ]
+}

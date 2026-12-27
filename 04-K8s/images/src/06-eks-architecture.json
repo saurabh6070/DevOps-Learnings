@@ -1,0 +1,104 @@
+{
+  "title": "Who manages what in EKS",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "note": "kubectl",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "many copies",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "etcd",
+      "label": "etcd",
+      "note": "backed up by AWS",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "users",
+      "label": "Users",
+      "note": "internet",
+      "at": [
+        0,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "note": "ELB",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "node",
+      "label": "Worker nodes",
+      "note": "EC2 with Pods",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Managed by AWS",
+      "nodes": [
+        "api",
+        "etcd"
+      ]
+    },
+    {
+      "label": "Your VPC",
+      "nodes": [
+        "lb",
+        "node"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "etcd"
+    },
+    {
+      "from": "users",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "node"
+    },
+    {
+      "from": "node",
+      "to": "api"
+    }
+  ]
+}

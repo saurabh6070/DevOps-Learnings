@@ -14,6 +14,16 @@ A **ServiceAccount (SA)** is a Kubernetes identity used by **Pods and processes*
 
 Tokens issued to ServiceAccounts are how your app pods prove "who they are" to the Kubernetes API — and increasingly, to external systems via **OIDC federation**. Misconfigured or long-lived tokens are one of the most common Kubernetes security gaps.
 
+![Animated flow: a Pod sends a request with its token, the API server identifies the ServiceAccount, checks the bindings and roles, and either answers or returns 403 Forbidden](images/31-rbac-request-check.gif)
+
+*First who you are, then what you may do*
+
+1. The Pod asks to list Pods and sends its ServiceAccount token.
+2. The token is valid, so the API server knows which ServiceAccount is asking.
+3. RBAC looks for a binding from this account to a Role that allows list on pods.
+4. The Role pod-reader allows it, so the list is returned.
+5. For a request that no Role allows, such as deleting a Pod, the answer is 403 Forbidden.
+
 ---
 
 ## 🛠️ Basic Usage
@@ -141,6 +151,17 @@ kubectl create rolebinding my-app-binding \
 2. 📂 Token is projected into the pod's filesystem
 3. ⏳ At roughly **80% of TTL**, kubelet proactively requests a **new token** and rewrites the file
 4. 🔄 Your application must **re-read the token file** periodically — never cache it permanently in memory
+
+![Animated flow: the kubelet requests a token from the API server, writes it into the Pod, the app uses it, and at about 80 percent of its lifetime the kubelet replaces it](images/30-token-rotation.gif)
+
+*The kubelet renews the token; the app must read the file again*
+
+1. The kubelet asks for a token for the Pod's ServiceAccount.
+2. It gets a token that is valid for about 1 hour.
+3. It writes the token to a file inside the Pod.
+4. The application reads the token from the file.
+5. It sends the token with each API call.
+6. At about 80% of the lifetime, the kubelet gets a new token and replaces the file. An app that keeps the old one in memory soon gets 401 Unauthorized.
 
 ### ⚙️ Configuring Expiration
 

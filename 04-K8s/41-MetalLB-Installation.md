@@ -13,6 +13,17 @@ Kubernetes does not provide a native implementation of network load balancers (*
 - 📡 Advertising those IPs to the network using **Layer 2 (ARP/NDP)** or **BGP**
 - ⚙️ Working seamlessly with kube-proxy / CNI plugins
 
+![Animated flow: the MetalLB controller assigns an IP from the pool to a Service, a speaker answers ARP requests for it, and client traffic goes to that node and on to a Pod](images/41-metallb-layer2.gif)
+
+*The controller hands out the IP; a speaker makes it reachable*
+
+1. You create a Service of type LoadBalancer. Its EXTERNAL-IP is pending.
+2. The controller gives it a free address from the IPAddressPool.
+3. A client on the network asks with ARP who has 192.168.1.240.
+4. One speaker answers with the MAC address of its node.
+5. The client sends its traffic to that node.
+6. Service rules on the node pass it to a Pod. If node 1 fails, a speaker on another node takes over.
+
 ---
 
 ## ✅ 2. Prerequisites

@@ -29,6 +29,16 @@ A **Job** is a Kubernetes controller that:
 - Tracks successful completions
 - Stops creating new Pods once the desired number of successful completions is reached
 
+![Animated flow: a Job creates a Pod, the Pod fails, the Job creates another Pod, which succeeds, and the Job is complete](images/13-job-flow.gif)
+
+*A Job retries until the work is done. Here restartPolicy is Never*
+
+1. The Job creates a Pod to do the work.
+2. The Pod fails. The Job counts this against backoffLimit, which is 6 by default.
+3. It waits a moment, then creates a new Pod.
+4. This Pod does its work and exits with code 0.
+5. One successful completion was needed, so the Job is complete and creates no more Pods.
+
 Unlike a Deployment, a Job's Pods use:
 
 ```yaml
@@ -162,6 +172,15 @@ A **CronJob** creates **Jobs on a repeating schedule**, written in standard cron
 - Periodic health checks or sync tasks
 
 **Relationship:** `CronJob` → creates → `Job` → creates → `Pod(s)`
+
+![Animated flow: at the scheduled time a CronJob creates a Job, the Job creates a Pod, the Pod runs a backup and exits](images/13-cronjob-flow.gif)
+
+*CronJob creates a Job, and the Job creates a Pod*
+
+1. At 02:00 the CronJob creates a new Job.
+2. The Job creates a Pod, as any Job does.
+3. The Pod finishes with exit code 0, and the Job is marked complete.
+4. The CronJob waits for the next scheduled time and creates another Job.
 
 ---
 

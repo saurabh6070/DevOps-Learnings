@@ -1,0 +1,108 @@
+{
+  "title": "Istio's control plane and data plane",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "d",
+      "label": "istiod",
+      "note": "config, certificates",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "a",
+      "label": "App A",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "ea",
+      "label": "Envoy",
+      "note": "sidecar",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "b",
+      "label": "App B",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "eb",
+      "label": "Envoy",
+      "note": "sidecar",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Pod A",
+      "nodes": [
+        "a",
+        "ea"
+      ]
+    },
+    {
+      "label": "Pod B",
+      "nodes": [
+        "b",
+        "eb"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "ea"
+    },
+    {
+      "from": "ea",
+      "to": "eb",
+      "label": "mTLS"
+    },
+    {
+      "from": "eb",
+      "to": "b"
+    },
+    {
+      "from": "d",
+      "to": "ea",
+      "label": "config",
+      "dashed": true,
+      "via": [
+        [
+          1.0,
+          1.4
+        ]
+      ]
+    },
+    {
+      "from": "d",
+      "to": "eb",
+      "dashed": true,
+      "via": [
+        [
+          1.0,
+          1.4
+        ]
+      ]
+    }
+  ]
+}

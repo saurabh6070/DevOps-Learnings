@@ -1,0 +1,114 @@
+{
+  "title": "Life of a container in a Pod",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "pull",
+      "label": "1. Image pull",
+      "note": "if not cached",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "init",
+      "label": "2. Init containers",
+      "note": "one after another",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "start",
+      "label": "3. Container start",
+      "note": "main containers",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "probe",
+      "label": "4. Probes",
+      "note": "health checks",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "run",
+      "label": "5. Running",
+      "note": "serves traffic",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "term",
+      "label": "6. Termination",
+      "note": "SIGTERM, SIGKILL",
+      "at": [
+        0,
+        1
+      ],
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pull",
+      "to": "init"
+    },
+    {
+      "from": "init",
+      "to": "start"
+    },
+    {
+      "from": "start",
+      "to": "probe"
+    },
+    {
+      "from": "probe",
+      "to": "run"
+    },
+    {
+      "from": "run",
+      "to": "term"
+    }
+  ],
+  "steps": [
+    {
+      "node": "pull",
+      "text": "The kubelet has the image pulled from the registry, unless the node already has it."
+    },
+    {
+      "edge": "pull>init",
+      "text": "Init containers run one at a time. Each must finish before the next one starts."
+    },
+    {
+      "edge": "init>start",
+      "text": "The main containers start through the container runtime."
+    },
+    {
+      "edge": "start>probe",
+      "text": "The startup, liveness and readiness probes begin to check them."
+    },
+    {
+      "edge": "probe>run",
+      "text": "Once ready, the container receives traffic. Probes keep running."
+    },
+    {
+      "edge": "run>term",
+      "text": "On deletion the container gets SIGTERM to shut down cleanly, then SIGKILL if it is still running after the grace period."
+    }
+  ]
+}

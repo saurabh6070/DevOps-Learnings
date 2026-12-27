@@ -1,0 +1,102 @@
+{
+  "title": "The four RBAC objects",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "sa",
+      "label": "ServiceAccount",
+      "note": "who",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "rb",
+      "label": "RoleBinding",
+      "note": "connects them",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "role",
+      "label": "Role",
+      "note": "get, list pods",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "u",
+      "label": "User or group",
+      "note": "who",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "crb",
+      "label": "ClusterRoleBinding",
+      "note": "connects them",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "cr",
+      "label": "ClusterRole",
+      "note": "get, list nodes",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "groups": [
+    {
+      "label": "One namespace",
+      "nodes": [
+        "sa",
+        "rb",
+        "role"
+      ]
+    },
+    {
+      "label": "Whole cluster",
+      "nodes": [
+        "u",
+        "crb",
+        "cr"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "rb",
+      "to": "sa"
+    },
+    {
+      "from": "rb",
+      "to": "role"
+    },
+    {
+      "from": "crb",
+      "to": "u"
+    },
+    {
+      "from": "crb",
+      "to": "cr"
+    }
+  ]
+}

@@ -34,6 +34,17 @@ This note focuses on **Metrics Server**, the simplest and most commonly used opt
 - 📡 cAdvisor continuously collects **container-level metrics** (CPU, memory, etc.) from the Kubelet and feeds this data to the **Metrics Server in real time**.
 - 🔄 Data flow: `Containers → cAdvisor (inside Kubelet) → Metrics Server → kubectl top`
 
+![Animated flow: cAdvisor in each kubelet measures the containers, Metrics Server collects from every kubelet, and kubectl top asks the API server, which passes the request to Metrics Server](images/26-metrics-flow.gif)
+
+*From the containers to your terminal*
+
+1. cAdvisor, inside each kubelet, measures the containers on its node.
+2. Metrics Server asks every kubelet for its numbers, every 15 seconds by default.
+3. It keeps only the latest values, in memory. There is no history.
+4. You run kubectl top. The request goes to the API server.
+5. The API server passes it on to Metrics Server.
+6. The current usage comes back to your terminal.
+
 ---
 
 ## 🛠️ Installing Metrics Server

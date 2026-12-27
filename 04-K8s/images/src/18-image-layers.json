@@ -1,0 +1,84 @@
+{
+  "title": "Image layers and the container layer",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "rw",
+      "label": "Container layer",
+      "note": "read and write",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "l3",
+      "label": "App code layer",
+      "note": "read-only",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "l2",
+      "label": "Packages layer",
+      "note": "read-only",
+      "at": [
+        0,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "l1",
+      "label": "Base image layer",
+      "note": "read-only",
+      "at": [
+        0,
+        3
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "c2",
+      "label": "Another container",
+      "note": "its own writable layer",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Image",
+      "nodes": [
+        "l1",
+        "l2",
+        "l3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "rw",
+      "to": "l3"
+    },
+    {
+      "from": "l3",
+      "to": "l2"
+    },
+    {
+      "from": "l2",
+      "to": "l1"
+    },
+    {
+      "from": "c2",
+      "to": "l3"
+    }
+  ]
+}

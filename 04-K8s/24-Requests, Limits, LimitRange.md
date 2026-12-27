@@ -7,6 +7,16 @@
 | **Request** | 📥 | The **minimum** guaranteed amount of CPU/Memory a container is given. Used by the Scheduler 🧭 to decide which Node has enough room. |
 | **Limit** | 🚧 | The **maximum** amount of CPU/Memory a container is **allowed** to use. Container is throttled (CPU) or killed/OOMKilled (Memory) if it crosses this. |
 
+![Animated flow: the scheduler uses the request to choose a node, and on the node the limit throttles CPU and kills a container that uses too much memory](images/24-requests-limits-flow.gif)
+
+*Requests decide where a Pod runs; limits decide how much it may use*
+
+1. The scheduler looks only at the request, for example 250m CPU and 64Mi memory.
+2. It picks a node with that much capacity not yet requested by other Pods.
+3. The container may use more than its request while the node has some to spare.
+4. If it reaches its CPU limit, it is throttled. It gets slower but keeps running.
+5. If it goes over its memory limit, it is killed with the reason OOMKilled, then restarted according to its restartPolicy.
+
 ### 📄 Example: Pod with Requests & Limits
 
 ```yaml
@@ -87,6 +97,16 @@ Case 4: [Req=A  | No Limit] ────▶ 🚀 Can burst up to node capacity, 
 ## 🏷️ 5. LimitRange
 
 > **005 →** `LimitRange` is an object which is applied at the **Namespace** 📛 level.
+
+![Animated flow: a Pod without requests or limits is sent to the API server, the LimitRange adds the namespace defaults, checks minimum and maximum, and the Pod is saved](images/24-limitrange-defaults.gif)
+
+*Defaults are added when the Pod is created*
+
+1. You create a Pod that sets no requests or limits.
+2. Before saving it, the API server checks the namespace's LimitRange.
+3. The missing values are filled in from default and defaultRequest.
+4. The final values must lie between min and max, or the Pod is rejected.
+5. The completed Pod is saved. Pods that already existed are not changed.
 
 | Field | Icon | Meaning |
 |---|---|---|

@@ -1,0 +1,101 @@
+{
+  "title": "Every Pod has its own emptyDir",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "w1",
+      "label": "nginx container",
+      "note": "/data1",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "r1",
+      "label": "ubuntu container",
+      "note": "/data2",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "e1",
+      "label": "emptyDir 1",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "w2",
+      "label": "nginx container",
+      "note": "/data1",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "r2",
+      "label": "ubuntu container",
+      "note": "/data2",
+      "at": [
+        3,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "e2",
+      "label": "emptyDir 2",
+      "note": "separate data",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Pod 1",
+      "nodes": [
+        "w1",
+        "r1",
+        "e1"
+      ]
+    },
+    {
+      "label": "Pod 2",
+      "nodes": [
+        "w2",
+        "r2",
+        "e2"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "w1",
+      "to": "e1"
+    },
+    {
+      "from": "r1",
+      "to": "e1"
+    },
+    {
+      "from": "w2",
+      "to": "e2"
+    },
+    {
+      "from": "r2",
+      "to": "e2"
+    }
+  ]
+}

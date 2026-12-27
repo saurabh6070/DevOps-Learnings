@@ -1,0 +1,73 @@
+{
+  "title": "Who owns what",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "dep",
+      "label": "Deployment",
+      "note": "nginx",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "rs",
+      "label": "ReplicaSet",
+      "note": "nginx-7d9f",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p1",
+      "label": "Pod 1",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "p2",
+      "label": "Pod 2",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "p3",
+      "label": "Pod 3",
+      "at": [
+        2,
+        2
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dep",
+      "to": "rs",
+      "label": "owns"
+    },
+    {
+      "from": "rs",
+      "to": "p1"
+    },
+    {
+      "from": "rs",
+      "to": "p2",
+      "label": "owns"
+    },
+    {
+      "from": "rs",
+      "to": "p3"
+    }
+  ]
+}

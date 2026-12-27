@@ -6,6 +6,10 @@ Amazon Elastic Kubernetes Service (EKS) is a **managed Kubernetes service** that
  - You manage the **worker nodes** (EC2 instances).  
  - No control plane Pods are visible in your cluster — AWS handles them.  
 
+![Diagram: AWS manages the EKS control plane, while the worker nodes, Pods and load balancer run in your own AWS account](images/06-eks-architecture.png)
+
+*AWS runs the control plane; you run the worker nodes*
+
 ---
 
 ## 2. Prerequisites
@@ -62,6 +66,17 @@ eksctl create cluster \
  - Uses CloudFormation to provision resources.
  - Creates a node group of EC2 instances.
  - Control plane is fully managed by AWS.
+
+![Animated flow: eksctl creates CloudFormation stacks, which create the control plane and a node group; the nodes join and eksctl writes your kubeconfig](images/06-eksctl-create-flow.gif)
+
+*eksctl does its work through CloudFormation. The cluster and EC2 nodes cost money until you delete them*
+
+1. You run the command with a cluster name, region and node settings.
+2. eksctl turns these into CloudFormation stacks.
+3. The first stack creates the network, IAM roles and the control plane. This takes several minutes.
+4. The next stack creates the managed node group.
+5. The EC2 instances start and join the cluster as worker nodes.
+6. eksctl adds the cluster to your kubeconfig, so kubectl works at once.
 
 ### 🔹 Verify Cluster
 

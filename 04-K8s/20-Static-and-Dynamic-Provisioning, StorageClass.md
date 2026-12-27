@@ -10,6 +10,16 @@ In **Static Provisioning**, the Cluster Administrator manually creates the stora
 3. 📋 Create a **Persistent Volume Claim (PVC)** that binds to the PV.
 4. 📦 Use the PVC in a **Pod** definition.
 
+![Animated flow: an administrator creates a disk and a PV, a user creates a PVC, Kubernetes binds them, and the Pod mounts the storage](images/20-static-provisioning.gif)
+
+*The administrator prepares the storage first*
+
+1. The administrator creates the storage by hand.
+2. They then create a PV that points to it.
+3. Later, a user creates a PVC that asks for a size and an access mode.
+4. Kubernetes binds the PVC to a PV that fits. If none fits, the PVC stays Pending.
+5. The Pod names the PVC and gets the storage.
+
 **Diagram:**
 ```
 Remote Storage (manually created)
@@ -83,6 +93,17 @@ spec:
 2. 📋 Create a **PVC** referencing that Storage Class.
 3. 🤖 Kubernetes automatically provisions the volume on the backend AND creates the PV for you.
 4. 📦 Use the PVC in a Pod.
+
+![Animated flow: a user creates a PVC that names a StorageClass, the provisioner creates the disk and the PV, the PVC is bound, and the Pod uses it](images/20-dynamic-provisioning.gif)
+
+*The PVC triggers everything else*
+
+1. A user creates a PVC with a storageClassName. No PV exists yet.
+2. Kubernetes looks up that StorageClass.
+3. The class names the provisioner that should do the work.
+4. The provisioner creates the disk and a matching PV.
+5. The new PV is bound to the PVC.
+6. The Pod uses the PVC. With volumeBindingMode WaitForFirstConsumer, the disk is created only once this Pod is scheduled.
 
 **Diagram:**
 ```

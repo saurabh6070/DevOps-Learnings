@@ -1,0 +1,84 @@
+{
+  "title": "From a rule to a message",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "r",
+      "label": "PrometheusRule",
+      "note": "condition and for:",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "p",
+      "label": "Prometheus",
+      "note": "checks the rule",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "am",
+      "label": "Alertmanager",
+      "note": "groups and routes",
+      "at": [
+        2,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "sl",
+      "label": "Slack",
+      "note": "#alerts",
+      "at": [
+        3,
+        0
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "r",
+      "to": "p"
+    },
+    {
+      "from": "p",
+      "to": "am",
+      "label": "firing"
+    },
+    {
+      "from": "am",
+      "to": "sl",
+      "label": "message"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "r>p",
+      "text": "Prometheus loads your alert rules."
+    },
+    {
+      "node": "p",
+      "text": "It checks them regularly. When a condition is true, the alert is pending for the time set in for:."
+    },
+    {
+      "edge": "p>am",
+      "text": "If it is still true after that time, the alert is firing and goes to Alertmanager."
+    },
+    {
+      "node": "am",
+      "text": "Alertmanager puts similar alerts together, so you do not get one message for each Pod."
+    },
+    {
+      "edge": "am>sl",
+      "text": "It sends one message to the receiver, here a Slack channel."
+    }
+  ]
+}

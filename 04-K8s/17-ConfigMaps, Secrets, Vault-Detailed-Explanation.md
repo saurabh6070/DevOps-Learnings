@@ -8,6 +8,10 @@
 
 A **ConfigMap** is a native Kubernetes API object whose sole purpose is to hold **non-sensitive configuration data** as simple key-value pairs, completely separate from your container image. This separation is one of the core ideas behind "twelve-factor" style applications: the same Docker image can be promoted from dev → staging → prod unchanged, while the *behaviour* of the application is controlled purely by the ConfigMap it is deployed alongside.
 
+![Diagram: a ConfigMap and a Secret can each reach a container as environment variables or as files in a mounted volume](images/16-config-into-pod.png)
+
+*Both objects can be used as environment variables or as files*
+
 Typical things people put in a ConfigMap:
 
 - Application configuration files (`.conf`, `.yaml`, `.properties`, `.ini`)
@@ -559,6 +563,16 @@ Notice the manifest also sets CPU/memory `resources` — a good habit whenever y
 
 Secrets aren't only for application credentials — a special-purpose Secret can also authenticate the **kubelet itself** when it needs to pull a container image from a **private registry** (Docker Hub private repos, AWS ECR, GCR, etc.).
 
+![Animated flow: the kubelet reads the imagePullSecret named in the Pod, sends the login to the private registry, receives the image and starts the container](images/16-imagepullsecret-flow.gif)
+
+*The kubelet uses the Secret, not your application*
+
+1. The kubelet sees that the Pod uses a private image and names a Secret, regcred.
+2. It reads the registry login from that Secret, which must be in the Pod's namespace.
+3. It asks the registry for the image and logs in.
+4. The registry accepts the login and sends the image.
+5. The container starts. With a wrong or missing Secret you would see ImagePullBackOff.
+
 ```bash
 # Create Docker registry secret
 kubectl create secret docker-registry regcred \
@@ -655,6 +669,17 @@ Because it lives outside the cluster entirely, it also sidesteps the etcd-plaint
 1. Watches `ExternalSecret` custom resource objects in Kubernetes
 2. Fetches the actual secret values from the external system (AWS Secrets Manager, Vault, GCP Secret Manager, Azure Key Vault)
 3. Creates and maintains native Kubernetes `Secret` objects automatically
+
+![Animated flow: an ExternalSecret from Git tells the operator which secret to fetch, the operator reads the value from AWS Secrets Manager or Vault, and writes a Kubernetes Secret that the Pod uses](images/16-eso-sync-flow.gif)
+
+*Git holds only a reference; the real value never goes there*
+
+1. You commit and apply an ExternalSecret. It names the secret but does not contain it.
+2. The External Secrets Operator sees the new object.
+3. It logs in to the secret store, using the connection defined in a SecretStore.
+4. The store returns the current value.
+5. The operator writes the value into a normal Kubernetes Secret, and repeats this at every refreshInterval.
+6. The Pod uses that Secret like any other.
 
 ```
 ┌──────────────────────────────────────────────────────────────────────┐
@@ -856,6 +881,17 @@ Note `refreshInterval: "1h"` — ESO re-checks AWS Secrets Manager on this caden
 ### 🔹 6.1 What is Vault?
 
 **HashiCorp Vault** is an open-source, enterprise-grade secret management system that goes a step further than either native Secrets or AWS Secrets Manager. Its standout differentiator is **dynamic secrets** — rather than just storing a static credential, Vault can *generate* short-lived, automatically expiring credentials on demand, on a per-request basis.
+
+![Animated flow: ESO sends its ServiceAccount token to Vault, Vault checks it with the Kubernetes API server, returns a short-lived Vault token, and ESO uses that to read the secret](images/16-vault-kubernetes-auth.gif)
+
+*Vault's Kubernetes login needs no stored password*
+
+1. ESO sends its ServiceAccount token and the name of a Vault role.
+2. Vault asks the Kubernetes API server whether the token is genuine.
+3. The API server confirms which ServiceAccount and namespace it belongs to.
+4. If the role allows that account, Vault returns a short-lived Vault token.
+5. ESO uses the Vault token to ask for the secret.
+6. The policy allows that path, so Vault returns the value.
 
 **Vault capabilities:**
 - ✅ **Static secrets** — store and retrieve secrets (like AWS Secrets Manager)

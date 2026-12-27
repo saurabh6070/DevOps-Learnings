@@ -10,6 +10,17 @@
 
 ## 🔄 2. PV/PVC Lifecycle Stages
 
+![Animated flow: a PV is provisioned and Available, becomes Bound to a PVC, is used by a Pod, becomes Released when the PVC is deleted, and is then kept or deleted by its reclaim policy](images/21-pv-lifecycle.gif)
+
+*The status of the PV at each stage*
+
+1. The PV is created by an administrator or a StorageClass. Its status is Available.
+2. A PVC that fits is matched to it. The status of both is Bound.
+3. A Pod mounts the PVC and reads and writes data.
+4. The PVC is deleted. The PV is Released, and nobody else can claim it yet.
+5. With the policy Retain, the data stays until an administrator cleans up.
+6. With the policy Delete, the PV and the disk behind it are removed.
+
 ```
 🅿️ Provisioning ──▶ 🔗 Binding ──▶ 📦 Using ──▶ 🗑️ Releasing ──▶ ♻️ Reclaiming
 ```
@@ -149,6 +160,16 @@ spec:
 > 👉 Once the Pod is deleted, the PVC will also get deleted.
 > 👉 Depending on the **Reclaim Policy** defined on the PV:
 > - If policy = `Retain` 🛡️ → PV moves to **`Released`** 🟡 state (data is preserved, but PV is not automatically reusable).
+
+![Animated flow: you delete a PVC that a Pod still uses, the PVC waits in Terminating, you delete the Pod, and only then is the PVC removed](images/21-pvc-stuck-terminating.gif)
+
+*A finalizer protects a PVC that is in use*
+
+1. You delete the PVC while a Pod is still using it.
+2. The finalizer kubernetes.io/pvc-protection keeps the PVC, so it waits in Terminating.
+3. You delete the Pod. If a Deployment owns it, scale that down instead, or a new Pod takes its place.
+4. Nothing uses the PVC any more, so it is deleted.
+5. The PV is released, and its reclaim policy decides what happens to the data.
 
 ### 🧭 Deletion Flow Diagram
 

@@ -1,0 +1,97 @@
+{
+  "title": "ResourceQuota and LimitRange",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "rq",
+      "label": "ResourceQuota",
+      "note": "total: 4 CPU",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "lr",
+      "label": "LimitRange",
+      "note": "each: 1 CPU at most",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p1",
+      "label": "Pod 1",
+      "note": "1 CPU",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "p2",
+      "label": "Pod 2",
+      "note": "1 CPU",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "p3",
+      "label": "Pod 3",
+      "note": "500m",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Namespace dev: 2.5 of 4 CPU used",
+      "nodes": [
+        "rq",
+        "lr",
+        "p1",
+        "p2",
+        "p3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "rq",
+      "to": "p1"
+    },
+    {
+      "from": "rq",
+      "to": "p2"
+    },
+    {
+      "from": "rq",
+      "to": "p3"
+    },
+    {
+      "from": "lr",
+      "to": "p3",
+      "dashed": true
+    },
+    {
+      "from": "lr",
+      "to": "p2",
+      "dashed": true
+    },
+    {
+      "from": "lr",
+      "to": "p1",
+      "dashed": true
+    }
+  ]
+}

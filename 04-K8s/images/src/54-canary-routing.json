@@ -1,0 +1,84 @@
+{
+  "title": "Sending 20% of traffic to a new version",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "Client",
+      "note": "in the mesh",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "vs",
+      "label": "VirtualService",
+      "note": "rules for Envoy",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "v1",
+      "label": "reviews v1",
+      "note": "weight 80",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "v2",
+      "label": "reviews v2",
+      "note": "weight 20",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "vs"
+    },
+    {
+      "from": "vs",
+      "to": "v1",
+      "label": "80%"
+    },
+    {
+      "from": "vs",
+      "to": "v2",
+      "label": "20%"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "c>vs",
+      "text": "A client calls the reviews service. Its Envoy proxy follows the VirtualService."
+    },
+    {
+      "edge": "vs>v1",
+      "text": "About 80 of 100 requests go to version 1."
+    },
+    {
+      "edge": "vs>v2",
+      "text": "About 20 of 100 go to the new version 2."
+    },
+    {
+      "node": "v2",
+      "text": "You watch the error rate and response time of version 2."
+    },
+    {
+      "node": "vs",
+      "text": "If it is healthy, change the weights step by step until version 2 gets 100%. If not, set it back to 0."
+    }
+  ]
+}

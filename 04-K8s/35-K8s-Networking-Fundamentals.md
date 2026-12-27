@@ -40,6 +40,16 @@ Before pod-to-pod communication happens, a few things are already in place on ev
 
 When two pods are scheduled on the **same node**:
 
+![Animated flow: a packet leaves Pod A through its veth pair, reaches the node's bridge, and is passed through another veth pair to Pod B](images/35-same-node-pods.gif)
+
+*The packet never leaves the node*
+
+1. Pod A sends a packet to 10.244.1.3. It leaves through Pod A's veth pair and arrives at the bridge.
+2. The bridge knows which port leads to Pod B, as a network switch does.
+3. It passes the packet through Pod B's veth pair. No NAT is involved.
+
+**In more detail:**
+
 1. Each pod has its own network namespace with a **veth pair** connecting it to the node's bridge.
 2. Both veth pairs attach to the **same bridge** on that node.
 3. The bridge acts as a **virtual switch** — traffic between the two pods simply flows through the bridge, like two devices plugged into the same physical switch.
@@ -57,6 +67,16 @@ Pod B (10.244.1.3) ── veth ──┘
 ### 🌍 3.2 Cross-Node Communication
 
 When two pods are on **different nodes**, things get more interesting — because each node typically has its **own private bridge subnet** (e.g., Node1's pods = `10.244.1.0/24`, Node2's pods = `10.244.2.0/24`).
+
+![Animated flow: a packet goes from Pod A to the bridge on node 1, across the node network by routing or in a tunnel, to the bridge on node 2 and on to Pod B](images/35-cross-node-pods.gif)
+
+*The CNI plugin provides the path between the nodes*
+
+1. Pod A sends a packet to 10.244.2.7. It reaches the bridge on node 1.
+2. That address is not on this node, so node 1 looks up a route. The CNI plugin has set one for node 2's Pod range.
+3. The packet crosses the node network, either routed as it is or wrapped in a tunnel such as VXLAN.
+4. Node 2 unwraps it if needed and sends it to its own bridge.
+5. The bridge delivers it. Pod B sees Pod A's real IP, because there was no NAT.
 
 For Pod A (on Node 1) to reach Pod B (on Node 2), the traffic must:
 
@@ -91,6 +111,17 @@ Pod IPs are **not stable** — pods are ephemeral:
 ### 🎯 5.1 What a Service Provides
 
 A **Service** is a **stable networking abstraction** in front of a dynamic set of pods. It provides:
+
+![Animated flow: a client Pod sends a request to a Service IP, rules written by kube-proxy pick one of the Pods in the endpoints list, and the answer comes back](images/14-service-request-flow.gif)
+
+*The Service IP is virtual; rules on the node do the work*
+
+1. Kubernetes keeps a list of ready Pods whose labels match the Service's selector.
+2. kube-proxy on every node reads this list.
+3. It writes iptables or IPVS rules for the Service IP.
+4. A Pod sends a request to the Service IP. The rules on its own node catch it.
+5. They replace the Service IP with the IP of one Pod, here Pod B.
+6. Another connection may go to Pod A. This spreads the load.
 
 - 🏷️ A **fixed virtual IP** (ClusterIP) that never changes, regardless of which/how many pods are behind it.
 - 🎛️ **Load balancing** across all matching pod replicas.
@@ -127,6 +158,17 @@ This is handled by **`kube-proxy`**, a component running on **every node**, whic
 ### 🌐 5.4 Service Discovery via DNS
 
 Rather than hardcoding a Service's ClusterIP, pods typically reach Services by **name**, thanks to Kubernetes' internal DNS (usually **CoreDNS**):
+
+![Animated flow: a Pod asks CoreDNS for the name mysql.payroll, CoreDNS returns the Service IP it learned from the API server, and the Pod connects to the Service](images/14-coredns-lookup.gif)
+
+*Pods find Services by name through CoreDNS*
+
+1. CoreDNS watches the API server, so it knows every Service and its IP.
+2. The application asks for mysql.payroll. The search list in /etc/resolv.conf turns it into mysql.payroll.svc.cluster.local.
+3. The query goes to the CoreDNS Service IP, which is the nameserver in the same file.
+4. CoreDNS answers with the Service IP.
+5. The application connects to that IP.
+6. The Service passes the connection to a MySQL Pod.
 
 - Every Service automatically gets a DNS entry, e.g.:
   ```

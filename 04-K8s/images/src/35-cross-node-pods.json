@@ -1,0 +1,129 @@
+{
+  "title": "Two Pods on different nodes",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Pod A",
+      "note": "10.244.1.2",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "b1",
+      "label": "Bridge",
+      "note": "10.244.1.0/24",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "e1",
+      "label": "Node 1 eth0",
+      "note": "192.168.1.11",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "e2",
+      "label": "Node 2 eth0",
+      "note": "192.168.1.12",
+      "at": [
+        1,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "b2",
+      "label": "Bridge",
+      "note": "10.244.2.0/24",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "b",
+      "label": "Pod B",
+      "note": "10.244.2.7",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Node 1",
+      "nodes": [
+        "a",
+        "b1",
+        "e1"
+      ]
+    },
+    {
+      "label": "Node 2",
+      "nodes": [
+        "b",
+        "b2",
+        "e2"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b1"
+    },
+    {
+      "from": "b1",
+      "to": "e1"
+    },
+    {
+      "from": "e1",
+      "to": "e2",
+      "label": "network"
+    },
+    {
+      "from": "e2",
+      "to": "b2"
+    },
+    {
+      "from": "b2",
+      "to": "b"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "a>b1",
+      "text": "Pod A sends a packet to 10.244.2.7. It reaches the bridge on node 1."
+    },
+    {
+      "edge": "b1>e1",
+      "text": "That address is not on this node, so node 1 looks up a route. The CNI plugin has set one for node 2's Pod range."
+    },
+    {
+      "edge": "e1>e2",
+      "text": "The packet crosses the node network, either routed as it is or wrapped in a tunnel such as VXLAN."
+    },
+    {
+      "edge": "e2>b2",
+      "text": "Node 2 unwraps it if needed and sends it to its own bridge."
+    },
+    {
+      "edge": "b2>b",
+      "text": "The bridge delivers it. Pod B sees Pod A's real IP, because there was no NAT."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "title": "Two ways to use Ceph",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "p1",
+      "label": "PVC",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "v1",
+      "label": "PV",
+      "note": "with Ceph details",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "c",
+      "label": "Ceph cluster",
+      "note": "monitors, pools",
+      "at": [
+        3,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "p2",
+      "label": "PVC",
+      "note": "names a class",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "sc",
+      "label": "StorageClass",
+      "note": "with Ceph details",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "v2",
+      "label": "PV",
+      "note": "created for you",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Coupling mode",
+      "nodes": [
+        "p1",
+        "v1"
+      ]
+    },
+    {
+      "label": "Decoupling mode",
+      "nodes": [
+        "p2",
+        "sc",
+        "v2"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "p1",
+      "to": "v1"
+    },
+    {
+      "from": "v1",
+      "to": "c"
+    },
+    {
+      "from": "p2",
+      "to": "sc"
+    },
+    {
+      "from": "sc",
+      "to": "v2"
+    },
+    {
+      "from": "v2",
+      "to": "c"
+    }
+  ]
+}

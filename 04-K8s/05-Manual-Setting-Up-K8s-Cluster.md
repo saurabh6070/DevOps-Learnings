@@ -1,5 +1,16 @@
 # Manual Setting Up K8s Cluster
 
+![Animated flow: you initialise the control plane with kubeadm, install Calico, then run the join command on a worker, which registers with the control plane](images/05-kubeadm-cluster-setup.gif)
+
+*The order of the whole setup*
+
+1. On the master, install containerd, kubelet, kubeadm and kubectl, then run kubeadm init.
+2. kubeadm starts the control plane and prints a join command with a token and a CA hash.
+3. Install Calico. Until a Pod network exists, the nodes stay NotReady.
+4. Prepare the worker in the same way, then run the join command on it.
+5. The worker proves itself with the token, gets its certificate and registers.
+6. A Calico Pod starts on the worker, and the node becomes Ready.
+
 ---
 
 ## 1. 📘 Kubernetes Cluster Setup on AWS (Ubuntu Master Node)
@@ -186,6 +197,19 @@ kubectl get nodes
 ## 3. 📘 Pod Interfaces with Calico CNI
 
 Calico is a Container Network Interface (CNI) plugin that provides networking and network policy enforcement.
+
+![Animated flow: the kubelet asks containerd for a Pod sandbox, containerd calls the Calico plugin, which creates a veth pair, assigns a Pod IP and adds a route on the node](images/05-calico-pod-interface.gif)
+
+*From a scheduled Pod to a working eth0*
+
+1. The kubelet asks containerd to create the Pod's sandbox, which has its own network namespace.
+2. containerd calls the Calico CNI plugin.
+3. Calico creates a veth pair, a virtual cable. One end stays on the host.
+4. The other end becomes eth0 inside the Pod, with an IP from the Pod network range.
+5. A route on the node sends traffic for that Pod IP to the host end.
+6. Packets can now travel through the veth pair, in both directions.
+
+> ⚠️ **Correction:** The steps below say the host end of the veth pair joins a Calico-managed bridge. Calico does not use a bridge by default: the host end is a `cali...` interface, and the node reaches the Pod through a route. See [Calico's data path](https://docs.tigera.io/calico/latest/reference/architecture/data-path).
 
 ### 🔹 How Pod Interfaces Are Created
 

@@ -1,0 +1,132 @@
+{
+  "title": "Which port belongs to what",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "k",
+      "label": "kubectl",
+      "note": "and all components",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "6443",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "etcd",
+      "label": "etcd",
+      "note": "2379 client, 2380 peer",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "cm",
+      "label": "Controller manager",
+      "note": "10257",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "sch",
+      "label": "Scheduler",
+      "note": "10259",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "u",
+      "label": "Users",
+      "note": "from outside",
+      "at": [
+        0,
+        2
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "np",
+      "label": "NodePort Services",
+      "note": "30000-32767",
+      "at": [
+        1,
+        2
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "kub",
+      "label": "kubelet",
+      "note": "10250",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Control plane node",
+      "nodes": [
+        "api",
+        "etcd",
+        "cm",
+        "sch"
+      ]
+    },
+    {
+      "label": "Worker node",
+      "nodes": [
+        "np",
+        "kub"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "k",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "etcd"
+    },
+    {
+      "from": "api",
+      "to": "kub",
+      "via": [
+        [
+          1.5,
+          0.5
+        ],
+        [
+          1.5,
+          1.5
+        ]
+      ]
+    },
+    {
+      "from": "u",
+      "to": "np"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "title": "CSI calls from PVC to mounted disk",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "k8s",
+      "label": "Kubernetes",
+      "note": "needs a volume",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "csi",
+      "label": "CSI driver",
+      "note": "controller part",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "back",
+      "label": "Storage backend",
+      "note": "such as AWS EBS",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "nodep",
+      "label": "CSI driver",
+      "note": "node part",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "sees a folder",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "k8s",
+      "to": "csi",
+      "label": "RPC"
+    },
+    {
+      "from": "csi",
+      "to": "back"
+    },
+    {
+      "from": "k8s",
+      "to": "nodep",
+      "label": "RPC"
+    },
+    {
+      "from": "nodep",
+      "to": "pod",
+      "label": "mount"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "k8s>csi",
+      "text": "A new PVC needs storage, so Kubernetes calls CreateVolume on the driver."
+    },
+    {
+      "edge": "csi>back",
+      "text": "The driver creates the disk on the storage backend."
+    },
+    {
+      "edge": "k8s>csi",
+      "text": "When a Pod is scheduled, Kubernetes calls ControllerPublishVolume."
+    },
+    {
+      "edge": "csi>back",
+      "text": "The driver attaches the disk to the Pod's node."
+    },
+    {
+      "edge": "k8s>nodep",
+      "text": "On that node, the kubelet calls NodePublishVolume."
+    },
+    {
+      "edge": "nodep>pod",
+      "text": "The driver mounts the disk, and the Pod sees it as a folder."
+    }
+  ]
+}

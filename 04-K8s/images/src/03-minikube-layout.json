@@ -1,0 +1,93 @@
+{
+  "title": "What Minikube creates on your VM",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "mini",
+      "label": "minikube CLI",
+      "note": "minikube start",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "docker",
+      "label": "Docker",
+      "note": "the driver",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "cp",
+      "label": "Control plane",
+      "note": "API server, etcd",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "kubectl",
+      "label": "kubectl",
+      "note": "your commands",
+      "at": [
+        0,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "pods",
+      "label": "Your Pods",
+      "note": "same node",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Ubuntu VM",
+      "nodes": [
+        "mini",
+        "docker",
+        "cp",
+        "kubectl",
+        "pods"
+      ]
+    },
+    {
+      "label": "Minikube container",
+      "nodes": [
+        "cp",
+        "pods"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "mini",
+      "to": "docker"
+    },
+    {
+      "from": "docker",
+      "to": "cp"
+    },
+    {
+      "from": "kubectl",
+      "to": "cp"
+    },
+    {
+      "from": "cp",
+      "to": "pods"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "title": "Prometheus and Grafana in a cluster",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "g",
+      "label": "Grafana",
+      "note": "dashboards",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "p",
+      "label": "Prometheus",
+      "note": "collects and stores",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "am",
+      "label": "Alertmanager",
+      "note": "sends alerts",
+      "at": [
+        2,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "ne",
+      "label": "node-exporter",
+      "note": "CPU, memory, disk",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "ks",
+      "label": "kube-state-metrics",
+      "note": "state of objects",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "app",
+      "label": "App Pods",
+      "note": "/metrics",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "g",
+      "to": "p",
+      "label": "PromQL"
+    },
+    {
+      "from": "p",
+      "to": "am",
+      "label": "alerts"
+    },
+    {
+      "from": "p",
+      "to": "ne"
+    },
+    {
+      "from": "p",
+      "to": "ks"
+    },
+    {
+      "from": "p",
+      "to": "app"
+    }
+  ]
+}

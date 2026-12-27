@@ -16,6 +16,10 @@ A **Service** is a stable networking abstraction that sits in front of a dynamic
 
 Kubernetes offers three primary Service types, each expanding accessibility outward — from **internal-only** to **fully external**.
 
+![Diagram: a LoadBalancer contains a NodePort, which contains a ClusterIP, which reaches the Pods](images/15-service-types.png)
+
+*LoadBalancer includes NodePort, and NodePort includes ClusterIP*
+
 ### 🏠 2.1 ClusterIP (Default)
 
 - 🔒 Exposes the Service on an **internal-only virtual IP**, reachable **only from within the cluster**.
@@ -71,6 +75,16 @@ spec:
 - 🔁 Builds on top of **NodePort**, which itself builds on **ClusterIP** — so all three layers exist simultaneously under the hood.
 - ✅ The standard way to expose a production service to the **public internet** on cloud-managed Kubernetes clusters.
 
+![Animated flow: a user reaches the cloud load balancer, which sends the request to a node port; rules on the node choose a Pod, which may be on another node](images/15-loadbalancer-path.gif)
+
+*From the internet to a Pod*
+
+1. The user opens the public address of the load balancer.
+2. The load balancer sends the request to the same node port on any healthy node.
+3. Service rules on that node choose one of the matching Pods.
+4. The Pod may run on another node. The request is forwarded over the Pod network.
+5. The container receives it on its targetPort.
+
 ```yaml
 apiVersion: v1
 kind: Service
@@ -104,6 +118,16 @@ spec:
 - A Service uses a **label selector** to find matching Pods (e.g., `app: backend`).
 - Kubernetes maintains an **Endpoints** (or **EndpointSlice**) object listing the **current IPs of all matching, healthy Pods**.
 - This list updates automatically as Pods scale up/down or are replaced — **the Service's VIP itself never changes**.
+
+![Animated flow: a Pod is replaced and gets a new IP, the endpoint controller updates the EndpointSlice, kube-proxy updates its rules, and clients keep using the same Service IP](images/15-endpoints-update.gif)
+
+*Pod IPs change; the Service IP does not*
+
+1. A Pod dies, and its replacement gets a new IP.
+2. When the new Pod is ready, the controller sees that its labels match the selector.
+3. It adds the new IP to the EndpointSlice. The old one has been removed.
+4. kube-proxy on every node updates its rules.
+5. Clients still use the same Service IP and notice nothing.
 
 ```bash
 kubectl describe svc backend-service
@@ -139,6 +163,17 @@ Every Service automatically gets a DNS record in the form:
 2. Pod's `/etc/resolv.conf` also includes a **search path** so short names like `db-service` automatically expand to the full FQDN.
 3. CoreDNS watches the Kubernetes API for Services/Pods and dynamically serves DNS records — **no manual DNS record management needed**.
 4. The resolved name returns the Service's **ClusterIP** (stable VIP), not individual pod IPs.
+
+![Animated flow: a Pod asks CoreDNS for the name mysql.payroll, CoreDNS returns the Service IP it learned from the API server, and the Pod connects to the Service](images/14-coredns-lookup.gif)
+
+*Pods find Services by name through CoreDNS*
+
+1. CoreDNS watches the API server, so it knows every Service and its IP.
+2. The application asks for mysql.payroll. The search list in /etc/resolv.conf turns it into mysql.payroll.svc.cluster.local.
+3. The query goes to the CoreDNS Service IP, which is the nameserver in the same file.
+4. CoreDNS answers with the Service IP.
+5. The application connects to that IP.
+6. The Service passes the connection to a MySQL Pod.
 
 ```bash
 # Inspect a pod's DNS config

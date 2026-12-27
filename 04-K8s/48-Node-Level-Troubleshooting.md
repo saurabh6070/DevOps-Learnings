@@ -23,6 +23,17 @@ Understanding node pressure is therefore a **prerequisite skill** before you tro
 
 The **kubelet** runs a background process called the **Node Problem Detector / eviction manager**, which periodically checks resource usage against configured thresholds and reports the results as **Node Conditions** — visible via:
 
+![Animated flow: the kubelet sees that free memory is below the threshold, sets MemoryPressure on the node, a taint keeps new Pods away, and it evicts Pods until memory is free](images/48-node-eviction.gif)
+
+*The node protects itself by evicting Pods*
+
+1. The kubelet checks the node's resources and finds memory.available below 100Mi.
+2. It reports the condition MemoryPressure=True, and the node gets a matching taint.
+3. The scheduler stops placing Pods there unless they tolerate this taint.
+4. The kubelet evicts Pods that use more than they requested. BestEffort Pods requested nothing, so they are usually first.
+5. Pods within their requests, such as Guaranteed Pods, are the last to go.
+6. When enough memory is free, the condition returns to False.
+
 ```bash
 kubectl describe node <node-name>
 ```

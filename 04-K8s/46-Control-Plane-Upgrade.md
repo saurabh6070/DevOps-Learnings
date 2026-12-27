@@ -8,6 +8,17 @@
 
 Upgrading a Kubernetes cluster is done **component by component**, in a specific order, using the `kubeadm` tool. The **Master (Control-Plane) Node** must always be upgraded **before** any Worker Nodes.
 
+![Animated flow: install the new kubeadm, check the plan, apply the upgrade, upgrade the kubelet and kubectl, uncordon the node, then continue with the workers](images/46-control-plane-upgrade.gif)
+
+*kubeadm first, then the control plane, then the kubelet*
+
+1. Back up etcd first. Then unhold kubeadm, install the target version and hold it again.
+2. kubeadm upgrade plan checks the cluster and shows the versions you can go to.
+3. kubeadm upgrade apply upgrades the API server, controller manager, scheduler, etcd, kube-proxy and CoreDNS.
+4. Drain the node, install the new kubelet and kubectl, then reload systemd and restart the kubelet.
+5. kubectl get nodes now shows the new version. Uncordon the node.
+6. Upgrade the worker nodes, one at a time.
+
 This guide covers **two methods** to upgrade the Master Node:
 - ✅ **Method 1** — A detailed, real-world walkthrough (Ubuntu/Debian, `apt`) with full command output.
 - ✅ **Method 2** — A concise, step-by-step checklist form of the same process.

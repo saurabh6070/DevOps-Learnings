@@ -8,6 +8,10 @@ A **ResourceQuota** is a Kubernetes API object, scoped at the **Namespace level*
 - It limits the **sum total** across **all Pods/objects in the namespace**.
 - Once a quota is applied, every Pod created in that namespace **must specify** `requests`/`limits` (if the quota tracks compute resources) — otherwise the Pod creation is **rejected**.
 
+![Diagram: the ResourceQuota limits the total of all Pods in the namespace dev, and the LimitRange limits each container](images/25-quota-vs-limitrange.png)
+
+*One watches the total, the other watches each container*
+
 Think of it like a "budget" assigned to a team (namespace) — no matter how many people (Pods) are in the team, they all must collectively stay within the budget.
 
 ---
@@ -54,6 +58,19 @@ Quotas can be restricted further using **scopes**, so they apply only to a subse
 ---
 
 ## 4. ⚙️ How Enforcement Works
+
+![Animated flow: a new Pod reaches the API server, the quota check adds its request to what is already used, and the Pod is either saved or rejected with Forbidden](images/25-quota-enforcement.gif)
+
+*The check happens before the Pod is saved*
+
+1. You create a Pod in a namespace that has a quota.
+2. The ResourceQuota admission controller adds the Pod's requests and limits to what is already used.
+3. If the total stays within the hard values, the Pod is allowed.
+4. The Pod is saved, and the used values go up.
+5. Another Pod arrives, and this time the total would be too high.
+6. It is rejected with 403 Forbidden: exceeded quota. With a Deployment, you see this in the events of its ReplicaSet.
+
+**In more detail:**
 
 1. Admin creates a `ResourceQuota` object in a namespace.
 2. Kubernetes **admission controller** (`ResourceQuota`) intercepts every new object creation request in that namespace.

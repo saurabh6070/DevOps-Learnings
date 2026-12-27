@@ -1,0 +1,110 @@
+{
+  "title": "Where kubectl top gets its numbers",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "Containers",
+      "note": "CPU and memory",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "k",
+      "label": "kubelet",
+      "note": "with cAdvisor inside",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "ms",
+      "label": "Metrics Server",
+      "note": "keeps latest values",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "top",
+      "label": "kubectl top",
+      "at": [
+        0,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "metrics.k8s.io",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "k"
+    },
+    {
+      "from": "ms",
+      "to": "k",
+      "label": "collect"
+    },
+    {
+      "from": "k",
+      "to": "ms",
+      "label": "usage"
+    },
+    {
+      "from": "top",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "ms"
+    },
+    {
+      "from": "api",
+      "to": "top",
+      "label": "table"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "c>k",
+      "text": "cAdvisor, inside each kubelet, measures the containers on its node."
+    },
+    {
+      "edge": "ms>k",
+      "text": "Metrics Server asks every kubelet for its numbers, every 15 seconds by default."
+    },
+    {
+      "edge": "k>ms",
+      "text": "It keeps only the latest values, in memory. There is no history."
+    },
+    {
+      "edge": "top>api",
+      "text": "You run kubectl top. The request goes to the API server."
+    },
+    {
+      "edge": "api>ms",
+      "text": "The API server passes it on to Metrics Server."
+    },
+    {
+      "edge": "api>top",
+      "text": "The current usage comes back to your terminal."
+    }
+  ]
+}

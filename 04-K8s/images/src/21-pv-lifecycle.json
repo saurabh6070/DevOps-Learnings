@@ -1,0 +1,114 @@
+{
+  "title": "Life of a PersistentVolume",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "prov",
+      "label": "Provisioning",
+      "note": "PV is Available",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "bind",
+      "label": "Binding",
+      "note": "PV is Bound",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "use",
+      "label": "Using",
+      "note": "a Pod mounts it",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "rel",
+      "label": "Releasing",
+      "note": "PV is Released",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "keep",
+      "label": "Retain",
+      "note": "data is kept",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "del",
+      "label": "Delete",
+      "note": "PV and disk removed",
+      "at": [
+        2,
+        2
+      ],
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "prov",
+      "to": "bind"
+    },
+    {
+      "from": "bind",
+      "to": "use"
+    },
+    {
+      "from": "use",
+      "to": "rel"
+    },
+    {
+      "from": "rel",
+      "to": "keep"
+    },
+    {
+      "from": "rel",
+      "to": "del"
+    }
+  ],
+  "steps": [
+    {
+      "node": "prov",
+      "text": "The PV is created by an administrator or a StorageClass. Its status is Available."
+    },
+    {
+      "edge": "prov>bind",
+      "text": "A PVC that fits is matched to it. The status of both is Bound."
+    },
+    {
+      "edge": "bind>use",
+      "text": "A Pod mounts the PVC and reads and writes data."
+    },
+    {
+      "edge": "use>rel",
+      "text": "The PVC is deleted. The PV is Released, and nobody else can claim it yet."
+    },
+    {
+      "edge": "rel>keep",
+      "text": "With the policy Retain, the data stays until an administrator cleans up."
+    },
+    {
+      "edge": "rel>del",
+      "text": "With the policy Delete, the PV and the disk behind it are removed."
+    }
+  ]
+}

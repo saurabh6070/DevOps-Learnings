@@ -1,0 +1,129 @@
+{
+  "title": "What happens after kubectl apply",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "kubectl",
+      "note": "apply -f deployment.yaml",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "front door",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "etcd",
+      "label": "etcd",
+      "note": "cluster state",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "cm",
+      "label": "Controller manager",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "sched",
+      "label": "Scheduler",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "kubelet",
+      "label": "kubelet",
+      "note": "on the chosen node",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "rt",
+      "label": "Container runtime",
+      "note": "containerd",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "api",
+      "label": "manifest"
+    },
+    {
+      "from": "api",
+      "to": "etcd",
+      "label": "save"
+    },
+    {
+      "from": "cm",
+      "to": "api"
+    },
+    {
+      "from": "sched",
+      "to": "api"
+    },
+    {
+      "from": "kubelet",
+      "to": "api"
+    },
+    {
+      "from": "kubelet",
+      "to": "rt",
+      "label": "start"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "user>api",
+      "text": "kubectl sends your manifest to the API server, which checks who you are and whether the YAML is valid."
+    },
+    {
+      "edge": "api>etcd",
+      "text": "The API server saves the Deployment in etcd. This is the desired state."
+    },
+    {
+      "edge": "cm>api",
+      "text": "The controller manager notices the Deployment and creates a ReplicaSet, then the Pods, through the API server."
+    },
+    {
+      "edge": "sched>api",
+      "text": "The scheduler finds Pods without a node, picks one for each, and records the choice."
+    },
+    {
+      "edge": "kubelet>api",
+      "text": "The kubelet on that node sees that a Pod has been assigned to it."
+    },
+    {
+      "edge": "kubelet>rt",
+      "text": "The kubelet asks the container runtime to pull the image and start the containers."
+    }
+  ]
+}

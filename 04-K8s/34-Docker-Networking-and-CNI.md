@@ -8,6 +8,10 @@ Understanding how Docker networks containers — and the CNI standard that Kuber
 
 When you run a container, Docker lets you choose **how** it connects to the network. There are three main options:
 
+![Diagram: with none the container has no network, with host it uses the host's own interface, and with bridge it connects through docker0](images/34-docker-network-modes.png)
+
+*Bridge is the default*
+
 ### 🚫 None
 - The container is **not attached to any network** at all.
 - It **cannot communicate** with the host or with any other container.
@@ -83,6 +87,16 @@ docker run -p 8080:80 nginx
 ```
 
 Any traffic hitting **port 8080 on the host** gets forwarded to **port 80 inside the container** — Docker implements this exactly the same way we did manually earlier with `iptables` DNAT rules.
+
+![Animated flow: a client calls port 8080 on the host, an iptables rule changes the destination to port 80 of the container, and the answer goes back the same way](images/34-port-mapping.gif)
+
+*The host's port 8080 leads to the container's port 80*
+
+1. The client calls port 8080 on the host's IP.
+2. A rule that Docker created changes the destination to the container's IP and port 80.
+3. The packet goes to the bridge.
+4. The bridge delivers it to nginx.
+5. The answer passes through the host, so the client only ever sees host:8080.
 
 ### 🧾 Comparing the iptables Rules
 
@@ -168,6 +182,16 @@ Instead, Docker has its **own** networking standard called:
 ## ☸️ 4. How Kubernetes Uses CNI
 
 Since Kubernetes needs a standardized way to plug in networking solutions, it relies on **CNI**, not Docker's native networking.
+
+![Animated flow: the runtime creates a container without a network, calls the CNI plugin with ADD, and the plugin connects it and assigns an IP](images/34-cni-flow.gif)
+
+*The runtime creates the namespace; the plugin connects it*
+
+1. Kubernetes asks the container runtime for a new Pod.
+2. The runtime creates a network namespace with no connection.
+3. It calls the CNI plugin with ADD, the container ID and the namespace.
+4. The plugin adds an interface, assigns an IP and sets the routes.
+5. When the Pod is removed, the plugin is called with DEL to clean up.
 
 ### 🔄 The Flow
 

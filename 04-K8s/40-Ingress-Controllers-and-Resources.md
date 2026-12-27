@@ -8,6 +8,10 @@ Ingress brings **Layer 7 (HTTP/HTTPS) load balancing** to Kubernetes — routing
 
 Imagine a website with two pages — **Page 1** (`URL-1`) and **Page 2** (`URL-2`) — each served by a different set of pods:
 
+![Diagram: without Ingress every page needs its own load balancer; with Ingress one controller serves both pages](images/40-with-and-without-ingress.png)
+
+*One load balancer and one place for certificates, instead of one per page*
+
 - 🌐 **Page 1** → served by **Pod1** (and scales out automatically as traffic increases).
 - 🌐 **Page 2** → served by **Pod2** (and scales out automatically as traffic increases).
 
@@ -28,6 +32,16 @@ Imagine a website with two pages — **Page 1** (`URL-1`) and **Page 2** (`URL-2
 
 - It understands **HTTP/HTTPS** — meaning it can route based on **URL paths** and **hostnames/domain names**, not just IP/port like a Layer 4 load balancer.
 - ⚠️ **Important:** Ingress **does not replace** the need to expose something to the outside world — you **still need** to expose the Ingress itself using a **Service** (like `NodePort`) or a **cloud-native load balancer** (like an AWS Application Load Balancer).
+
+![Animated flow: a user opens my-online-store.com/wear, the request goes through a load balancer to the Ingress controller, which reads the path and sends it to the wear Service; /watch goes to another Service](images/40-ingress-routing.gif)
+
+*The Ingress controller chooses the Service by path or host name*
+
+1. The controller has read the rules from your Ingress resource.
+2. A user opens my-online-store.com/wear.
+3. The load balancer passes the request to the Ingress controller, which can also handle the TLS certificate.
+4. The path is /wear, so the request goes to the wear Service and its Pods.
+5. A request for /watch goes to the watch Service through the same entry point.
 
 ```
 Internet ──▶ [NodePort / Cloud LB] ──▶ Ingress Controller ──▶ Service A / Service B / Service C

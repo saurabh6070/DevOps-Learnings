@@ -1,0 +1,100 @@
+{
+  "title": "A request through a LoadBalancer Service",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "User",
+      "note": "internet",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "lb",
+      "label": "Cloud load balancer",
+      "note": "port 80",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "n1",
+      "label": "Node 1",
+      "note": "port 31234",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "n2",
+      "label": "Node 2",
+      "note": "port 31234",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "port 8080",
+      "at": [
+        3,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "n1"
+    },
+    {
+      "from": "lb",
+      "to": "n2"
+    },
+    {
+      "from": "n1",
+      "to": "pod"
+    },
+    {
+      "from": "n2",
+      "to": "pod"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "user>lb",
+      "text": "The user opens the public address of the load balancer."
+    },
+    {
+      "edge": "lb>n1",
+      "text": "The load balancer sends the request to the same node port on any healthy node."
+    },
+    {
+      "node": "n1",
+      "text": "Service rules on that node choose one of the matching Pods."
+    },
+    {
+      "edge": "n1>pod",
+      "text": "The Pod may run on another node. The request is forwarded over the Pod network."
+    },
+    {
+      "node": "pod",
+      "text": "The container receives it on its targetPort."
+    }
+  ]
+}

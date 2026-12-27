@@ -8,6 +8,10 @@
 
 Every Kubernetes component listens on a specific port for communication. Knowing these ports is essential for troubleshooting connectivity issues, configuring firewalls, and understanding cluster architecture.
 
+![Diagram: on the control plane the API server uses port 6443, etcd 2379 and 2380, the scheduler 10259 and the controller manager 10257; on a worker the kubelet uses 10250 and NodePort Services use 30000 to 32767](images/38-component-ports.png)
+
+*These are the ports to open in firewalls and security groups*
+
 ### 🎛️ 1.1 Master (Control Plane) Node Ports
 
 | Component | Port | Purpose |
@@ -86,6 +90,10 @@ bridge     dummy  flannel   host-local   loopback  portmap  sbr  tap     vlan
 ### 🗂️ 4.2 Identifying Which CNI Plugin is Actively Configured
 
 To check **which** CNI plugin the cluster is currently configured to use:
+
+![Directory tree: /etc/cni/net.d holds the configuration file that names the plugin, and /opt/cni/bin holds the plugin programs](images/38-cni-directories.png)
+
+*The config file names the plugin; the program with that name does the work*
 
 ```bash
 ls /etc/cni/net.d/

@@ -19,6 +19,10 @@ Create one deployment of nginx with `replicas=3`.
 
 Whenever a Deployment is created, a **ReplicaSet is also created implicitly**, with the same name as that of the Deployment (plus a suffix).
 
+![Diagram: a Deployment owns a ReplicaSet, and the ReplicaSet owns three Pods](images/01-owner-references.png)
+
+*Delete the Deployment, and the objects it owns are cleaned up too*
+
 We could, of course, create 3 separate Pods with the same label without using a Deployment. But if we do:
 
 ```bash
@@ -65,6 +69,10 @@ kubectl create deployment blue --image=nginx --replicas=3 -o yaml > blue.yml
 
 DaemonSets are objects that get created as a **single Pod on every Node** added to the Kubernetes cluster, and get **removed automatically** from Nodes that are removed from the cluster.
 
+![Diagram: a DaemonSet places exactly one log agent Pod on each of three nodes](images/12-daemonset-layout.png)
+
+*Add a node, and it gets its own agent Pod automatically*
+
 These Pods are commonly used for:
 - Log capture
 - Monitoring
@@ -103,6 +111,16 @@ Then edit this file and change the `kind` from `Deployment` to `DaemonSet`. The 
 ### 4.1 What is a Static Pod?
 
 Static Pods are Pods that get created **automatically by the kubelet** when the YAML files of these Pods are placed in the **Pod Manifest Path** of the kubelet. The path is generally:
+
+![Animated flow: a manifest is placed in the kubelet's manifest folder, the kubelet starts the Pod by itself, and a read-only mirror Pod appears in the API server](images/12-static-pod-flow.gif)
+
+*The kubelet runs static Pods without the scheduler*
+
+1. You save a Pod manifest in the folder. No kubectl apply is needed.
+2. The kubelet on this node notices the new file.
+3. It starts the Pod itself. The scheduler and controllers are not involved.
+4. It adds a read-only mirror Pod to the API server, so kubectl get pods shows it.
+5. If you remove the file, the kubelet stops the Pod. Deleting it with kubectl only makes it come back.
 
 ```
 /etc/kubernetes/manifests
@@ -176,6 +194,17 @@ kubectl rollout history deployment/myapp-deployment
 - **Recreate**
   - Deletes all older Pods, then creates Pods with the new image.
   - Application experiences downtime.
+
+![Animated flow: a Deployment scales a new ReplicaSet up while scaling the old one down, so the Service always has Pods to send traffic to](images/12-rolling-update.gif)
+
+*The new ReplicaSet grows while the old one shrinks*
+
+1. You set a new image. The Deployment starts a rolling update.
+2. It creates a new ReplicaSet and adds one Pod with v2.
+3. When the new Pod is ready, the Service sends traffic to it.
+4. The Deployment then removes one Pod from the old ReplicaSet.
+5. These two steps repeat until all the Pods run v2.
+6. The old ReplicaSet stays with 0 Pods, so kubectl rollout undo can scale it up again.
 
 - **Rolling-Update**
   - Deletes Pods one-by-one while creating Pods with the new image at the same time.

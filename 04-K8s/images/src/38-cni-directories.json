@@ -1,0 +1,38 @@
+{
+  "title": "The two CNI folders on a node",
+  "shows": "structure",
+  "tree": [
+    [
+      "/",
+      "the node's filesystem"
+    ],
+    [
+      "  etc/cni/net.d/",
+      "which plugin to use"
+    ],
+    [
+      "    10-flannel.conflist",
+      "first file by name is used; see \"type\""
+    ],
+    [
+      "  opt/cni/bin/",
+      "the plugin programs"
+    ],
+    [
+      "    flannel",
+      "run for each new Pod"
+    ],
+    [
+      "    bridge",
+      "connects Pods to a Linux bridge"
+    ],
+    [
+      "    host-local",
+      "hands out IP addresses"
+    ],
+    [
+      "    portmap",
+      "handles hostPort"
+    ]
+  ]
+}

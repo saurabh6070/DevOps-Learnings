@@ -24,6 +24,10 @@ kubectl get pod --template '{{.status.initContainerStatuses}}' --namespace=<name
 
 To Check pod serving for any service :-
 
+![Diagram: the selector app=web, env=prod matches two Pods that carry both labels and ignores a Pod labelled env=dev](images/09-labels-selectors.png)
+
+*Only Pods that carry every requested label match*
+
 kubectl get svc <service-name> -n <namespace> -o yaml | grep -i selector
 
 If selector is app=my-app, then pod serving for this service is ->

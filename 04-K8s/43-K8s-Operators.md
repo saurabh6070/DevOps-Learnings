@@ -107,6 +107,17 @@ observe → diff (desired vs actual) → act → repeat
 6. The controller updates the CR's **`status`** subresource to reflect the current state.
 7. This loop repeats continuously (event-driven + periodic resync).
 
+![Animated flow: a user applies a MySQLCluster resource, the operator's controller sees it, compares it with the cluster, creates the missing Pods and storage, and updates the status](images/43-operator-loop.gif)
+
+*The same loop runs again after every change*
+
+1. The user applies a custom resource that asks for a MySQL cluster with 3 members.
+2. The operator watches this type of resource and is told about it.
+3. It compares what is wanted with what exists. Nothing exists yet.
+4. It asks the API server for the StatefulSet, PVCs and Services that are needed.
+5. Kubernetes creates them and starts the Pods.
+6. The operator writes the result into the status of the custom resource, and keeps watching.
+
 ---
 
 ## 🆚 5. Operator vs Controller vs Custom Resource

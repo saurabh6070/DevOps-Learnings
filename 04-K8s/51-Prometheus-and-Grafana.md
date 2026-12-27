@@ -21,6 +21,10 @@
 
 ## 🏗️ 2. Architecture in a Kubernetes Cluster
 
+![Diagram: Prometheus collects from node-exporter, kube-state-metrics and application Pods; Grafana queries Prometheus, and Alertmanager receives its alerts](images/51-monitoring-architecture.png)
+
+*Prometheus is in the middle: it collects, stores and answers queries*
+
 ```
                 ┌───────────────────────────┐
                 │        Grafana            │
@@ -58,6 +62,19 @@
 ### 3.1 🔍 How Metric Collection Works
 
 Prometheus uses **service discovery + relabeling** instead of static configs:
+
+![Animated flow: Prometheus asks the API server which targets exist, scrapes each target's metrics page, stores the values, and Grafana reads them](images/51-scrape-flow.gif)
+
+*Prometheus pulls the metrics; the applications do not push them*
+
+1. Prometheus asks the API server for Pods, Services and endpoints.
+2. It keeps the targets that match your annotations or ServiceMonitors.
+3. At every scrape interval it opens the /metrics page of each target.
+4. The target answers with its current values as plain text.
+5. Prometheus stores them with the time and labels such as pod and namespace.
+6. Grafana asks for them with PromQL and draws the graphs.
+
+**In more detail:**
 
 1. Queries the K8s API server for Pods/Services/Endpoints.
 2. Filters targets using **annotations** or **CRDs** (`ServiceMonitor` / `PodMonitor`).
@@ -190,6 +207,16 @@ data:
 ---
 
 ## 🚨 5. Alerting with Alertmanager
+
+![Animated flow: Prometheus checks an alert rule, the alert is first pending, then firing, Alertmanager groups it and sends a message to Slack](images/51-alert-flow.gif)
+
+*Prometheus decides, Alertmanager delivers*
+
+1. Prometheus loads your alert rules.
+2. It checks them regularly. When a condition is true, the alert is pending for the time set in for:.
+3. If it is still true after that time, the alert is firing and goes to Alertmanager.
+4. Alertmanager puts similar alerts together, so you do not get one message for each Pod.
+5. It sends one message to the receiver, here a Slack channel.
 
 ### 5.1 Defining Alert Rules (PrometheusRule CRD)
 

@@ -1,0 +1,106 @@
+{
+  "title": "The HPA control loop",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "ms",
+      "label": "Metrics Server",
+      "note": "average CPU: 80%",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "hpa",
+      "label": "HPA controller",
+      "note": "target CPU: 50%",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "dep",
+      "label": "Deployment",
+      "note": "replicas: 4, then 7",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "pods",
+      "label": "Pods",
+      "note": "share the load",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "k",
+      "label": "kubelets",
+      "note": "measure usage",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ms",
+      "to": "hpa",
+      "label": "usage"
+    },
+    {
+      "from": "hpa",
+      "to": "dep",
+      "label": "scale"
+    },
+    {
+      "from": "dep",
+      "to": "pods"
+    },
+    {
+      "from": "pods",
+      "to": "k"
+    },
+    {
+      "from": "k",
+      "to": "ms"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "ms>hpa",
+      "text": "Every 15 seconds the HPA controller reads the average CPU usage: 80% of the request."
+    },
+    {
+      "node": "hpa",
+      "text": "It calculates 4 x 80 / 50 = 6.4 and rounds up to 7 replicas."
+    },
+    {
+      "edge": "hpa>dep",
+      "text": "It sets the replicas field of the Deployment to 7, but never above maxReplicas."
+    },
+    {
+      "edge": "dep>pods",
+      "text": "The Deployment creates 3 more Pods, and the load is spread over all 7."
+    },
+    {
+      "edge": "pods>k",
+      "text": "The kubelets measure the new, lower usage per Pod."
+    },
+    {
+      "edge": "k>ms",
+      "text": "Metrics Server collects it, and the next round begins. Scaling down waits 5 minutes by default."
+    }
+  ]
+}

@@ -20,6 +20,16 @@ These are the core mechanisms used to **control which Pods can/cannot be schedul
 - **Toleration** is applied on a **Pod**.
 - If a taint is applied on a Node with a specific key-value pair, then **Pods that don't have a matching toleration** for that same key-value pair **can never be scheduled** on that Node.
 
+![Animated flow: a Pod without a toleration is refused by a tainted node and goes to another node, while a Pod with a matching toleration may run on the tainted node](images/29-taint-toleration.gif)
+
+*A toleration is permission, not an invitation*
+
+1. Pod A has no toleration.
+2. node01 has the taint spray=mortein:NoSchedule, so only node02 is possible for Pod A.
+3. Pod B has a toleration that matches the taint.
+4. Pod B is allowed on node01.
+5. It could still go to node02. To force it onto node01, add node affinity as well.
+
 > Taints and Tolerations **do not** tell a Pod to go to a particular node — they only **restrict** which nodes will **reject** the pod. Scheduling *preference* is controlled separately by **Node Affinity**. (Taint/Toleration = "keep out unless allowed"; Node Affinity = "pod prefers to go here.")
 
 ### 1.2 ⌨️ Command Syntax
@@ -268,6 +278,17 @@ tolerations:
 ## 3. 🛠️ Cordon, Drain, and Uncordon
 
 These commands manage **node maintenance** — used when you need to patch, upgrade, or decommission a node without disrupting the cluster.
+
+![Animated flow: drain marks the node unschedulable and evicts its Pods, replacements start on another node, you do the maintenance, and uncordon opens the node again](images/29-drain-uncordon.gif)
+
+*Drain, do the work, uncordon*
+
+1. kubectl drain node01 first cordons the node, so no new Pods are placed on it.
+2. It then evicts the Pods, respecting PodDisruptionBudgets.
+3. Their controllers create replacements, which are scheduled on other nodes.
+4. The node is empty except for DaemonSet and static Pods. Patch it or reboot it now.
+5. kubectl uncordon node01 allows new Pods again.
+6. The moved Pods stay on node02. Nothing moves back automatically.
 
 ### 3.1 🔒 Cordon — Mark Node Unschedulable
 

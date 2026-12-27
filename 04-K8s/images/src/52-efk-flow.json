@@ -1,0 +1,127 @@
+{
+  "title": "A log line travels through EFK",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App Pod",
+      "note": "writes to stdout",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "file",
+      "label": "Log file on node",
+      "note": "/var/log/containers",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "fl",
+      "label": "Fluentd",
+      "note": "DaemonSet",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "es",
+      "label": "Elasticsearch",
+      "note": "StatefulSet",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "kb",
+      "label": "Kibana",
+      "note": "Deployment",
+      "at": [
+        2,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "you",
+      "label": "You",
+      "note": "browser",
+      "at": [
+        1,
+        2
+      ],
+      "color": "gray"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Every node",
+      "nodes": [
+        "app",
+        "file",
+        "fl"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "file"
+    },
+    {
+      "from": "fl",
+      "to": "file",
+      "label": "tail"
+    },
+    {
+      "from": "fl",
+      "to": "es",
+      "label": "send"
+    },
+    {
+      "from": "kb",
+      "to": "es",
+      "label": "search"
+    },
+    {
+      "from": "you",
+      "to": "kb"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "app>file",
+      "text": "The application writes to stdout, and the container runtime saves it in a file on the node."
+    },
+    {
+      "edge": "fl>file",
+      "text": "Fluentd, one Pod on every node, reads new lines from these files."
+    },
+    {
+      "node": "fl",
+      "text": "It parses each line and adds the Pod name, namespace and labels."
+    },
+    {
+      "edge": "fl>es",
+      "text": "It sends the result to Elasticsearch, which indexes and stores it."
+    },
+    {
+      "edge": "you>kb",
+      "text": "You search for an error in Kibana."
+    },
+    {
+      "edge": "kb>es",
+      "text": "Kibana gets the matching lines from Elasticsearch, even if the Pod is long gone."
+    }
+  ]
+}

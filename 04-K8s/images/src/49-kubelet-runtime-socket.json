@@ -1,0 +1,101 @@
+{
+  "title": "The chain behind a Ready node",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "node status",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "k",
+      "label": "kubelet",
+      "note": "systemd service",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "sock",
+      "label": "containerd.sock",
+      "note": "CRI socket",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "cd",
+      "label": "containerd",
+      "note": "systemd service",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "c",
+      "label": "Containers",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "k",
+      "to": "api",
+      "label": "status"
+    },
+    {
+      "from": "k",
+      "to": "sock",
+      "label": "CRI"
+    },
+    {
+      "from": "sock",
+      "to": "cd"
+    },
+    {
+      "from": "cd",
+      "to": "c"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "k>sock",
+      "text": "The kubelet sends its requests through /run/containerd/containerd.sock."
+    },
+    {
+      "edge": "sock>cd",
+      "text": "containerd listens on this socket."
+    },
+    {
+      "edge": "cd>c",
+      "text": "It pulls images and starts the containers."
+    },
+    {
+      "edge": "k>api",
+      "text": "The kubelet reports to the API server that the node is Ready."
+    },
+    {
+      "node": "cd",
+      "text": "Now containerd stops, or the socket path in the kubelet's settings is wrong."
+    },
+    {
+      "edge": "k>api",
+      "text": "The kubelet cannot reach the runtime, so it reports NotReady. Check containerd first, then the kubelet."
+    }
+  ]
+}

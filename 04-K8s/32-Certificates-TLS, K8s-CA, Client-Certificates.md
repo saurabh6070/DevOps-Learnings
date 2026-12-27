@@ -45,6 +45,16 @@ Uses **two keys**:
 - 🤝 **Asymmetric encryption** is used just to **securely exchange a symmetric key**
 - 🔁 **All further communication** then uses **symmetric encryption** (faster, since only one key is needed)
 
+![Animated flow: the server sends its certificate, the client checks it with the CA, both agree on a shared key, and then all data is encrypted with that key](images/32-tls-hybrid.gif)
+
+*Asymmetric keys to begin, one shared key for the data. This is a simplified view of TLS 1.3*
+
+1. The client says hello and sends its part of a key exchange.
+2. The server answers with its part and its certificate, and signs with its private key to prove the certificate is its own.
+3. The client checks that a CA it trusts signed the certificate.
+4. Both sides now calculate the same symmetric key. The key itself was never sent.
+5. All further data is encrypted with that key, which is much faster.
+
 This hybrid model is exactly how **TLS/HTTPS** works.
 
 ---
@@ -162,6 +172,16 @@ openssl x509 -req -in ca.csr -signkey ca.key -out ca.crt
 
 ## 👤 Generating Client Certificates (e.g., Admin User)
 
+![Animated flow: the admin creates a private key, then a signing request, the cluster CA signs it, and the admin uses the certificate to log in to the API server](images/32-client-certificate-flow.gif)
+
+*The private key never leaves its owner*
+
+1. You create a private key. Keep it secret.
+2. With it you create a signing request that holds your name (CN) and group (O).
+3. The request, but not the private key, goes to the CA.
+4. The CA signs it with ca.key and returns a certificate.
+5. You log in with the certificate. The API server checks the signature against ca.crt and takes the user name from CN and the group from O.
+
 ```bash
 # 1. Generate the admin's private key
 openssl genrsa -out admin.key 2048
@@ -176,6 +196,10 @@ openssl x509 -req -in admin.csr -CA ca.crt -CAkey ca.key -out admin.crt
 > 🔁 **The same pattern applies to every Kubernetes component** — API server, kubelet, scheduler, controller-manager, etcd, etc. Each gets its own key + CSR + CA-signed certificate.
 
 ### 🧩 Typical Kubernetes Certificates Signed by the CA
+
+![Diagram: the cluster CA signs the certificates of the API server, kubelet, scheduler, controller manager and admin user](images/32-cluster-ca-trust.png)
+
+*Every component trusts the others because they trust the same CA*
 
 | Component | 🏷️ Common Name (CN) Pattern |
 |---|---|

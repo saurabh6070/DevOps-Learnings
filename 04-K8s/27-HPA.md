@@ -12,6 +12,17 @@ The **Horizontal Pod Autoscaler (HPA)** is a Kubernetes controller that automati
 
 ## ⚙️ 2. How HPA Works (Architecture)
 
+![Animated flow: the HPA controller reads CPU usage from Metrics Server, calculates that seven replicas are needed instead of four, and updates the Deployment, which adds Pods](images/27-hpa-loop.gif)
+
+*One round of the loop, with the numbers from section 3*
+
+1. Every 15 seconds the HPA controller reads the average CPU usage: 80% of the request.
+2. It calculates 4 x 80 / 50 = 6.4 and rounds up to 7 replicas.
+3. It sets the replicas field of the Deployment to 7, but never above maxReplicas.
+4. The Deployment creates 3 more Pods, and the load is spread over all 7.
+5. The kubelets measure the new, lower usage per Pod.
+6. Metrics Server collects it, and the next round begins. Scaling down waits 5 minutes by default.
+
 ```
 Metrics Server / Custom Metrics API
               │
@@ -227,6 +238,10 @@ kubectl describe hpa webapp-hpa
 ---
 
 ## 🔍 14. HPA vs VPA vs Cluster Autoscaler
+
+![Diagram: HPA adds more Pods, VPA makes a Pod larger, and Cluster Autoscaler adds nodes](images/27-three-autoscalers.png)
+
+*They solve different problems and are often used together*
 
 | Feature | HPA | VPA | Cluster Autoscaler |
 |---|---|---|---|

@@ -26,6 +26,10 @@ Ephemeral storage exists only as long as the Pod exists.
 - All **containers inside the same Pod** can read and write to it — they share it like roommates sharing a shelf.
 - **Different Pods never share an `emptyDir`** — each Pod gets its own private copy.
 
+![Diagram: two Pods of one Deployment each have a private emptyDir; the two containers inside one Pod share theirs](images/22-emptydir-per-pod.png)
+
+*Shared between containers in a Pod, never between Pods*
+
 ```yaml
 volumes:
   - name: shared-data
@@ -333,6 +337,16 @@ The administrator defines and provisions the storage resource explicitly.
 After that, the user creates a Persistent Volume Claim (PVC).
 Kubernetes then binds the PVC to an already available PV that matches the requirements.
 
+![Animated flow: an administrator creates a disk and a PV, a user creates a PVC, Kubernetes binds them, and the Pod mounts the storage](images/20-static-provisioning.gif)
+
+*The administrator prepares the storage first*
+
+1. The administrator creates the storage by hand.
+2. They then create a PV that points to it.
+3. Later, a user creates a PVC that asks for a size and an access mode.
+4. Kubernetes binds the PVC to a PV that fits. If none fits, the PVC stays Pending.
+5. The Pod names the PVC and gets the storage.
+
 ### ✅ Key Points
 
 - PV creation is manual and done in advance.
@@ -348,6 +362,17 @@ Kubernetes then binds the PVC to an already available PV that matches the requir
 - The user directly creates a Persistent Volume Claim (PVC).
 - Kubernetes automatically provisions a PV on-demand based on the request.
 - This is made possible through a **StorageClass**, which defines how storage should be dynamically created.
+
+![Animated flow: a user creates a PVC that names a StorageClass, the provisioner creates the disk and the PV, the PVC is bound, and the Pod uses it](images/20-dynamic-provisioning.gif)
+
+*The PVC triggers everything else*
+
+1. A user creates a PVC with a storageClassName. No PV exists yet.
+2. Kubernetes looks up that StorageClass.
+3. The class names the provisioner that should do the work.
+4. The provisioner creates the disk and a matching PV.
+5. The new PV is bound to the PVC.
+6. The Pod uses the PVC. With volumeBindingMode WaitForFirstConsumer, the disk is created only once this Pod is scheduled.
 
 ### ✅ Key Points
 
@@ -418,6 +443,10 @@ ceph -s
 ```
 
 ## 🔄 8. Using Ceph in Kubernetes
+
+![Diagram: in coupling mode the PV itself holds the Ceph details, and in decoupling mode a StorageClass holds them and creates the PV](images/22-ceph-coupling.png)
+
+*Decoupling keeps the Ceph details in one place*
 
 ### 🔹 Coupling Mode
 PV directly references Ceph storage backend (tight coupling). Pod template specifies Ceph details.

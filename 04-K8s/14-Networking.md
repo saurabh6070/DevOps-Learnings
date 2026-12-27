@@ -12,6 +12,17 @@ Controllers in Kubernetes ensure the desired state of the cluster is maintained.
 ## 🔧 2. Services in Kubernetes
 Pods are ephemeral — their IPs change when recreated or scaled. Services provide a **stable endpoint** for Pod communication.
 
+![Animated flow: a client Pod sends a request to a Service IP, rules written by kube-proxy pick one of the Pods in the endpoints list, and the answer comes back](images/14-service-request-flow.gif)
+
+*The Service IP is virtual; rules on the node do the work*
+
+1. Kubernetes keeps a list of ready Pods whose labels match the Service's selector.
+2. kube-proxy on every node reads this list.
+3. It writes iptables or IPVS rules for the Service IP.
+4. A Pod sends a request to the Service IP. The rules on its own node catch it.
+5. They replace the Service IP with the IP of one Pod, here Pod B.
+6. Another connection may go to Pod A. This spreads the load.
+
 ### 🔹 How Services Work
 - Services map to **Endpoints** using label selectors.  
 - An Endpoint object is automatically created with the same name as the Service.  
@@ -199,6 +210,17 @@ The IP-Range allocated to Pods(in kubelet) and IP-Range allocated to Services(in
 ---
 
 ## 📡 8. CoreDNS
+
+![Animated flow: a Pod asks CoreDNS for the name mysql.payroll, CoreDNS returns the Service IP it learned from the API server, and the Pod connects to the Service](images/14-coredns-lookup.gif)
+
+*Pods find Services by name through CoreDNS*
+
+1. CoreDNS watches the API server, so it knows every Service and its IP.
+2. The application asks for mysql.payroll. The search list in /etc/resolv.conf turns it into mysql.payroll.svc.cluster.local.
+3. The query goes to the CoreDNS Service IP, which is the nameserver in the same file.
+4. CoreDNS answers with the Service IP.
+5. The application connects to that IP.
+6. The Service passes the connection to a MySQL Pod.
 
  - Before v1.12 → kube-dns. After v1.12 → CoreDNS.
  - CoreDNS runs as a Deployment with 2 Pods.

@@ -6,6 +6,10 @@ Pods are the smallest deployable units in Kubernetes, and they can fail for many
 
 This guide covers the three most commonly seen Pod issues, their root causes, and step-by-step troubleshooting approaches.
 
+![Diagram: a Pod is scheduled, its image is pulled, the container starts and runs; failing at the first stage gives Pending, at the second ImagePullBackOff, and at the third CrashLoopBackOff](images/47-where-pods-fail.png)
+
+*The status tells you which stage failed*
+
 ---
 
 ## 🔍 How to Start Troubleshooting Any Pod Issue
@@ -74,6 +78,17 @@ kubectl logs <pod-name> -n <namespace> --previous   # for the last crashed conta
 
 ### 🧩 What It Means
 `CrashLoopBackOff` means the container **starts, then crashes repeatedly**, and Kubernetes keeps trying to restart it with an increasing backoff delay between attempts.
+
+![Animated flow: a container starts, crashes, the kubelet waits, and restarts it, with a wait that doubles each time up to five minutes](images/47-crashloop-backoff.gif)
+
+*BackOff is the waiting time between restarts*
+
+1. The kubelet starts the container.
+2. The application fails and exits.
+3. The kubelet waits 10 seconds before trying again. The status is CrashLoopBackOff.
+4. It restarts the container in the same Pod.
+5. Each crash doubles the wait, up to 5 minutes. It is reset after 10 minutes without a crash.
+6. kubectl logs --previous shows the output of the container that crashed.
 
 ### ⚠️ Common Causes
 | Cause | Description |

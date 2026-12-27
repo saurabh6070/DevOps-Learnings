@@ -1,0 +1,102 @@
+{
+  "title": "Stacked and external etcd",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "a1",
+      "label": "API server",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "e1",
+      "label": "etcd",
+      "note": "static Pod",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "a2",
+      "label": "API server",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "e2",
+      "label": "etcd 1",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "e3",
+      "label": "etcd 2",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "e4",
+      "label": "etcd 3",
+      "at": [
+        2,
+        2
+      ],
+      "color": "purple"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Control plane node",
+      "nodes": [
+        "a1",
+        "e1"
+      ]
+    },
+    {
+      "label": "Control plane",
+      "nodes": [
+        "a2"
+      ]
+    },
+    {
+      "label": "Separate etcd nodes",
+      "nodes": [
+        "e2",
+        "e3",
+        "e4"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "a1",
+      "to": "e1"
+    },
+    {
+      "from": "a2",
+      "to": "e2"
+    },
+    {
+      "from": "a2",
+      "to": "e3"
+    },
+    {
+      "from": "a2",
+      "to": "e4"
+    }
+  ]
+}

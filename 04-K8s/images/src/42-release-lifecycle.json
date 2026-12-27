@@ -1,0 +1,81 @@
+{
+  "title": "Install, upgrade, roll back",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "r1",
+      "label": "Revision 1",
+      "note": "2 replicas",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r2",
+      "label": "Revision 2",
+      "note": "5 replicas",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "r3",
+      "label": "Revision 3",
+      "note": "2 replicas again",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "gone",
+      "label": "Uninstalled",
+      "note": "release removed",
+      "at": [
+        3,
+        0
+      ],
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "r1",
+      "to": "r2",
+      "label": "upgrade"
+    },
+    {
+      "from": "r2",
+      "to": "r3",
+      "label": "rollback 1"
+    },
+    {
+      "from": "r3",
+      "to": "gone",
+      "label": "uninstall"
+    }
+  ],
+  "steps": [
+    {
+      "node": "r1",
+      "text": "helm install creates the release with revision 1."
+    },
+    {
+      "edge": "r1>r2",
+      "text": "helm upgrade changes the settings and creates revision 2."
+    },
+    {
+      "edge": "r2>r3",
+      "text": "helm rollback my-release 1 brings back the settings of revision 1, saved as revision 3."
+    },
+    {
+      "edge": "r3>gone",
+      "text": "helm uninstall removes the objects and the history."
+    }
+  ]
+}

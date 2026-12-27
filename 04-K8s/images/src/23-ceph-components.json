@@ -1,0 +1,128 @@
+{
+  "title": "The parts of a Ceph cluster",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "rbd",
+      "label": "RBD client",
+      "note": "block storage",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "fs",
+      "label": "CephFS client",
+      "note": "file storage",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "s3",
+      "label": "S3 client",
+      "note": "object storage",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "mds",
+      "label": "MDS",
+      "note": "file metadata",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "rgw",
+      "label": "RGW",
+      "note": "S3 gateway",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "osd",
+      "label": "OSDs",
+      "note": "one per disk, hold data",
+      "at": [
+        1,
+        2
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "mon",
+      "label": "MONs",
+      "note": "cluster map, quorum",
+      "at": [
+        0,
+        3
+      ],
+      "color": "green"
+    },
+    {
+      "id": "mgr",
+      "label": "MGR",
+      "note": "dashboard, metrics",
+      "at": [
+        2,
+        3
+      ],
+      "color": "green"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Ceph cluster",
+      "nodes": [
+        "mds",
+        "rgw",
+        "osd",
+        "mon",
+        "mgr"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "rbd",
+      "to": "osd"
+    },
+    {
+      "from": "fs",
+      "to": "mds"
+    },
+    {
+      "from": "s3",
+      "to": "rgw"
+    },
+    {
+      "from": "rgw",
+      "to": "osd"
+    },
+    {
+      "from": "mds",
+      "to": "osd"
+    },
+    {
+      "from": "osd",
+      "to": "mon"
+    },
+    {
+      "from": "osd",
+      "to": "mgr"
+    }
+  ]
+}

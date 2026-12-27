@@ -160,6 +160,10 @@ ip netns exec red route
 
 To let two namespaces talk to each other, create a **virtual Ethernet (veth) pair** — think of it as a virtual patch cable with one end in each namespace.
 
+![Diagram: the namespaces red and blue are joined by a veth pair with one end in each](images/33-veth-pair.png)
+
+*What goes in at one end comes out at the other*
+
 ### 1️⃣ Create the Virtual Link & Attach to Namespaces
 ```bash
 ip link add veth-red type peer name veth-blue
@@ -196,6 +200,10 @@ ip netns exec red arp
 ## 🌉 7. Connecting Multiple Namespaces via a Virtual Switch (Bridge)
 
 For connecting **more than two** namespaces, Linux provides a **virtual bridge** — acting like a switch that all namespaces plug into.
+
+![Diagram: the namespaces red, blue and green each connect by a veth pair to the bridge v-net-0 on the host](images/33-linux-bridge.png)
+
+*The bridge works like a network switch inside the host*
 
 ### 1️⃣ Create a Linux Bridge (on the Host)
 ```bash
@@ -287,6 +295,17 @@ ping 192.168.15.3
 ## 🌍 8. Enabling Internet Access for Namespaces (NAT)
 
 To let a namespace reach **external networks/IPs**, the host must perform **NAT (masquerading)** so outside networks see traffic as coming from the host, not the internal namespace.
+
+![Animated flow: a packet leaves the blue namespace, the host replaces its private source address with its own, and the reply is translated back](images/33-nat-masquerade.gif)
+
+*NAT hides the private address behind the host's address*
+
+1. The packet goes to the default gateway, which is the bridge.
+2. The host forwards it. IP forwarding must be enabled.
+3. The host replaces 192.168.15.2 with its own address and remembers this.
+4. The reply comes back to the host's address.
+5. The host changes the destination back to 192.168.15.2.
+6. The reply arrives in the namespace.
 
 ### 🛡️ Enable NAT (Masquerade) on the Host
 ```bash

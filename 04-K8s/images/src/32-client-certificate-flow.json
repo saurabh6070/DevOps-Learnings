@@ -1,0 +1,99 @@
+{
+  "title": "Making a client certificate",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "key",
+      "label": "admin.key",
+      "note": "private key",
+      "at": [
+        0,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "csr",
+      "label": "admin.csr",
+      "note": "CN=kube-admin",
+      "at": [
+        1,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "ca",
+      "label": "Cluster CA",
+      "note": "ca.key and ca.crt",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "crt",
+      "label": "admin.crt",
+      "note": "signed certificate",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "trusts ca.crt",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "key",
+      "to": "csr"
+    },
+    {
+      "from": "csr",
+      "to": "ca",
+      "label": "please sign"
+    },
+    {
+      "from": "ca",
+      "to": "crt",
+      "label": "sign"
+    },
+    {
+      "from": "crt",
+      "to": "api",
+      "label": "log in"
+    }
+  ],
+  "steps": [
+    {
+      "node": "key",
+      "text": "You create a private key. Keep it secret."
+    },
+    {
+      "edge": "key>csr",
+      "text": "With it you create a signing request that holds your name (CN) and group (O)."
+    },
+    {
+      "edge": "csr>ca",
+      "text": "The request, but not the private key, goes to the CA."
+    },
+    {
+      "edge": "ca>crt",
+      "text": "The CA signs it with ca.key and returns a certificate."
+    },
+    {
+      "edge": "crt>api",
+      "text": "You log in with the certificate. The API server checks the signature against ca.crt and takes the user name from CN and the group from O."
+    }
+  ]
+}

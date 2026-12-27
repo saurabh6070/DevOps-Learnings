@@ -1,0 +1,92 @@
+{
+  "title": "An operator at work",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "User",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "stores the CR in etcd",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "op",
+      "label": "Operator",
+      "note": "controller Pod",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "res",
+      "label": "StatefulSet, PVCs, Services",
+      "note": "the actual state",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "api",
+      "label": "MySQLCluster"
+    },
+    {
+      "from": "api",
+      "to": "op",
+      "label": "watch"
+    },
+    {
+      "from": "op",
+      "to": "api",
+      "label": "create, status"
+    },
+    {
+      "from": "api",
+      "to": "res"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "user>api",
+      "text": "The user applies a custom resource that asks for a MySQL cluster with 3 members."
+    },
+    {
+      "edge": "api>op",
+      "text": "The operator watches this type of resource and is told about it."
+    },
+    {
+      "node": "op",
+      "text": "It compares what is wanted with what exists. Nothing exists yet."
+    },
+    {
+      "edge": "op>api",
+      "text": "It asks the API server for the StatefulSet, PVCs and Services that are needed."
+    },
+    {
+      "edge": "api>res",
+      "text": "Kubernetes creates them and starts the Pods."
+    },
+    {
+      "edge": "op>api",
+      "text": "The operator writes the result into the status of the custom resource, and keeps watching."
+    }
+  ]
+}

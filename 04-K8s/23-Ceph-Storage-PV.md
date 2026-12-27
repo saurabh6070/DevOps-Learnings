@@ -20,6 +20,10 @@
 | **MDS** (Metadata Server) | 🗂️ | Required only for CephFS — manages file metadata |
 | **RGW** (Gateway) | 🌐 | Optional — provides S3/Swift object API |
 
+![Diagram: monitors keep the cluster map, managers provide the dashboard, OSDs store the data on disks, the MDS serves CephFS, and RBD, CephFS and S3 clients use them](images/23-ceph-components.png)
+
+*OSDs hold the data; MDS and RGW are needed only for CephFS and S3*
+
 ---
 
 ## 🏗️ 2. Setting Up a Ceph Cluster From Scratch (using `cephadm`)
@@ -121,6 +125,17 @@ This guide focuses on **Approach A** (external Ceph cluster + `ceph-csi`), since
 ## ⚙️ 4. Deploying the Ceph-CSI Controller & Node Plugins
 
 The **CSI (Container Storage Interface) driver** is what lets Kubernetes talk to Ceph.
+
+![Animated flow: a PVC triggers the Ceph CSI provisioner, which creates an RBD image and a PV, and the node plugin maps and mounts it for the Pod](images/23-ceph-csi-flow.gif)
+
+*The provisioner creates the volume; the node plugin mounts it*
+
+1. You create a PVC whose StorageClass uses the Ceph RBD driver.
+2. The provisioner creates an RBD image in the Ceph pool.
+3. A PV that points to this image is created.
+4. The PVC is bound to the PV.
+5. When a Pod is scheduled, the plugin on that node maps the RBD image as a disk.
+6. It mounts the disk, and the Pod can read and write.
 
 ### 🧩 CSI Architecture
 

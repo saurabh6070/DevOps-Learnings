@@ -44,6 +44,16 @@ Every `NetworkPolicy` object is built from four key parts:
 
 This policy allows traffic **into** all pods in the `default` namespace, but **only** from pods labeled `role: frontend`, and **only** on ports `80` and `443`.
 
+![Animated flow: traffic from a frontend Pod on port 80 matches the policy and reaches the backend, while traffic from another Pod is dropped](images/39-policy-check.gif)
+
+*What is not allowed is dropped*
+
+1. A Pod with the label role: frontend calls port 80.
+2. The policy allows this label and port, so the traffic goes through.
+3. A Pod without that label calls the same port.
+4. No rule allows it, so the packets are dropped. The caller sees a timeout, not an error message.
+5. The frontend Pod on any other port, such as 22, is dropped as well.
+
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -188,6 +198,16 @@ spec:
 ## 🧪 8. Important Real-World Gotcha: Don't Forget DNS!
 
 If you apply a **deny-all egress** policy, pods will **also lose the ability to resolve DNS** (since DNS queries to CoreDNS are themselves outbound traffic) — breaking service discovery entirely.
+
+![Animated flow: with egress denied, a Pod cannot ask CoreDNS for an address, so its connection fails; adding a rule for port 53 makes the lookup work](images/39-dns-egress-gotcha.gif)
+
+*Allow port 53, or no name will resolve*
+
+1. The Pod wants to reach db-service, so it first needs the IP and sends a DNS query.
+2. Egress is denied, and nothing allows DNS. The query is dropped, and the app reports that it cannot resolve the name.
+3. You add an egress rule for UDP and TCP port 53 to CoreDNS. The lookup now works.
+4. The Pod knows the IP and tries to connect to the database.
+5. This needs its own egress rule, for port 5432.
 
 ✅ Always pair a deny-all egress policy with an explicit **allow rule for DNS** (typically UDP/TCP port `53` to the `kube-system` namespace running CoreDNS):
 

@@ -163,6 +163,10 @@ The kubelet on a Worker node communicates with the Kube API-Server. This raises 
 
 Across multiple masters, the Controller-Manager and Kube-Scheduler run in **Active-Standby** mode rather than Active-Active. A leader election takes place among all the Controller-Manager/Scheduler instances, and leadership is re-verified every **15s**.
 
+![Diagram: a kubelet reaches three API servers through a load balancer; only one scheduler and controller manager pair is the leader while the others stand by](images/02-ha-control-plane.png)
+
+*API servers all work at once; the scheduler and controller manager have one leader*
+
 
 ##### 🗄️ ETCD Behavior
 

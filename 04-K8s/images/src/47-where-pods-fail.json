@@ -1,0 +1,104 @@
+{
+  "title": "Where a Pod can get stuck",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "s",
+      "label": "1. Schedule",
+      "note": "find a node",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "i",
+      "label": "2. Pull image",
+      "note": "from the registry",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "c",
+      "label": "3. Start container",
+      "note": "run the command",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "r",
+      "label": "Running",
+      "at": [
+        3,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "f1",
+      "label": "Pending",
+      "note": "resources, taints, PVC",
+      "at": [
+        0,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "f2",
+      "label": "ImagePullBackOff",
+      "note": "wrong name or login",
+      "at": [
+        1,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "f3",
+      "label": "CrashLoopBackOff",
+      "note": "app error, OOMKilled",
+      "at": [
+        2,
+        1
+      ],
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s",
+      "to": "i"
+    },
+    {
+      "from": "i",
+      "to": "c"
+    },
+    {
+      "from": "c",
+      "to": "r"
+    },
+    {
+      "from": "s",
+      "to": "f1",
+      "label": "fails"
+    },
+    {
+      "from": "i",
+      "to": "f2",
+      "label": "fails"
+    },
+    {
+      "from": "c",
+      "to": "f3",
+      "label": "fails"
+    }
+  ]
+}

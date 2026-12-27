@@ -1,0 +1,114 @@
+{
+  "title": "One entry point, many Services",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "u",
+      "label": "User",
+      "note": "browser",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "note": "or NodePort",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "ing",
+      "label": "Ingress controller",
+      "note": "NGINX",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "w",
+      "label": "wear Service",
+      "note": "path /wear",
+      "at": [
+        3,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "v",
+      "label": "watch Service",
+      "note": "path /watch",
+      "at": [
+        3,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "res",
+      "label": "Ingress resource",
+      "note": "the routing rules",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "lb",
+      "label": "https"
+    },
+    {
+      "from": "lb",
+      "to": "ing"
+    },
+    {
+      "from": "res",
+      "to": "ing",
+      "label": "rules"
+    },
+    {
+      "from": "ing",
+      "to": "w",
+      "label": "/wear"
+    },
+    {
+      "from": "ing",
+      "to": "v",
+      "label": "/watch"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "res>ing",
+      "text": "The controller has read the rules from your Ingress resource."
+    },
+    {
+      "edge": "u>lb",
+      "text": "A user opens my-online-store.com/wear."
+    },
+    {
+      "edge": "lb>ing",
+      "text": "The load balancer passes the request to the Ingress controller, which can also handle the TLS certificate."
+    },
+    {
+      "edge": "ing>w",
+      "text": "The path is /wear, so the request goes to the wear Service and its Pods."
+    },
+    {
+      "edge": "ing>v",
+      "text": "A request for /watch goes to the watch Service through the same entry point."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Two ways to give a Pod its settings",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "cm",
+      "label": "ConfigMap",
+      "note": "log level, URLs",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "sec",
+      "label": "Secret",
+      "note": "passwords, keys",
+      "at": [
+        0,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "env",
+      "label": "Environment variables",
+      "note": "read at start",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "vol",
+      "label": "Mounted files",
+      "note": "updated later",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "c",
+      "label": "Container",
+      "note": "your application",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cm",
+      "to": "env"
+    },
+    {
+      "from": "cm",
+      "to": "vol"
+    },
+    {
+      "from": "sec",
+      "to": "env"
+    },
+    {
+      "from": "sec",
+      "to": "vol"
+    },
+    {
+      "from": "env",
+      "to": "c"
+    },
+    {
+      "from": "vol",
+      "to": "c"
+    }
+  ]
+}

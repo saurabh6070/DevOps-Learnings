@@ -1,0 +1,77 @@
+{
+  "title": "A DaemonSet runs one Pod per node",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "ds",
+      "label": "DaemonSet",
+      "note": "log agent",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p1",
+      "label": "Agent Pod",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "p2",
+      "label": "Agent Pod",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "p3",
+      "label": "Agent Pod",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Node 1",
+      "nodes": [
+        "p1"
+      ]
+    },
+    {
+      "label": "Node 2",
+      "nodes": [
+        "p2"
+      ]
+    },
+    {
+      "label": "Node 3",
+      "nodes": [
+        "p3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "ds",
+      "to": "p1"
+    },
+    {
+      "from": "ds",
+      "to": "p2"
+    },
+    {
+      "from": "ds",
+      "to": "p3"
+    }
+  ]
+}

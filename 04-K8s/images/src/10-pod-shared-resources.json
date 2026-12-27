@@ -1,0 +1,75 @@
+{
+  "title": "What containers in a Pod share",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App container",
+      "note": "writes logs",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "side",
+      "label": "Sidecar container",
+      "note": "ships logs",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "net",
+      "label": "Network namespace",
+      "note": "one IP, localhost",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "vol",
+      "label": "Shared volume",
+      "note": "/var/log",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "groups": [
+    {
+      "label": "One Pod on one node",
+      "nodes": [
+        "app",
+        "side",
+        "net",
+        "vol"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "net"
+    },
+    {
+      "from": "side",
+      "to": "net"
+    },
+    {
+      "from": "app",
+      "to": "vol"
+    },
+    {
+      "from": "side",
+      "to": "vol"
+    }
+  ]
+}

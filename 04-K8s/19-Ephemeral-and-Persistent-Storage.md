@@ -9,6 +9,10 @@ Kubernetes offers different ways to provide storage to Pods and containers, broa
 - ⚡ **Ephemeral Storage** — tied to the lifecycle of the Pod; data is lost when the Pod is deleted or rescheduled
 - 🗄️ **Persistent Storage** — exists independently of the Pod's lifecycle; data survives Pod restarts, deletions, and rescheduling
 
+![Diagram: emptyDir data lives inside the Pod, hostPath data lives on the node, and persistent volume data lives outside the node](images/19-storage-lifetimes.png)
+
+*The further the data is from the Pod, the longer it survives*
+
 Choosing the right storage type depends on whether the application needs data to survive beyond the life of a single Pod.
 
 ---
@@ -106,6 +110,10 @@ spec:
 ### 3.1 📌 What is Persistent Storage?
 
 Persistent storage provides data that **outlives the Pod**. Even if a Pod is deleted, crashes, or is rescheduled to a different node, the data remains intact and can be reattached to a new Pod.
+
+![Diagram: a Pod uses a PVC, the PVC is bound to a PV, the PV points to a real disk, and a StorageClass can create the PV automatically](images/19-pod-pvc-pv.png)
+
+*The Pod knows only the claim, not the disk behind it*
 
 **🔑 Key characteristics:**
 - 🔄 Decoupled from the Pod's lifecycle

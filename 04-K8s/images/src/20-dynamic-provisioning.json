@@ -1,0 +1,119 @@
+{
+  "title": "Dynamic provisioning",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "User",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "pvc",
+      "label": "PVC",
+      "note": "names the class",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "sc",
+      "label": "StorageClass",
+      "note": "names the provisioner",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "prov",
+      "label": "Provisioner",
+      "note": "CSI driver",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "pv",
+      "label": "PV",
+      "note": "made for you",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "pvc",
+      "label": "create"
+    },
+    {
+      "from": "pvc",
+      "to": "sc"
+    },
+    {
+      "from": "sc",
+      "to": "prov"
+    },
+    {
+      "from": "prov",
+      "to": "pv",
+      "label": "disk and PV"
+    },
+    {
+      "from": "pvc",
+      "to": "pv",
+      "label": "bind"
+    },
+    {
+      "from": "pod",
+      "to": "pvc"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "user>pvc",
+      "text": "A user creates a PVC with a storageClassName. No PV exists yet."
+    },
+    {
+      "edge": "pvc>sc",
+      "text": "Kubernetes looks up that StorageClass."
+    },
+    {
+      "edge": "sc>prov",
+      "text": "The class names the provisioner that should do the work."
+    },
+    {
+      "edge": "prov>pv",
+      "text": "The provisioner creates the disk and a matching PV."
+    },
+    {
+      "edge": "pvc>pv",
+      "text": "The new PV is bound to the PVC."
+    },
+    {
+      "edge": "pod>pvc",
+      "text": "The Pod uses the PVC. With volumeBindingMode WaitForFirstConsumer, the disk is created only once this Pod is scheduled."
+    }
+  ]
+}

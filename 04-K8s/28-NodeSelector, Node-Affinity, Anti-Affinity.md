@@ -32,6 +32,16 @@ kubectl get nodes --show-labels
 
 `nodeSelector` is the simplest form of node selection — a plain key-value match.
 
+![Animated flow: a Pod asks for a node labelled disktype=ssd, the scheduler checks each node's labels, rejects the HDD node and chooses the SSD node](images/28-node-selection.gif)
+
+*The scheduler compares the Pod's rule with the node labels*
+
+1. The Pod's nodeSelector asks for the label disktype=ssd.
+2. The scheduler checks node-2. The label is different, so the node is ruled out.
+3. It checks node-1. The label matches, and the node has enough free capacity.
+4. The Pod is assigned to node-1.
+5. If no node matches, the Pod stays Pending. A preferred node affinity rule would let it run elsewhere.
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -163,6 +173,10 @@ spec:
 ## 🚫 6. Pod Anti-Affinity — Spread Pods Apart
 
 The opposite of pod affinity — **avoid** placing pods together. Commonly used for **high availability** 🌐 (spreading replicas across nodes/zones so one node failure doesn't kill your whole app).
+
+![Diagram: web replicas are spread over three nodes by anti-affinity, and a cache Pod is placed next to one web Pod by affinity](images/28-pod-anti-affinity.png)
+
+*Losing one node now stops only one web replica*
 
 ```yaml
 apiVersion: apps/v1

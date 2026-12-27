@@ -63,6 +63,11 @@ This becomes painful when:
 A **Chart** is a collection of files that describe a related set of Kubernetes resources.
 
 ### 📁 Standard Chart Directory Structure
+
+![Directory tree of a chart: Chart.yaml, values.yaml, a charts folder, and a templates folder with deployment, service, ingress, helper and notes files](images/42-chart-structure.png)
+
+*You mostly edit `values.yaml` and `templates/`*
+
 ```
 mychart/
 ├── Chart.yaml          # 📄 Metadata about the chart (name, version, description)
@@ -115,6 +120,17 @@ spec:
 ```
 
 > 🔑 **Key Idea:** Helm uses **Go templating** (`{{ }}`) to inject values from `values.yaml` into the YAML manifests dynamically.
+
+![Animated flow: Helm combines the templates with the values, renders plain YAML, sends it to the API server, and stores the release in a Secret](images/42-helm-render-flow.gif)
+
+*Rendering happens on your machine*
+
+1. Helm reads the default values and anything you set yourself.
+2. It puts them into the placeholders in the templates.
+3. The result is ordinary Kubernetes YAML. See it with helm template.
+4. Helm sends it to the API server.
+5. Kubernetes creates the objects.
+6. Helm saves this revision as a Secret in the namespace, so it can roll back later.
 
 ---
 
@@ -208,6 +224,15 @@ helm dependency update    # Download chart dependencies
 ---
 
 ## 🔄 8. Helm Release Lifecycle
+
+![Animated flow: helm install creates revision 1, helm upgrade creates revision 2, and helm rollback to 1 creates revision 3 with the old settings](images/42-release-lifecycle.gif)
+
+*A rollback creates a new revision*
+
+1. helm install creates the release with revision 1.
+2. helm upgrade changes the settings and creates revision 2.
+3. helm rollback my-release 1 brings back the settings of revision 1, saved as revision 3.
+4. helm uninstall removes the objects and the history.
 
 ```
 helm install ──► Release (Revision 1)

@@ -28,6 +28,16 @@
 ### 🚇 2.3 Mesh Overlay Network Between Nodes
 Instead of requiring the underlying physical network to know how to route pod-subnet traffic (as plain routing-based CNI setups need), Weave creates an **overlay network**:
 
+![Animated flow: a packet goes from Pod A through the Weave bridge to the Weave agent, which wraps it, sends it across the network to the agent on node 2, which unwraps it and delivers it to Pod B](images/37-weave-cross-node.gif)
+
+*The physical network sees only node IPs*
+
+1. Pod A sends a packet to Pod B's IP. It reaches the Weave bridge on node 1.
+2. Pod B is on another node, so the packet goes to Weave.
+3. Weave puts it inside another packet addressed to node 2 and sends it over the physical network.
+4. Weave on node 2 takes out the original packet.
+5. The bridge delivers it to Pod B.
+
 - 📦 Traffic between pods on **different nodes** is **encapsulated** by the sending node's Weave agent.
 - 🚚 The encapsulated packet is carried across the existing physical network to the destination node — the underlying network only ever sees traffic between **node IPs**, not pod IPs.
 - 📭 The receiving node's Weave agent **decapsulates** the packet and delivers it to the correct local pod via the bridge.

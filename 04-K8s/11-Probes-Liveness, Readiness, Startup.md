@@ -6,6 +6,16 @@
 ## 💓 Liveness Probe
 Checks whether a container is **still running properly**.
 
+![Animated flow: the kubelet checks a container, gets a healthy answer, then several failures in a row, and restarts the container](images/11-liveness-probe.gif)
+
+*A failing liveness probe restarts the container*
+
+1. Every periodSeconds the kubelet sends the probe, here an HTTP request.
+2. A 2xx or 3xx answer means the container is healthy. Nothing changes.
+3. Later the application is stuck. The probe times out or returns an error.
+4. The kubelet counts the failures until they reach failureThreshold, which is 3 by default.
+5. It then stops the container and starts it again in the same Pod.
+
 - If it fails, the kubelet **restarts** the container.
 - Use it to recover from deadlocks or stuck processes.
 
@@ -76,6 +86,17 @@ spec:
 
 ## ✅ Readiness Probe
 Checks whether a container is **ready to receive traffic**.
+
+![Animated flow: a Service sends traffic to two Pods; when Pod 2 fails its readiness probe it gets no traffic, and it is added back when it recovers](images/11-readiness-probe.gif)
+
+*A failing readiness probe stops traffic but does not restart anything*
+
+1. Clients call the Service, not the Pods.
+2. While both Pods are ready, both receive traffic.
+3. Pod 2 fails its readiness probe, perhaps because its database is slow.
+4. Pod 2 is taken out of the Service's endpoints. Pod 1 gets all the traffic.
+5. The kubelet keeps probing. Pod 2 answers again.
+6. Pod 2 is added back and receives traffic. It was never restarted.
 
 - If it fails, the Pod is **removed from Service endpoints** (no restart).
 - Use it during startup, warm-up, or temporary dependency issues.
@@ -148,6 +169,16 @@ spec:
 
 ## 🚀 Startup Probe
 Checks whether a **slow-starting container** has finished initializing.
+
+![Animated flow: only the startup probe runs at first; when it succeeds, the liveness and readiness probes take over](images/11-startup-probe.gif)
+
+*The startup probe holds back the other two*
+
+1. The container starts. Only the startup probe runs; the other two are off.
+2. It may fail many times while the application boots. That is expected.
+3. After its first success the startup probe stops, and the liveness probe begins.
+4. The readiness probe begins too, and decides when traffic may arrive.
+5. If it never succeeds within failureThreshold x periodSeconds, the container is restarted.
 
 - Disables liveness/readiness checks until it succeeds, avoiding premature restarts.
 - Use for apps with long boot times (legacy apps, large cache warm-up).

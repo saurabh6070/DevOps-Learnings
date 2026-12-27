@@ -1,0 +1,96 @@
+{
+  "title": "Who uses requests and who uses limits",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "request and limit",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "sched",
+      "label": "Scheduler",
+      "note": "reads the request",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "node",
+      "label": "Node",
+      "note": "enforces the limit",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "cpu",
+      "label": "CPU over the limit",
+      "note": "slowed down",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "mem",
+      "label": "Memory over the limit",
+      "note": "OOMKilled",
+      "at": [
+        2,
+        1
+      ],
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pod",
+      "to": "sched"
+    },
+    {
+      "from": "sched",
+      "to": "node"
+    },
+    {
+      "from": "node",
+      "to": "cpu"
+    },
+    {
+      "from": "node",
+      "to": "mem"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "pod>sched",
+      "text": "The scheduler looks only at the request, for example 250m CPU and 64Mi memory."
+    },
+    {
+      "edge": "sched>node",
+      "text": "It picks a node with that much capacity not yet requested by other Pods."
+    },
+    {
+      "node": "node",
+      "text": "The container may use more than its request while the node has some to spare."
+    },
+    {
+      "edge": "node>cpu",
+      "text": "If it reaches its CPU limit, it is throttled. It gets slower but keeps running."
+    },
+    {
+      "edge": "node>mem",
+      "text": "If it goes over its memory limit, it is killed with the reason OOMKilled, then restarted according to its restartPolicy."
+    }
+  ]
+}

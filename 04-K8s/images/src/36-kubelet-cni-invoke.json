@@ -1,0 +1,80 @@
+{
+  "title": "How a CNI plugin is found and run",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "k",
+      "label": "kubelet and runtime",
+      "note": "new Pod",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "conf",
+      "label": "/etc/cni/net.d",
+      "note": "configuration",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "bin",
+      "label": "/opt/cni/bin",
+      "note": "plugin binaries",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "gets an IP",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "k",
+      "to": "conf",
+      "label": "read"
+    },
+    {
+      "from": "k",
+      "to": "bin",
+      "label": "ADD"
+    },
+    {
+      "from": "bin",
+      "to": "pod"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "k>conf",
+      "text": "The first file in alphabetical order says which plugin to use, for example bridge."
+    },
+    {
+      "edge": "k>bin",
+      "text": "The binary with that name is run with ADD, the container ID and the network namespace."
+    },
+    {
+      "edge": "bin>pod",
+      "text": "The plugin creates the interface, assigns an IP and adds the routes."
+    },
+    {
+      "edge": "k>bin",
+      "text": "When the Pod is deleted, the same binary is run with DEL."
+    }
+  ]
+}

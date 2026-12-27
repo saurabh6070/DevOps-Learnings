@@ -135,6 +135,17 @@ ls -lrth snapshot.db
 
 ## ♻️ 5. Restoring the ETCD Cluster from Backup
 
+![Animated flow: etcdctl saves a snapshot of etcd to a file; to recover, you stop the API server, restore the snapshot into a new folder, and point etcd to it](images/44-etcd-backup-restore.gif)
+
+*Restore into a new folder, never over the live one*
+
+1. Before any trouble: etcdctl snapshot save writes the whole cluster state to one file.
+2. To recover, stop the API server first, so that nothing writes to etcd.
+3. etcdctl snapshot restore unpacks the file into a new data folder.
+4. Change the hostPath in the etcd manifest to the new folder.
+5. The kubelet notices the change and restarts etcd with the restored data.
+6. Start the API server again. The cluster is back to the moment of the snapshot; later changes are lost.
+
 ### Step 1 — Stop the API Server
 
 ```bash
@@ -249,6 +260,10 @@ cat /etc/kubernetes/manifests/etcd.yaml | grep -i data-dir
 ---
 
 ## 🏗️ 7. Stacked vs External ETCD
+
+![Diagram: in the stacked layout etcd runs on the control plane node next to the API server, and in the external layout it runs on separate machines](images/44-stacked-vs-external-etcd.png)
+
+*Stacked is simpler; external survives the loss of a control plane node better*
 
 | Type | Description |
 |------|-------------|
@@ -394,6 +409,19 @@ A **read request** can be served by **any** etcd server directly, since etcd gua
 
 ### Writes
 A **write request** follows this flow:
+
+![Animated flow: a write goes to the leader, the leader copies it to two followers, one of them confirms, and with two of three members the write is committed](images/44-raft-write.gif)
+
+*With 3 members, 2 must have the change*
+
+1. A write always goes to the leader. A follower that receives it passes it on.
+2. The leader adds the change to its log and sends it to Follower 1.
+3. It sends the change to Follower 2 at the same time.
+4. Follower 1 has saved it and confirms.
+5. The leader and Follower 1 make 2 of 3. That is the quorum, so the write is committed.
+6. The API server gets its answer without waiting for Follower 2, which catches up later.
+
+**In more detail:**
 
 1. Client sends write → forwarded to the **Leader** node.
 2. Leader applies the change locally.

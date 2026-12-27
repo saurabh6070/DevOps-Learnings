@@ -1,0 +1,83 @@
+{
+  "title": "Startup probe: wait for a slow start",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "Container starts",
+      "note": "slow boot",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "s",
+      "label": "Startup probe",
+      "note": "runs first",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "l",
+      "label": "Liveness probe",
+      "note": "then runs forever",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r",
+      "label": "Readiness probe",
+      "note": "then runs forever",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "s"
+    },
+    {
+      "from": "s",
+      "to": "l",
+      "label": "success"
+    },
+    {
+      "from": "s",
+      "to": "r"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "c>s",
+      "text": "The container starts. Only the startup probe runs; the other two are off."
+    },
+    {
+      "node": "s",
+      "text": "It may fail many times while the application boots. That is expected."
+    },
+    {
+      "edge": "s>l",
+      "text": "After its first success the startup probe stops, and the liveness probe begins."
+    },
+    {
+      "edge": "s>r",
+      "text": "The readiness probe begins too, and decides when traffic may arrive."
+    },
+    {
+      "node": "s",
+      "text": "If it never succeeds within failureThreshold x periodSeconds, the container is restarted."
+    }
+  ]
+}

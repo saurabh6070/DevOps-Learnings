@@ -1,0 +1,93 @@
+{
+  "title": "The fast way to write YAML in the exam",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "cmd",
+      "label": "kubectl create",
+      "note": "--dry-run=client -o yaml",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "file",
+      "label": "dep.yaml",
+      "note": "a valid start",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "ed",
+      "label": "You edit",
+      "note": "add what is missing",
+      "at": [
+        2,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "app",
+      "label": "kubectl apply",
+      "note": "-f dep.yaml",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "chk",
+      "label": "Check",
+      "note": "kubectl get, describe",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cmd",
+      "to": "file",
+      "label": "save"
+    },
+    {
+      "from": "file",
+      "to": "ed"
+    },
+    {
+      "from": "ed",
+      "to": "app"
+    },
+    {
+      "from": "app",
+      "to": "chk"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "cmd>file",
+      "text": "Generate the YAML without creating anything, and save it to a file."
+    },
+    {
+      "edge": "file>ed",
+      "text": "Open the file. The names, labels and selectors are already correct."
+    },
+    {
+      "edge": "ed>app",
+      "text": "Add the fields that the command cannot set, such as a volume or a probe, then save."
+    },
+    {
+      "edge": "app>chk",
+      "text": "Apply the file and check the result. Always do this check in the exam."
+    }
+  ]
+}

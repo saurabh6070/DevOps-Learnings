@@ -1,0 +1,26 @@
+{
+  "title": "Where Docker keeps its data",
+  "shows": "structure",
+  "tree": [
+    [
+      "/var/lib/docker/",
+      "all of Docker's data on this host"
+    ],
+    [
+      "  aufs/",
+      "image layers for the old AUFS driver; newer hosts have overlay2/"
+    ],
+    [
+      "  containers/",
+      "one folder per container: logs and settings"
+    ],
+    [
+      "  image/",
+      "information about images and their layers"
+    ],
+    [
+      "  volumes/",
+      "data of named volumes; survives the container"
+    ]
+  ]
+}

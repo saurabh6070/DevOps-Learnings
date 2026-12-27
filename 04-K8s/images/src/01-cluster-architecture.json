@@ -1,0 +1,136 @@
+{
+  "title": "Inside a Kubernetes cluster",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "cm",
+      "label": "Controller manager",
+      "note": "keeps desired state",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "etcd",
+      "label": "etcd",
+      "note": "cluster state",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "sched",
+      "label": "Scheduler",
+      "note": "picks a node",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "front door",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "proxy",
+      "label": "kube-proxy",
+      "note": "Service rules",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "kubelet",
+      "label": "kubelet",
+      "note": "node agent",
+      "at": [
+        1,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "rt",
+      "label": "Container runtime",
+      "note": "containerd",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "pods",
+      "label": "Pods",
+      "note": "your containers",
+      "at": [
+        2,
+        3
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Control plane",
+      "nodes": [
+        "cm",
+        "etcd",
+        "sched",
+        "api"
+      ]
+    },
+    {
+      "label": "Worker node",
+      "nodes": [
+        "proxy",
+        "kubelet",
+        "rt",
+        "pods"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "cm",
+      "to": "api"
+    },
+    {
+      "from": "sched",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "etcd"
+    },
+    {
+      "from": "proxy",
+      "to": "api"
+    },
+    {
+      "from": "kubelet",
+      "to": "api"
+    },
+    {
+      "from": "kubelet",
+      "to": "rt"
+    },
+    {
+      "from": "rt",
+      "to": "pods"
+    }
+  ]
+}

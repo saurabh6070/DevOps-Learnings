@@ -231,6 +231,10 @@ kubectl describe limitrange payment-ns-limits -n payment-ns
 
 Kubernetes RBAC controls **who can do what to which resources** in the cluster. It is built on four core objects:
 
+![Diagram: a RoleBinding connects a ServiceAccount to a Role within one namespace, and a ClusterRoleBinding connects a subject to a ClusterRole for the whole cluster](images/31-rbac-objects.png)
+
+*The binding connects who with what*
+
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
 │                        RBAC Components                              │
@@ -447,6 +451,16 @@ A compromised Pod in any namespace can reach **any other Pod in the entire clust
 - **Namespace selectors** — allow/block traffic from entire namespaces
 - **IP blocks** — allow/block specific CIDR ranges (for external traffic)
 
+![Animated flow: traffic from a frontend Pod on port 80 matches the policy and reaches the backend, while traffic from another Pod is dropped](images/39-policy-check.gif)
+
+*What is not allowed is dropped*
+
+1. A Pod with the label role: frontend calls port 80.
+2. The policy allows this label and port, so the traffic goes through.
+3. A Pod without that label calls the same port.
+4. No rule allows it, so the packets are dropped. The caller sees a timeout, not an error message.
+5. The frontend Pod on any other port, such as 22, is dropped as well.
+
 > 💡 **Critical point:** NetworkPolicy rules use **label selectors and namespace selectors only** — not IP addresses (for Pod-to-Pod) — because Pod IPs are ephemeral and change on restart.
 
 ---
@@ -619,6 +633,16 @@ kubectl describe networkpolicy default-deny-all -n payment-ns
 ### 🔹 5.1 What is Admission Control?
 
 **Admission Controllers** are plugins that intercept API server requests **after authentication and authorisation, but before the object is persisted to etcd**. There are two types:
+
+![Animated flow: a request passes authentication and authorisation, Kyverno changes and validates it, and it is saved in etcd or rejected](images/55-admission-flow.gif)
+
+*Admission is the last gate before etcd*
+
+1. You apply a Deployment. The API server checks who you are and what RBAC allows.
+2. Mutating policies run first. Kyverno can add missing labels or defaults.
+3. Validating policies then check the final version of the object.
+4. If every policy passes, the object is saved in etcd.
+5. If one fails, for example because the image tag is latest, the request is refused with the policy's message.
 
 ```
 kubectl apply → API Server → Authentication → Authorisation
@@ -1002,6 +1026,17 @@ kubectl get secret db-creds -n payment-ns -o jsonpath='{.data.password}' | base6
 
 **External Secrets Operator (ESO)** is a Kubernetes operator that **pulls secrets from external secret management systems** (HashiCorp Vault, AWS Secrets Manager, GCP Secret Manager, Azure Key Vault) and automatically creates native Kubernetes Secret objects from them.
 
+![Animated flow: an ExternalSecret from Git tells the operator which secret to fetch, the operator reads the value from AWS Secrets Manager or Vault, and writes a Kubernetes Secret that the Pod uses](images/16-eso-sync-flow.gif)
+
+*Git holds only a reference; the real value never goes there*
+
+1. You commit and apply an ExternalSecret. It names the secret but does not contain it.
+2. The External Secrets Operator sees the new object.
+3. It logs in to the secret store, using the connection defined in a SecretStore.
+4. The store returns the current value.
+5. The operator writes the value into a normal Kubernetes Secret, and repeats this at every refreshInterval.
+6. The Pod uses that Secret like any other.
+
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
 │               ESO + Vault — How It Works                                │
@@ -1167,6 +1202,16 @@ spec:
 ## ⚙️ 8. Kubernetes Security in CI/CD
 
 A complete DevSecOps pipeline for Kubernetes deployments:
+
+![Animated flow: a push starts the pipeline, which scans for secrets with GitLeaks, checks manifests with Checkov and Trivy, tests Kyverno policies, and deploys only if everything passes](images/55-secure-pipeline.gif)
+
+*One failed check stops the deployment*
+
+1. A push starts the pipeline. GitLeaks looks for passwords and keys.
+2. Checkov looks for insecure settings in the manifests, such as privileged containers.
+3. Trivy, with scan-type config, checks the manifests too and stops on HIGH or CRITICAL problems.
+4. The Kyverno CLI tests the manifests against your own policies.
+5. Only when all of these pass does the pipeline deploy to the cluster.
 
 ```yaml
 # .github/workflows/k8s-security-pipeline.yaml

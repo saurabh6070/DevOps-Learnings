@@ -1,0 +1,108 @@
+{
+  "title": "MetalLB in Layer 2 mode",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "svc",
+      "label": "Service",
+      "note": "type LoadBalancer",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ctrl",
+      "label": "MetalLB controller",
+      "note": "IPAddressPool",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "cl",
+      "label": "Client",
+      "note": "same network",
+      "at": [
+        0,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "sp",
+      "label": "Speaker on node 1",
+      "note": "answers ARP",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "on any node",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "svc",
+      "to": "ctrl",
+      "label": "needs an IP"
+    },
+    {
+      "from": "ctrl",
+      "to": "svc",
+      "label": "192.168.1.240"
+    },
+    {
+      "from": "cl",
+      "to": "sp",
+      "label": "who has it?"
+    },
+    {
+      "from": "sp",
+      "to": "cl",
+      "label": "node 1"
+    },
+    {
+      "from": "sp",
+      "to": "pod"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "svc>ctrl",
+      "text": "You create a Service of type LoadBalancer. Its EXTERNAL-IP is pending."
+    },
+    {
+      "edge": "ctrl>svc",
+      "text": "The controller gives it a free address from the IPAddressPool."
+    },
+    {
+      "edge": "cl>sp",
+      "text": "A client on the network asks with ARP who has 192.168.1.240."
+    },
+    {
+      "edge": "sp>cl",
+      "text": "One speaker answers with the MAC address of its node."
+    },
+    {
+      "edge": "cl>sp",
+      "text": "The client sends its traffic to that node."
+    },
+    {
+      "edge": "sp>pod",
+      "text": "Service rules on the node pass it to a Pod. If node 1 fails, a speaker on another node takes over."
+    }
+  ]
+}

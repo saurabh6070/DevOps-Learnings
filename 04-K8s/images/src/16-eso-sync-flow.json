@@ -1,0 +1,121 @@
+{
+  "title": "How External Secrets Operator works",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "git",
+      "label": "Git repository",
+      "note": "no secret values",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "es",
+      "label": "ExternalSecret",
+      "note": "path of the secret",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "eso",
+      "label": "ESO controller",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "store",
+      "label": "Secret store",
+      "note": "AWS or Vault",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "sec",
+      "label": "Kubernetes Secret",
+      "note": "created by ESO",
+      "at": [
+        1,
+        2
+      ],
+      "color": "red"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "uses the Secret",
+      "at": [
+        2,
+        2
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "git",
+      "to": "es",
+      "label": "apply"
+    },
+    {
+      "from": "es",
+      "to": "eso"
+    },
+    {
+      "from": "eso",
+      "to": "store",
+      "label": "log in"
+    },
+    {
+      "from": "store",
+      "to": "eso",
+      "label": "value"
+    },
+    {
+      "from": "eso",
+      "to": "sec",
+      "label": "write"
+    },
+    {
+      "from": "sec",
+      "to": "pod"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "git>es",
+      "text": "You commit and apply an ExternalSecret. It names the secret but does not contain it."
+    },
+    {
+      "edge": "es>eso",
+      "text": "The External Secrets Operator sees the new object."
+    },
+    {
+      "edge": "eso>store",
+      "text": "It logs in to the secret store, using the connection defined in a SecretStore."
+    },
+    {
+      "edge": "store>eso",
+      "text": "The store returns the current value."
+    },
+    {
+      "edge": "eso>sec",
+      "text": "The operator writes the value into a normal Kubernetes Secret, and repeats this at every refreshInterval."
+    },
+    {
+      "edge": "sec>pod",
+      "text": "The Pod uses that Secret like any other."
+    }
+  ]
+}

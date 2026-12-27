@@ -1,0 +1,72 @@
+{
+  "title": "Two Pods on the same node",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Pod A",
+      "note": "10.244.1.2",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "br",
+      "label": "Bridge",
+      "note": "cbr0",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "b",
+      "label": "Pod B",
+      "note": "10.244.1.3",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Node 1",
+      "nodes": [
+        "a",
+        "br",
+        "b"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "br",
+      "label": "veth"
+    },
+    {
+      "from": "br",
+      "to": "b",
+      "label": "veth"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "a>br",
+      "text": "Pod A sends a packet to 10.244.1.3. It leaves through Pod A's veth pair and arrives at the bridge."
+    },
+    {
+      "node": "br",
+      "text": "The bridge knows which port leads to Pod B, as a network switch does."
+    },
+    {
+      "edge": "br>b",
+      "text": "It passes the packet through Pod B's veth pair. No NAT is involved."
+    }
+  ]
+}

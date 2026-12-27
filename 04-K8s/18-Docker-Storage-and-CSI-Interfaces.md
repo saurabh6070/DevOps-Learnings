@@ -15,6 +15,10 @@ Docker uses two types of drivers to manage how data is stored and accessed:
 
 Docker's core filesystem lives at:
 
+![Directory tree of /var/lib/docker with the folders aufs, containers, image and volumes and what each one holds](images/18-docker-directory.png)
+
+*The main folders under `/var/lib/docker`*
+
 ```
 /var/lib/docker/
 ├── aufs
@@ -30,6 +34,10 @@ Docker's core filesystem lives at:
 ### 3.1 📚 Layered Architecture
 
 Docker stores images using a **layered architecture**. When a new image is pushed, Docker checks whether any of its layers already match existing layers on the system. Only the new/upper layers that don't already exist are stored.
+
+![Diagram: three read-only image layers are stacked with one thin writable container layer on top](images/18-image-layers.png)
+
+*Only the top layer can be written to, and it is lost with the container*
 
 **Benefits:**
 - Faster uploads
@@ -50,6 +58,10 @@ Docker stores images using a **layered architecture**. When a new image is pushe
 ### 4.1 📦 Volume Mount
 
 Mounting a volume created under `/var/lib/docker/volumes/` into a container is called a **Volume Mount**.
+
+![Diagram: a volume mount uses a folder that Docker manages under /var/lib/docker/volumes, and a bind mount uses any folder you choose on the host](images/18-volume-vs-bind.png)
+
+*Both put host storage in the container; the difference is who manages the folder*
 
 **Step 1 — Create the volume:**
 ```bash
@@ -126,6 +138,17 @@ Kubernetes uses three interfaces to extend support for different backends:
 ## 🔄 8. CSI Communication Flow
 
 Kubernetes (via CSI) communicates with storage drivers using **Remote Procedure Calls (RPCs)** to perform operations on remote storage:
+
+![Animated flow: Kubernetes asks the CSI driver to create a volume, attach it to a node and mount it for the Pod](images/18-csi-flow.gif)
+
+*The main CSI calls, in order*
+
+1. A new PVC needs storage, so Kubernetes calls CreateVolume on the driver.
+2. The driver creates the disk on the storage backend.
+3. When a Pod is scheduled, Kubernetes calls ControllerPublishVolume.
+4. The driver attaches the disk to the Pod's node.
+5. On that node, the kubelet calls NodePublishVolume.
+6. The driver mounts the disk, and the Pod sees it as a folder.
 
 - **Create Volume** — provisions a new volume on the storage backend
 - **Delete Volume** — decommissions an existing volume

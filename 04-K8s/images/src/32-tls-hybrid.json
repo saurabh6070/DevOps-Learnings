@@ -1,0 +1,75 @@
+{
+  "title": "How TLS uses both kinds of encryption",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "Client",
+      "note": "browser or kubectl",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "s",
+      "label": "Server",
+      "note": "private key and certificate",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ca",
+      "label": "CA certificate",
+      "note": "already trusted",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "s",
+      "label": "hello"
+    },
+    {
+      "from": "s",
+      "to": "c",
+      "label": "certificate"
+    },
+    {
+      "from": "ca",
+      "to": "c",
+      "label": "verify"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "c>s",
+      "text": "The client says hello and sends its part of a key exchange."
+    },
+    {
+      "edge": "s>c",
+      "text": "The server answers with its part and its certificate, and signs with its private key to prove the certificate is its own."
+    },
+    {
+      "edge": "ca>c",
+      "text": "The client checks that a CA it trusts signed the certificate."
+    },
+    {
+      "node": "c",
+      "text": "Both sides now calculate the same symmetric key. The key itself was never sent."
+    },
+    {
+      "edge": "c>s",
+      "text": "All further data is encrypted with that key, which is much faster."
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 # 📘 Kubernetes Imperative Commands Cheat Sheet (CKA Exam)
 
+![Animated flow: kubectl create with dry-run writes a YAML file, you edit it, apply it, and check the result](images/58-dry-run-workflow.gif)
+
+*Let kubectl write the first version*
+
+1. Generate the YAML without creating anything, and save it to a file.
+2. Open the file. The names, labels and selectors are already correct.
+3. Add the fields that the command cannot set, such as a volume or a probe, then save.
+4. Apply the file and check the result. Always do this check in the exam.
+
 ---
 
 ## 1. Pods

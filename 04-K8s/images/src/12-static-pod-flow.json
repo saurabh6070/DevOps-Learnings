@@ -1,0 +1,99 @@
+{
+  "title": "How a static Pod starts",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "note": "write pod.yaml",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "dir",
+      "label": "Manifest folder",
+      "note": "/etc/kubernetes/manifests",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "kubelet",
+      "label": "kubelet",
+      "note": "watches the folder",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "pod",
+      "label": "Static Pod",
+      "note": "on this node",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "mirror Pod",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "dir",
+      "label": "save"
+    },
+    {
+      "from": "dir",
+      "to": "kubelet"
+    },
+    {
+      "from": "kubelet",
+      "to": "pod",
+      "label": "start"
+    },
+    {
+      "from": "kubelet",
+      "to": "api",
+      "label": "report"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "you>dir",
+      "text": "You save a Pod manifest in the folder. No kubectl apply is needed."
+    },
+    {
+      "edge": "dir>kubelet",
+      "text": "The kubelet on this node notices the new file."
+    },
+    {
+      "edge": "kubelet>pod",
+      "text": "It starts the Pod itself. The scheduler and controllers are not involved."
+    },
+    {
+      "edge": "kubelet>api",
+      "text": "It adds a read-only mirror Pod to the API server, so kubectl get pods shows it."
+    },
+    {
+      "edge": "dir>kubelet",
+      "text": "If you remove the file, the kubelet stops the Pod. Deleting it with kubectl only makes it come back."
+    }
+  ]
+}

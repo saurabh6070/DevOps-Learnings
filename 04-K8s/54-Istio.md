@@ -40,6 +40,10 @@ A **service mesh** is a dedicated infrastructure layer that handles **service-to
 
 Istio's architecture is split into two main planes:
 
+![Diagram: istiod sends configuration and certificates to the Envoy sidecar in each Pod, and the application traffic flows from sidecar to sidecar](images/54-istio-architecture.png)
+
+*istiod gives the orders; the Envoy sidecars carry the traffic*
+
 ### ⚙️ 3.1 Control Plane — `istiod`
 
 `istiod` is the brain of Istio. It combines what used to be three separate components (Pilot, Citadel, Galley) into a single binary.
@@ -55,6 +59,16 @@ Istio's architecture is split into two main planes:
 - Each pod gets an **Envoy proxy** injected as a sidecar container.
 - All inbound/outbound traffic for the pod passes through this proxy.
 - Envoy handles: load balancing, TLS termination, retries, circuit breaking, and metrics collection.
+
+![Animated flow: App A calls App B, its Envoy sidecar catches the call, encrypts it and sends it to the sidecar of App B, which checks it and hands it to the app](images/54-sidecar-request.gif)
+
+*The applications do not know that the proxies are there*
+
+1. App A calls App B by its Service name. The call is redirected to its own sidecar.
+2. Envoy A picks a version and a Pod of App B, following your VirtualService and DestinationRule.
+3. It sends the request encrypted. Both sides prove who they are with certificates (mTLS).
+4. Envoy B checks whether App A is allowed, then passes the request to App B.
+5. The proxies record the time taken, errors and traffic. You did not change any code.
 
 ```
         ┌─────────────────────────────┐
@@ -94,6 +108,16 @@ spec:
 
 ### 🛣️ 4.2 VirtualService
 Defines **how requests are routed** to services within the mesh (e.g., traffic splitting, retries, rewrites).
+
+![Animated flow: a VirtualService with weights 80 and 20 sends most requests to reviews v1 and a few to v2, and the weights are changed until v2 gets everything](images/54-canary-routing.gif)
+
+*A canary release with a VirtualService*
+
+1. A client calls the reviews service. Its Envoy proxy follows the VirtualService.
+2. About 80 of 100 requests go to version 1.
+3. About 20 of 100 go to the new version 2.
+4. You watch the error rate and response time of version 2.
+5. If it is healthy, change the weights step by step until version 2 gets 100%. If not, set it back to 0.
 
 ```yaml
 apiVersion: networking.istio.io/v1beta1

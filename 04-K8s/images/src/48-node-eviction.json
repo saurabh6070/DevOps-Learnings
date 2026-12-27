@@ -1,0 +1,116 @@
+{
+  "title": "What happens under memory pressure",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "mem",
+      "label": "Node memory",
+      "note": "under 100Mi free",
+      "at": [
+        0,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "k",
+      "label": "kubelet",
+      "note": "eviction manager",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "MemoryPressure=True",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p1",
+      "label": "Pod over its request",
+      "note": "evicted first",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "p2",
+      "label": "Pod within its request",
+      "note": "evicted last",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "sch",
+      "label": "Scheduler",
+      "note": "avoids this node",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "mem",
+      "to": "k"
+    },
+    {
+      "from": "k",
+      "to": "api",
+      "label": "report"
+    },
+    {
+      "from": "api",
+      "to": "sch"
+    },
+    {
+      "from": "k",
+      "to": "p1",
+      "label": "evict"
+    },
+    {
+      "from": "k",
+      "to": "p2"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "mem>k",
+      "text": "The kubelet checks the node's resources and finds memory.available below 100Mi."
+    },
+    {
+      "edge": "k>api",
+      "text": "It reports the condition MemoryPressure=True, and the node gets a matching taint."
+    },
+    {
+      "edge": "api>sch",
+      "text": "The scheduler stops placing Pods there unless they tolerate this taint."
+    },
+    {
+      "edge": "k>p1",
+      "text": "The kubelet evicts Pods that use more than they requested. BestEffort Pods requested nothing, so they are usually first."
+    },
+    {
+      "edge": "k>p2",
+      "text": "Pods within their requests, such as Guaranteed Pods, are the last to go."
+    },
+    {
+      "node": "k",
+      "text": "When enough memory is free, the condition returns to False."
+    }
+  ]
+}

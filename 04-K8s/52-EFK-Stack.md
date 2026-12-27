@@ -71,6 +71,19 @@ In a Kubernetes cluster, applications run as **Pods** spread across multiple **N
 
 ### 🔄 Step-by-Step Flow:
 
+![Animated flow: an app writes to stdout, the runtime saves it in a file on the node, Fluentd reads and enriches it, Elasticsearch stores it, and Kibana shows it](images/52-efk-flow.gif)
+
+*From the application to your browser*
+
+1. The application writes to stdout, and the container runtime saves it in a file on the node.
+2. Fluentd, one Pod on every node, reads new lines from these files.
+3. It parses each line and adds the Pod name, namespace and labels.
+4. It sends the result to Elasticsearch, which indexes and stores it.
+5. You search for an error in Kibana.
+6. Kibana gets the matching lines from Elasticsearch, even if the Pod is long gone.
+
+**In more detail:**
+
 1. **📝 Log Generation** — Application containers write logs to `stdout` / `stderr`.
 2. **📂 Log Storage on Node** — Kubelet/container runtime writes these logs to files on the node at `/var/log/containers/`.
 3. **🚚 Log Collection** — Fluentd (running as a DaemonSet on every node) tails these log files.

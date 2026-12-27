@@ -1,0 +1,101 @@
+{
+  "title": "Who does what in CNI",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "r1",
+      "label": "Create the network namespace",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r2",
+      "label": "Read the network config",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r3",
+      "label": "Call ADD, DEL or CHECK",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "p1",
+      "label": "Create the interface",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "p2",
+      "label": "Assign the IP address",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "p3",
+      "label": "Set up the routes",
+      "at": [
+        1,
+        2
+      ],
+      "color": "purple"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Container runtime",
+      "nodes": [
+        "r1",
+        "r2",
+        "r3"
+      ]
+    },
+    {
+      "label": "CNI plugin",
+      "nodes": [
+        "p1",
+        "p2",
+        "p3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "r3",
+      "to": "p1",
+      "label": "JSON"
+    },
+    {
+      "from": "r1",
+      "to": "r2"
+    },
+    {
+      "from": "r2",
+      "to": "r3"
+    },
+    {
+      "from": "p1",
+      "to": "p2"
+    },
+    {
+      "from": "p2",
+      "to": "p3"
+    }
+  ]
+}

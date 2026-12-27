@@ -1,0 +1,141 @@
+{
+  "title": "A control plane with three masters",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "kubelet",
+      "label": "kubelet",
+      "note": "on a worker node",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "note": "one stable address",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "a1",
+      "label": "API server 1",
+      "note": "active",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "a2",
+      "label": "API server 2",
+      "note": "active",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "a3",
+      "label": "API server 3",
+      "note": "active",
+      "at": [
+        2,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "s1",
+      "label": "Scheduler, controller manager",
+      "note": "leader",
+      "at": [
+        3,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "s2",
+      "label": "Scheduler, controller manager",
+      "note": "standby",
+      "at": [
+        3,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "s3",
+      "label": "Scheduler, controller manager",
+      "note": "standby",
+      "at": [
+        3,
+        2
+      ],
+      "color": "gray"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Master 1",
+      "nodes": [
+        "a1",
+        "s1"
+      ]
+    },
+    {
+      "label": "Master 2",
+      "nodes": [
+        "a2",
+        "s2"
+      ]
+    },
+    {
+      "label": "Master 3",
+      "nodes": [
+        "a3",
+        "s3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "kubelet",
+      "to": "lb"
+    },
+    {
+      "from": "lb",
+      "to": "a1"
+    },
+    {
+      "from": "lb",
+      "to": "a2"
+    },
+    {
+      "from": "lb",
+      "to": "a3"
+    },
+    {
+      "from": "s1",
+      "to": "a1"
+    },
+    {
+      "from": "s2",
+      "to": "a2",
+      "dashed": true
+    },
+    {
+      "from": "s3",
+      "to": "a3",
+      "dashed": true
+    }
+  ]
+}

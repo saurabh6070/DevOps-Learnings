@@ -38,6 +38,19 @@
 
 When performing an **OS upgrade** on a node, follow this checklist:
 
+![Animated flow: drain marks the node unschedulable and evicts its Pods, replacements start on another node, you do the maintenance, and uncordon opens the node again](images/29-drain-uncordon.gif)
+
+*Drain, do the work, uncordon*
+
+1. kubectl drain node01 first cordons the node, so no new Pods are placed on it.
+2. It then evicts the Pods, respecting PodDisruptionBudgets.
+3. Their controllers create replacements, which are scheduled on other nodes.
+4. The node is empty except for DaemonSet and static Pods. Patch it or reboot it now.
+5. kubectl uncordon node01 allows new Pods again.
+6. The moved Pods stay on node02. Nothing moves back automatically.
+
+**In more detail:**
+
 1. ✅ Check whether all PODs on that node are managed by a **ReplicaSet**, **ReplicationController**, or similar controller.
 2. ✅ Confirm how many replicas of those PODs are running on **other nodes** (to avoid downtime).
 3. 🚧 **Drain the node** — this gracefully evicts and reschedules all PODs onto other nodes.
@@ -199,6 +212,19 @@ kubeadm upgrade plan
 ---
 
 ## 🔧 Upgrading Worker Nodes
+
+![Animated flow: drain the worker, upgrade kubeadm, run kubeadm upgrade node, upgrade and restart the kubelet, then uncordon it and go to the next worker](images/45-worker-upgrade.gif)
+
+*One worker at a time, after the control plane*
+
+1. Drain the worker, so its Pods move to other nodes.
+2. On the worker, install the new version of kubeadm.
+3. Run kubeadm upgrade node to update the kubelet configuration.
+4. Install the new kubelet and kubectl, then restart the kubelet.
+5. Uncordon the node when it is Ready with the new version.
+6. Continue with the next worker.
+
+> ⚠️ **Correction:** The commands below are from Kubernetes 1.12. In current versions, `kubeadm upgrade node config --kubelet-version ...` has been replaced by `sudo kubeadm upgrade node`, which runs before the kubelet package is upgraded. Install exact versions as shown in [Control-Plane-Upgrade](46-Control-Plane-Upgrade.md) and see [Upgrading Linux nodes](https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes/). The original commands are kept for reference.
 
 ```bash
 # Step 1: Drain the worker node (move workloads off it)

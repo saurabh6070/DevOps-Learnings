@@ -1,0 +1,82 @@
+{
+  "title": "How Vault trusts a client in the cluster",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "eso",
+      "label": "ESO",
+      "note": "ServiceAccount token",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "vault",
+      "label": "Vault",
+      "note": "roles and policies",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "TokenReview",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "eso",
+      "to": "vault"
+    },
+    {
+      "from": "vault",
+      "to": "api",
+      "label": "valid?"
+    },
+    {
+      "from": "api",
+      "to": "vault",
+      "label": "yes"
+    },
+    {
+      "from": "vault",
+      "to": "eso"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "eso>vault",
+      "text": "ESO sends its ServiceAccount token and the name of a Vault role."
+    },
+    {
+      "edge": "vault>api",
+      "text": "Vault asks the Kubernetes API server whether the token is genuine."
+    },
+    {
+      "edge": "api>vault",
+      "text": "The API server confirms which ServiceAccount and namespace it belongs to."
+    },
+    {
+      "edge": "vault>eso",
+      "text": "If the role allows that account, Vault returns a short-lived Vault token."
+    },
+    {
+      "edge": "eso>vault",
+      "text": "ESO uses the Vault token to ask for the secret."
+    },
+    {
+      "edge": "vault>eso",
+      "text": "The policy allows that path, so Vault returns the value."
+    }
+  ]
+}
