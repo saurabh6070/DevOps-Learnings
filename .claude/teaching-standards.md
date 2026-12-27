@@ -57,6 +57,8 @@ Not every topic needs all eight. Depth beats volume: don't pad, and don't repeat
 
 Follow the writing conventions in `CLAUDE.md`. New lessons are named `NN-Title.md`, and are linked from the root `README.md` and the topic's own `README.md` if it has one.
 
+New or thin lessons need at least one picture; use the `add-visuals` skill. It adds images beside existing diagrams and never replaces them.
+
 ## 5. Finish
 
 1. Run the preservation check.

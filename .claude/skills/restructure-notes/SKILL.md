@@ -48,7 +48,7 @@ Show the user a table of lessons with their sources, the files that will disappe
 2. `python3 $R apply <map>`
 3. `python3 .claude/scripts/check_preserved.py --moved` must pass before you go on.
 4. Mentions such as "Section 7" may now point to another lesson or number. Find them with `grep -niE "sections? [0-9]"`. Don't reword them; add a short note above that says where those sections are now, with links.
-5. Fix references: relative links inside the moved text, the files `plan` listed, the root `README.md`, `CLAUDE.md`, the folder's `teach-*` skill, and `NOT_NEEDED` and `EXISTING` in `create-manuscript/scripts/manuscript.py`.
+5. Move local images and their `src/` specs into `images/` beside the new lesson. Then fix references: relative links inside the moved text, the files `plan` listed, the root `README.md`, `CLAUDE.md`, the folder's `teach-*` skill, and `NOT_NEEDED` and `EXISTING` in `create-manuscript/scripts/manuscript.py`.
 6. Write the folder's `README.md` with the study order and one line per lesson.
 7. Move existing manuscripts so they still sit beside their lesson, under the same name.
 8. Run the check again, then check that every relative link resolves.

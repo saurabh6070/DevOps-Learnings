@@ -1,0 +1,13 @@
+{
+  "title": "Ansible role structure",
+  "shows": "structure",
+  "tree": [
+    ["roles/", "all roles live here"],
+    ["  nginx/", "one role"],
+    ["    tasks/", "what the role does"],
+    ["      main.yml", "runs first"],
+    ["    handlers/", "restarts, run only when notified"],
+    ["    templates/", "Jinja2 files"],
+    ["    defaults/", "default variables, easiest to override"]
+  ]
+}

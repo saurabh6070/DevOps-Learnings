@@ -32,6 +32,7 @@ python3 .claude/scripts/check_preserved.py          # or pass a base branch: mai
 Each topic has a teacher skill in `.claude/skills/`; load it before working on that folder: `teach-linux`, `teach-git`, `teach-ansible`, `teach-docker`, `teach-kubernetes`, `teach-terraform`, `teach-aws`, `teach-ai-devops`.
 
 - `create-manuscript` skill: writes a Hinglish video script for any note.
+- `add-visuals` skill: draws PNG diagrams and animated GIFs for a note. Flows are always GIFs. Images sit in `images/` beside the note, with their specs in `images/src/`; change the spec and render again rather than editing an image.
 - `find-missing-topics` skill: lists 10 to 15 important topics a tool's notes lack. Reports only.
 - `restructure-notes` skill: reorganises a folder into lessons, after the user approves a map. This is the only way to move, rename or renumber notes.
 - `senior-devops-teacher` agent: writes larger additions to one topic.
@@ -45,7 +46,7 @@ When you add a topic folder, add a matching skill and list it here and in the `s
 - Name files `NN-Title.md`, with a number that orders them within the folder.
 - Use one `#` title, then numbered `##` sections. Headings carry an emoji, usually before the number: `## ⚙️ 2. How HPA Works`. Match the file you are editing where it differs.
 - Tag code fences with a language (`bash`, `yaml`, `hcl`). Explain non-obvious flags, and show how to verify the result.
-- Use tables for comparisons and `>` callouts for warnings and key ideas. Diagrams are Mermaid in `AWS` and ASCII elsewhere.
+- Use tables for comparisons and `>` callouts for warnings and key ideas. Text diagrams are Mermaid in `AWS` and ASCII elsewhere.
 - Students run these commands as written. Check version-specific ones (Kubernetes, Helm, package repositories) against official docs, and warn before destructive or billable steps.
 - Use obvious placeholders for credentials, such as `AKIAIOSFODNN7EXAMPLE`. Never add real keys, emails or account IDs.
 
