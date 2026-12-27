@@ -1,10 +1,10 @@
 git --version
 ssh-keygen -t ed25519
-git config --global user.name "Saurabh Gupta"
-git config --global user.email "saurabh1811.gupta1996@gmail.com"
+git config --global user.name "Your Name"
+git config --global user.email "you@example.com"
 
 cat .ssh/id_ed25519.pub
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIN5aPgIyLmAUA1jWFW3D9s2v98VuSRG0s3BYLboOXzMn saura@DESKTOP-IQ6CN12
+ssh-ed25519 AAAA...your-public-key... you@your-computer
 
 Now copy this public key into Github profile, Settings -> SSH keys
 
@@ -13,4 +13,4 @@ ssh -T git@github.com
 Output :-
 Warning: Permanently added 'github.com' (ED25519) to the list of known hosts.
 X11 forwarding request failed on channel 0
-Hi saurabh6070! You've successfully authenticated, but GitHub does not provide shell access.
+Hi your-username! You've successfully authenticated, but GitHub does not provide shell access.

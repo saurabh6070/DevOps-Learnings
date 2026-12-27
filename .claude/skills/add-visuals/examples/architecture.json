@@ -1,0 +1,21 @@
+{
+  "title": "Kubernetes cluster architecture",
+  "shows": "structure",
+  "nodes": [
+    {"id": "etcd", "label": "etcd", "note": "cluster state", "at": [0, 0], "color": "purple"},
+    {"id": "api", "label": "API server", "note": "front door of the cluster", "at": [1, 0], "color": "blue"},
+    {"id": "sched", "label": "Scheduler", "note": "picks a node", "at": [2, 0], "color": "blue"},
+    {"id": "kubelet", "label": "kubelet", "note": "runs Pods on this node", "at": [1, 1], "color": "green"},
+    {"id": "pods", "label": "Pods", "note": "your containers", "at": [2, 1], "color": "orange"}
+  ],
+  "groups": [
+    {"label": "Control plane", "nodes": ["etcd", "api", "sched"]},
+    {"label": "Worker node", "nodes": ["kubelet", "pods"]}
+  ],
+  "edges": [
+    {"from": "api", "to": "etcd"},
+    {"from": "sched", "to": "api"},
+    {"from": "kubelet", "to": "api"},
+    {"from": "kubelet", "to": "pods"}
+  ]
+}

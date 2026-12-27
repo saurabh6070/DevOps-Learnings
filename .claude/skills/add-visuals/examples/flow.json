@@ -1,0 +1,24 @@
+{
+  "title": "How docker run works",
+  "shows": "flow",
+  "nodes": [
+    {"id": "cli", "label": "Docker CLI", "note": "docker run nginx", "at": [0, 0], "color": "blue"},
+    {"id": "daemon", "label": "Docker daemon", "note": "dockerd", "at": [1, 0], "color": "green"},
+    {"id": "hub", "label": "Docker Hub", "note": "image registry", "at": [2, 0], "color": "purple"},
+    {"id": "container", "label": "Container", "note": "nginx process", "at": [1, 1], "color": "orange"}
+  ],
+  "groups": [{"label": "Docker host", "nodes": ["daemon", "container"]}],
+  "edges": [
+    {"from": "cli", "to": "daemon", "label": "API request"},
+    {"from": "daemon", "to": "hub", "label": "pull"},
+    {"from": "hub", "to": "daemon", "label": "layers"},
+    {"from": "daemon", "to": "container", "label": "create and start"}
+  ],
+  "steps": [
+    {"edge": "cli>daemon", "text": "The CLI sends your command to the daemon's API."},
+    {"node": "daemon", "text": "The daemon looks for the image on this host."},
+    {"edge": "daemon>hub", "text": "If the image is missing, the daemon asks the registry for it."},
+    {"edge": "hub>daemon", "text": "The registry sends the image layers, and the daemon stores them."},
+    {"edge": "daemon>container", "text": "The daemon creates the container and starts its process."}
+  ]
+}
