@@ -1,0 +1,109 @@
+{
+  "title": "GitOps: from CI to cluster",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "ci",
+      "label": "CI tool",
+      "note": "Jenkins",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "reg",
+      "label": "Image registry",
+      "note": "images",
+      "at": [
+        2,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "git",
+      "label": "Config repository",
+      "note": "desired state",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "argo",
+      "label": "Argo CD",
+      "note": "compares, syncs",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "k8s",
+      "label": "Cluster",
+      "note": "live state",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ci",
+      "to": "reg",
+      "label": "push image"
+    },
+    {
+      "from": "ci",
+      "to": "git",
+      "label": "new tag"
+    },
+    {
+      "from": "git",
+      "to": "argo",
+      "label": "read"
+    },
+    {
+      "from": "argo",
+      "to": "k8s",
+      "label": "sync"
+    },
+    {
+      "from": "reg",
+      "to": "k8s",
+      "label": "pull"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "ci>reg",
+      "text": "CI builds the image and pushes it to a registry."
+    },
+    {
+      "edge": "ci>git",
+      "text": "CI writes the new image tag to the config repository."
+    },
+    {
+      "edge": "git>argo",
+      "text": "Argo CD reads the desired state from that repository."
+    },
+    {
+      "node": "argo",
+      "text": "Argo CD compares it with what is running in the cluster."
+    },
+    {
+      "edge": "argo>k8s",
+      "text": "It applies the difference. This is called a sync."
+    },
+    {
+      "edge": "reg>k8s",
+      "text": "The cluster pulls the new image and starts the new Pods."
+    }
+  ]
+}

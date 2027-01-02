@@ -13,7 +13,7 @@ If the user named a topic or file, work on that. Otherwise write the next lesson
 
 ## Where things are
 
-- `README.md`: the index, and the only file so far. Add each new lesson to it, and remove its "no lessons" notice when the first one exists.
+- `README.md`: the index. Add each new lesson to it.
 - `08-AWS/`: the matching AWS lessons. Link to them for shared ideas instead of repeating them.
 - `04-K8s/07-Setting-AKS.md`: an empty AKS placeholder.
 - `08-AWS/19-Teaching-Playbook.md`: the lesson pattern to follow here too.
@@ -28,18 +28,19 @@ If the user named a topic or file, work on that. Otherwise write the next lesson
 
 ## Suggested lessons
 
-None are written yet. Number them from `01-` in this order, one file per request unless asked for more:
+Lessons 1 and 2 are written. Continue in this order, using the same numbers, one file per request unless asked for more:
 
-1. Introduction: regions, subscriptions, resource groups and the CLI
-2. Entra ID, RBAC and managed identities
-3. Virtual networks, subnets and network security groups
-4. Virtual machines and scale sets
-5. Storage accounts
-6. Load balancing and DNS
-7. Databases
-8. ACR and AKS
-9. Azure DevOps pipelines
-10. Monitoring, cost and interview questions
+1. Introduction: regions, hierarchy and Resource Manager
+2. Azure CLI and resource groups
+3. Entra ID, RBAC and managed identities
+4. Virtual networks, subnets and network security groups
+5. Virtual machines and scale sets
+6. Storage accounts
+7. Load balancing and DNS
+8. Databases
+9. ACR and AKS
+10. Azure DevOps pipelines
+11. Monitoring, cost and interview questions
 
 ## Checking examples
 

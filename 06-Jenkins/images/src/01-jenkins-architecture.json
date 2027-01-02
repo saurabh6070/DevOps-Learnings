@@ -1,0 +1,102 @@
+{
+  "title": "Jenkins architecture",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "Users",
+      "note": "web page",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "git",
+      "label": "Git server",
+      "note": "webhooks",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "ctl",
+      "label": "Controller",
+      "note": "schedules builds",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "home",
+      "label": "Jenkins home",
+      "note": "jobs, settings",
+      "at": [
+        2,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "a1",
+      "label": "Linux agent",
+      "note": "2 executors",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "a2",
+      "label": "Docker agent",
+      "note": "one per build",
+      "at": [
+        1,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "a3",
+      "label": "Windows agent",
+      "note": "1 executor",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "ctl"
+    },
+    {
+      "from": "git",
+      "to": "ctl"
+    },
+    {
+      "from": "ctl",
+      "to": "home"
+    },
+    {
+      "from": "ctl",
+      "to": "a1"
+    },
+    {
+      "from": "ctl",
+      "to": "a2"
+    },
+    {
+      "from": "ctl",
+      "to": "a3"
+    }
+  ]
+}

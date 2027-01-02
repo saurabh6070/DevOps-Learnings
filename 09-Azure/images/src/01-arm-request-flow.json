@@ -1,0 +1,100 @@
+{
+  "title": "Creating a resource in Azure",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "u",
+      "label": "You",
+      "note": "portal, CLI, Terraform",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "arm",
+      "label": "Resource Manager",
+      "note": "one door",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "id",
+      "label": "Entra ID",
+      "note": "who are you?",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "rp",
+      "label": "Resource provider",
+      "note": "Microsoft.Compute",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r",
+      "label": "Resource",
+      "note": "in your group",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "arm",
+      "label": "request"
+    },
+    {
+      "from": "arm",
+      "to": "id",
+      "label": "check"
+    },
+    {
+      "from": "arm",
+      "to": "rp",
+      "label": "pass on"
+    },
+    {
+      "from": "rp",
+      "to": "r",
+      "label": "create"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "u>arm",
+      "text": "You send a request from the portal, the CLI or Terraform."
+    },
+    {
+      "edge": "arm>id",
+      "text": "Resource Manager checks with Microsoft Entra ID who you are."
+    },
+    {
+      "node": "arm",
+      "text": "It checks whether your role allows this action here."
+    },
+    {
+      "edge": "arm>rp",
+      "text": "It passes the request to the right resource provider."
+    },
+    {
+      "edge": "rp>r",
+      "text": "The provider creates the resource in your resource group."
+    }
+  ]
+}

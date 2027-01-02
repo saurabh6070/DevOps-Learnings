@@ -1,0 +1,86 @@
+{
+  "title": "Self-healing",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "p",
+      "label": "Someone",
+      "note": "kubectl scale",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "k8s",
+      "label": "Cluster",
+      "note": "live state",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "argo",
+      "label": "Argo CD",
+      "note": "selfHeal: true",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "git",
+      "label": "Git",
+      "note": "replicas: 2",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "p",
+      "to": "k8s",
+      "label": "5 replicas"
+    },
+    {
+      "from": "k8s",
+      "to": "argo",
+      "label": "live"
+    },
+    {
+      "from": "git",
+      "to": "argo",
+      "label": "desired"
+    },
+    {
+      "from": "argo",
+      "to": "k8s",
+      "label": "2 replicas"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "p>k8s",
+      "text": "Someone changes the cluster with kubectl."
+    },
+    {
+      "edge": "k8s>argo",
+      "text": "Argo CD sees that the live state changed."
+    },
+    {
+      "edge": "git>argo",
+      "text": "It compares the live state with Git and finds drift."
+    },
+    {
+      "edge": "argo>k8s",
+      "text": "It applies the state from Git again."
+    }
+  ]
+}

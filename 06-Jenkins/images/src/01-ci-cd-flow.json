@@ -1,0 +1,100 @@
+{
+  "title": "One change through CI/CD",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "dev",
+      "label": "Developer",
+      "note": "git push",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "git",
+      "label": "Git repository",
+      "note": "code, Jenkinsfile",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "ctl",
+      "label": "Jenkins controller",
+      "note": "plans the work",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ag",
+      "label": "Agent",
+      "note": "build and test",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "env",
+      "label": "Environment",
+      "note": "running version",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dev",
+      "to": "git",
+      "label": "push"
+    },
+    {
+      "from": "git",
+      "to": "ctl",
+      "label": "webhook"
+    },
+    {
+      "from": "ctl",
+      "to": "ag",
+      "label": "job"
+    },
+    {
+      "from": "ag",
+      "to": "env",
+      "label": "deploy"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "dev>git",
+      "text": "A developer pushes a change to the Git repository."
+    },
+    {
+      "edge": "git>ctl",
+      "text": "The repository tells Jenkins about it, usually through a webhook."
+    },
+    {
+      "edge": "ctl>ag",
+      "text": "The Jenkins controller gives the work to an agent."
+    },
+    {
+      "node": "ag",
+      "text": "The agent builds the code and runs the tests."
+    },
+    {
+      "edge": "ag>env",
+      "text": "If everything passes, the agent deploys the new version."
+    }
+  ]
+}

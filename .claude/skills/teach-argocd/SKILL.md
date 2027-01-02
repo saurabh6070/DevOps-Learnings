@@ -13,7 +13,7 @@ If the user named a topic or file, work on that. Otherwise write the next lesson
 
 ## Where things are
 
-- `README.md`: the index, and the only file so far. Add each new lesson to it, and remove its "no lessons" notice when the first one exists.
+- `README.md`: the index. Add each new lesson to it.
 - `04-K8s/42-Helm.md` and `04-K8s/43-K8s-Operators.md`: background to link to.
 
 ## How to teach it
@@ -27,12 +27,12 @@ If the user named a topic or file, work on that. Otherwise write the next lesson
 
 ## Suggested lessons
 
-None are written yet. Number them from `01-` in this order, one file per request unless asked for more:
+Lessons 1 and 2 are written. Continue in this order, using the same numbers, one file per request unless asked for more:
 
 1. Introduction: GitOps and Argo CD architecture
-2. Installation, UI and CLI
-3. First Application, and sync and health status
-4. Sync policies, hooks, waves and drift
+2. Installation and first Application, with drift, self-healing and `git revert`
+3. Sync options, hooks and waves
+4. `prune`, diff customisation and ignoring fields
 5. Helm and Kustomize sources
 6. Projects, RBAC and private repositories
 7. App of apps and ApplicationSets

@@ -2,11 +2,18 @@
 
 Jenkins is an open-source automation server. Teams use it for **CI/CD**: building, testing and deploying code automatically after each change.
 
-> 🚧 No lessons are written yet. They will be numbered in study order and listed here.
-
 ## 📌 Before you start
 
 - Know the basics of [Linux](../00-Linux/README.md), [Git](../01-Git/README.md) and [Docker](../03-Docker/README.md).
+
+## 🧭 Lessons
+
+| # | Lesson | What it covers |
+|---|---|---|
+| 01 | [Introduction-to-CI-CD-and-Jenkins](01-Introduction-to-CI-CD-and-Jenkins.md) | Why CI/CD, controller and agents, what a pipeline is |
+| 02 | [Installation-and-First-Pipeline](02-Installation-and-First-Pipeline.md) | Installing Jenkins, a first pipeline, reading failures, `Jenkinsfile` in Git |
+
+More lessons will follow.
 
 ## 🔗 Jenkins in other notes
 

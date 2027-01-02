@@ -1,0 +1,116 @@
+{
+  "title": "How Azure is organised",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "t",
+      "label": "Tenant",
+      "note": "Microsoft Entra ID",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "m",
+      "label": "Management group",
+      "note": "shared rules",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "s1",
+      "label": "Subscription",
+      "note": "production",
+      "at": [
+        0,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "s2",
+      "label": "Subscription",
+      "note": "testing",
+      "at": [
+        2,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "g1",
+      "label": "Resource group",
+      "note": "rg-shop-prod",
+      "at": [
+        0,
+        3
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g2",
+      "label": "Resource group",
+      "note": "rg-shop-test",
+      "at": [
+        2,
+        3
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r1",
+      "label": "Resources",
+      "note": "VM, database",
+      "at": [
+        0,
+        4
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "r2",
+      "label": "Resources",
+      "note": "VM, database",
+      "at": [
+        2,
+        4
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "t",
+      "to": "m"
+    },
+    {
+      "from": "m",
+      "to": "s1"
+    },
+    {
+      "from": "m",
+      "to": "s2"
+    },
+    {
+      "from": "s1",
+      "to": "g1"
+    },
+    {
+      "from": "s2",
+      "to": "g2"
+    },
+    {
+      "from": "g1",
+      "to": "r1"
+    },
+    {
+      "from": "g2",
+      "to": "r2"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ If the user named a topic or file, work on that. Otherwise write the next lesson
 
 ## Where things are
 
-- `README.md`: the index, and the only file so far. Add each new lesson to it, and remove its "no lessons" notice when the first one exists.
+- `README.md`: the index. Add each new lesson to it.
 - `03-Docker/12-Docker-in-CI-CD.md` and `02-Ansible/15-Tower-AWX, CI-CD, Containers.md` have short Jenkins sections. Link to them.
 
 ## How to teach it
@@ -27,7 +27,7 @@ If the user named a topic or file, work on that. Otherwise write the next lesson
 
 ## Suggested lessons
 
-None are written yet. Number them from `01-` in this order, one file per request unless asked for more:
+Lessons 1 and 2 are written. Continue in this order, using the same numbers, one file per request unless asked for more:
 
 1. Introduction: CI/CD, Jenkins architecture, controller and agents
 2. Installation and first job

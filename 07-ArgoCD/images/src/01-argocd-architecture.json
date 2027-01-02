@@ -1,0 +1,117 @@
+{
+  "title": "Argo CD architecture",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "user",
+      "label": "Users",
+      "note": "web page, CLI",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "git",
+      "label": "Git repository",
+      "note": "desired state",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "login, API",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "redis",
+      "label": "Redis",
+      "note": "cache",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "repo",
+      "label": "Repo server",
+      "note": "builds manifests",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ctl",
+      "label": "App controller",
+      "note": "compares, syncs",
+      "at": [
+        1,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "k8s",
+      "label": "Kubernetes API",
+      "note": "live state",
+      "at": [
+        1,
+        3
+      ],
+      "color": "green"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Argo CD",
+      "nodes": [
+        "api",
+        "redis",
+        "repo",
+        "ctl"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "user",
+      "to": "api"
+    },
+    {
+      "from": "repo",
+      "to": "git"
+    },
+    {
+      "from": "ctl",
+      "to": "repo"
+    },
+    {
+      "from": "api",
+      "to": "redis"
+    },
+    {
+      "from": "repo",
+      "to": "redis"
+    },
+    {
+      "from": "ctl",
+      "to": "redis"
+    },
+    {
+      "from": "ctl",
+      "to": "k8s"
+    }
+  ]
+}
