@@ -1,0 +1,88 @@
+{
+  "title": "LimitRange fills in missing values",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "pod",
+      "label": "New Pod",
+      "note": "no request or limit",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "lr",
+      "label": "LimitRange",
+      "note": "of this namespace",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "etcd",
+      "label": "etcd",
+      "note": "Pod with defaults",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pod",
+      "to": "api"
+    },
+    {
+      "from": "api",
+      "to": "lr",
+      "label": "check"
+    },
+    {
+      "from": "lr",
+      "to": "api",
+      "label": "defaults"
+    },
+    {
+      "from": "api",
+      "to": "etcd",
+      "label": "save"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "pod>api",
+      "text": "You create a Pod that sets no requests or limits."
+    },
+    {
+      "edge": "api>lr",
+      "text": "Before saving it, the API server checks the namespace's LimitRange."
+    },
+    {
+      "edge": "lr>api",
+      "text": "The missing values are filled in from default and defaultRequest."
+    },
+    {
+      "node": "api",
+      "text": "The final values must lie between min and max, or the Pod is rejected."
+    },
+    {
+      "edge": "api>etcd",
+      "text": "The completed Pod is saved. Pods that already existed are not changed."
+    }
+  ]
+}

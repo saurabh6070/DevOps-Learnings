@@ -1,0 +1,71 @@
+{
+  "title": "From schedule to Pod",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "cron",
+      "label": "CronJob",
+      "note": "0 2 * * *",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "job",
+      "label": "Job",
+      "note": "one per run",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "runs the backup",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cron",
+      "to": "job",
+      "label": "02:00"
+    },
+    {
+      "from": "job",
+      "to": "pod",
+      "label": "create"
+    },
+    {
+      "from": "pod",
+      "to": "job",
+      "label": "exit 0"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "cron>job",
+      "text": "At 02:00 the CronJob creates a new Job."
+    },
+    {
+      "edge": "job>pod",
+      "text": "The Job creates a Pod, as any Job does."
+    },
+    {
+      "edge": "pod>job",
+      "text": "The Pod finishes with exit code 0, and the Job is marked complete."
+    },
+    {
+      "node": "cron",
+      "text": "The CronJob waits for the next scheduled time and creates another Job."
+    }
+  ]
+}

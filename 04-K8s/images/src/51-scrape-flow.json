@@ -1,0 +1,112 @@
+{
+  "title": "How Prometheus finds and collects metrics",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "Pods, Services",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p",
+      "label": "Prometheus",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "t",
+      "label": "Target Pod",
+      "note": "/metrics",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "db",
+      "label": "Time series database",
+      "note": "on a PVC",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "g",
+      "label": "Grafana",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "p",
+      "to": "api",
+      "label": "targets?"
+    },
+    {
+      "from": "api",
+      "to": "p",
+      "label": "list"
+    },
+    {
+      "from": "p",
+      "to": "t",
+      "label": "scrape"
+    },
+    {
+      "from": "t",
+      "to": "p",
+      "label": "values"
+    },
+    {
+      "from": "p",
+      "to": "db",
+      "label": "store"
+    },
+    {
+      "from": "g",
+      "to": "p",
+      "label": "query"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "p>api",
+      "text": "Prometheus asks the API server for Pods, Services and endpoints."
+    },
+    {
+      "edge": "api>p",
+      "text": "It keeps the targets that match your annotations or ServiceMonitors."
+    },
+    {
+      "edge": "p>t",
+      "text": "At every scrape interval it opens the /metrics page of each target."
+    },
+    {
+      "edge": "t>p",
+      "text": "The target answers with its current values as plain text."
+    },
+    {
+      "edge": "p>db",
+      "text": "Prometheus stores them with the time and labels such as pod and namespace."
+    },
+    {
+      "edge": "g>p",
+      "text": "Grafana asks for them with PromQL and draws the graphs."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "title": "Two namespaces, one virtual cable",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "r",
+      "label": "red",
+      "note": "its own network",
+      "at": [
+        0,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "vr",
+      "label": "veth-red",
+      "note": "192.168.15.1",
+      "at": [
+        1,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "vb",
+      "label": "veth-blue",
+      "note": "192.168.15.2",
+      "at": [
+        2,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "b",
+      "label": "blue",
+      "note": "its own network",
+      "at": [
+        3,
+        0
+      ],
+      "color": "blue"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Namespace red",
+      "nodes": [
+        "r",
+        "vr"
+      ]
+    },
+    {
+      "label": "Namespace blue",
+      "nodes": [
+        "vb",
+        "b"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "r",
+      "to": "vr"
+    },
+    {
+      "from": "vr",
+      "to": "vb",
+      "label": "cable"
+    },
+    {
+      "from": "vb",
+      "to": "vr",
+      "label": "cable"
+    },
+    {
+      "from": "b",
+      "to": "vb"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "title": "Affinity together, anti-affinity apart",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "w1",
+      "label": "web 1",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "w2",
+      "label": "web 2",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "w3",
+      "label": "web 3",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "c1",
+      "label": "cache",
+      "note": "affinity to web",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Node 1",
+      "nodes": [
+        "w1",
+        "c1"
+      ]
+    },
+    {
+      "label": "Node 2",
+      "nodes": [
+        "w2"
+      ]
+    },
+    {
+      "label": "Node 3",
+      "nodes": [
+        "w3"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "w1",
+      "to": "c1",
+      "label": "together"
+    },
+    {
+      "from": "w1",
+      "to": "w2",
+      "label": "apart",
+      "dashed": true
+    },
+    {
+      "from": "w2",
+      "to": "w3",
+      "label": "apart",
+      "dashed": true
+    }
+  ]
+}

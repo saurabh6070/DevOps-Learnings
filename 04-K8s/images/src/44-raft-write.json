@@ -1,0 +1,96 @@
+{
+  "title": "How etcd accepts a write",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "api",
+      "label": "API server",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "lead",
+      "label": "Leader",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "f1",
+      "label": "Follower 1",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "f2",
+      "label": "Follower 2",
+      "note": "slow or down",
+      "at": [
+        2,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "lead",
+      "label": "write"
+    },
+    {
+      "from": "lead",
+      "to": "f1",
+      "label": "copy"
+    },
+    {
+      "from": "f1",
+      "to": "lead",
+      "label": "OK"
+    },
+    {
+      "from": "lead",
+      "to": "f2",
+      "label": "copy"
+    },
+    {
+      "from": "lead",
+      "to": "api",
+      "label": "done"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "api>lead",
+      "text": "A write always goes to the leader. A follower that receives it passes it on."
+    },
+    {
+      "edge": "lead>f1",
+      "text": "The leader adds the change to its log and sends it to Follower 1."
+    },
+    {
+      "edge": "lead>f2",
+      "text": "It sends the change to Follower 2 at the same time."
+    },
+    {
+      "edge": "f1>lead",
+      "text": "Follower 1 has saved it and confirms."
+    },
+    {
+      "node": "lead",
+      "text": "The leader and Follower 1 make 2 of 3. That is the quorum, so the write is committed."
+    },
+    {
+      "edge": "lead>api",
+      "text": "The API server gets its answer without waiting for Follower 2, which catches up later."
+    }
+  ]
+}

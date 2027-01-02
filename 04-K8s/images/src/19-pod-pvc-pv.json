@@ -1,0 +1,77 @@
+{
+  "title": "How a Pod reaches its storage",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "volumeMounts",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "pvc",
+      "label": "PVC",
+      "note": "asks for 5Gi",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "pv",
+      "label": "PV",
+      "note": "the real storage",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "disk",
+      "label": "Disk",
+      "note": "EBS, NFS, Ceph",
+      "at": [
+        3,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "sc",
+      "label": "StorageClass",
+      "note": "creates PVs on demand",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pod",
+      "to": "pvc",
+      "label": "uses"
+    },
+    {
+      "from": "pvc",
+      "to": "pv",
+      "label": "bound to"
+    },
+    {
+      "from": "pv",
+      "to": "disk"
+    },
+    {
+      "from": "sc",
+      "to": "pv",
+      "dashed": true
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "title": "Without and with Ingress",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "l1",
+      "label": "Load balancer 1",
+      "note": "own certificate",
+      "at": [
+        0,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "l2",
+      "label": "Load balancer 2",
+      "note": "own certificate",
+      "at": [
+        0,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "p1",
+      "label": "Page 1 Pods",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "p2",
+      "label": "Page 2 Pods",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "ing",
+      "label": "Ingress",
+      "note": "one certificate",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "q1",
+      "label": "Page 1 Pods",
+      "at": [
+        3,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "q2",
+      "label": "Page 2 Pods",
+      "at": [
+        3,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Without Ingress",
+      "nodes": [
+        "l1",
+        "l2",
+        "p1",
+        "p2"
+      ]
+    },
+    {
+      "label": "With Ingress",
+      "nodes": [
+        "ing",
+        "q1",
+        "q2"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "l1",
+      "to": "p1"
+    },
+    {
+      "from": "l2",
+      "to": "p2"
+    },
+    {
+      "from": "ing",
+      "to": "q1"
+    },
+    {
+      "from": "ing",
+      "to": "q2"
+    }
+  ]
+}

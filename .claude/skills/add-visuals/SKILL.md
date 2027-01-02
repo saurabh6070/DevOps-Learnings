@@ -77,7 +77,6 @@ Put the picture straight after the paragraph that introduces the idea, before th
 - Alt text says what the picture shows, for readers who can't see it.
 - Under a GIF, always list its steps as text. Readers can't pause a GIF, and it doesn't move in print.
 - If an ASCII or Mermaid diagram covers the same idea, put the picture above it and keep both.
-- For notes duplicated between `04-K8s` and `10-K8s`, add the picture to both, each with its own copy.
 
 ## Finish
 

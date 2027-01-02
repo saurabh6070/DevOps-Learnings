@@ -1,0 +1,123 @@
+{
+  "title": "Is this Pod allowed to do that?",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "ServiceAccount token",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "authn",
+      "label": "Authentication",
+      "note": "who are you?",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "authz",
+      "label": "RBAC",
+      "note": "may you do this?",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "role",
+      "label": "RoleBinding and Role",
+      "note": "pod-reader",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "res",
+      "label": "Pods in default",
+      "note": "the answer",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "groups": [
+    {
+      "label": "API server",
+      "nodes": [
+        "authn",
+        "authz"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "pod",
+      "to": "authn",
+      "label": "list pods"
+    },
+    {
+      "from": "authn",
+      "to": "authz"
+    },
+    {
+      "from": "authz",
+      "to": "role",
+      "label": "look up"
+    },
+    {
+      "from": "authz",
+      "to": "res",
+      "label": "allowed"
+    },
+    {
+      "from": "authz",
+      "to": "pod",
+      "label": "403",
+      "via": [
+        [
+          2.0,
+          -0.8
+        ],
+        [
+          0.0,
+          -0.8
+        ]
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "edge": "pod>authn",
+      "text": "The Pod asks to list Pods and sends its ServiceAccount token."
+    },
+    {
+      "edge": "authn>authz",
+      "text": "The token is valid, so the API server knows which ServiceAccount is asking."
+    },
+    {
+      "edge": "authz>role",
+      "text": "RBAC looks for a binding from this account to a Role that allows list on pods."
+    },
+    {
+      "edge": "authz>res",
+      "text": "The Role pod-reader allows it, so the list is returned."
+    },
+    {
+      "edge": "authz>pod",
+      "text": "For a request that no Role allows, such as deleting a Pod, the answer is 403 Forbidden."
+    }
+  ]
+}

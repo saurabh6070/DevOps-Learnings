@@ -1,0 +1,114 @@
+{
+  "title": "Upgrading one worker node",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "d",
+      "label": "1. Drain",
+      "note": "move Pods away",
+      "at": [
+        0,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "k",
+      "label": "2. kubeadm",
+      "note": "install new version",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "n",
+      "label": "3. kubeadm upgrade node",
+      "note": "new kubelet config",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "kl",
+      "label": "4. kubelet",
+      "note": "install and restart",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "u",
+      "label": "5. Uncordon",
+      "note": "allow Pods again",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "nx",
+      "label": "Next worker",
+      "note": "same steps",
+      "at": [
+        0,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "d",
+      "to": "k"
+    },
+    {
+      "from": "k",
+      "to": "n"
+    },
+    {
+      "from": "n",
+      "to": "kl"
+    },
+    {
+      "from": "kl",
+      "to": "u"
+    },
+    {
+      "from": "u",
+      "to": "nx"
+    }
+  ],
+  "steps": [
+    {
+      "node": "d",
+      "text": "Drain the worker, so its Pods move to other nodes."
+    },
+    {
+      "edge": "d>k",
+      "text": "On the worker, install the new version of kubeadm."
+    },
+    {
+      "edge": "k>n",
+      "text": "Run kubeadm upgrade node to update the kubelet configuration."
+    },
+    {
+      "edge": "n>kl",
+      "text": "Install the new kubelet and kubectl, then restart the kubelet."
+    },
+    {
+      "edge": "kl>u",
+      "text": "Uncordon the node when it is Ready with the new version."
+    },
+    {
+      "edge": "u>nx",
+      "text": "Continue with the next worker."
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "title": "How a finalizer delays deletion",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "note": "kubectl delete",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ctrl",
+      "label": "Controller",
+      "note": "owns the finalizer",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "obj",
+      "label": "Object",
+      "note": "has a finalizer",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "ext",
+      "label": "External resource",
+      "note": "such as a cloud disk",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "api",
+      "label": "delete"
+    },
+    {
+      "from": "api",
+      "to": "obj"
+    },
+    {
+      "from": "api",
+      "to": "ctrl",
+      "label": "event"
+    },
+    {
+      "from": "ctrl",
+      "to": "ext",
+      "label": "clean up"
+    },
+    {
+      "from": "ctrl",
+      "to": "api",
+      "label": "finalizer removed"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "you>api",
+      "text": "You ask the API server to delete the object."
+    },
+    {
+      "edge": "api>obj",
+      "text": "It is not deleted yet. The API server only sets metadata.deletionTimestamp on it."
+    },
+    {
+      "edge": "api>ctrl",
+      "text": "The responsible controller sees that the object is waiting to be deleted."
+    },
+    {
+      "edge": "ctrl>ext",
+      "text": "The controller does the clean-up work, such as removing a cloud disk."
+    },
+    {
+      "edge": "ctrl>api",
+      "text": "It then removes its key from metadata.finalizers."
+    },
+    {
+      "edge": "api>obj",
+      "text": "The list is empty, so the API server really deletes the object. If the controller is broken, the object stays in Terminating."
+    }
+  ]
+}

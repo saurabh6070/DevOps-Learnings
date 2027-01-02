@@ -1,0 +1,110 @@
+{
+  "title": "Security checks before deployment",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "push",
+      "label": "git push",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "gl",
+      "label": "GitLeaks",
+      "note": "secrets in code",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ck",
+      "label": "Checkov",
+      "note": "bad settings",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "tr",
+      "label": "Trivy",
+      "note": "config scan",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ky",
+      "label": "Kyverno CLI",
+      "note": "your policies",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "dep",
+      "label": "Deploy to EKS",
+      "note": "kubectl apply",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "push",
+      "to": "gl"
+    },
+    {
+      "from": "gl",
+      "to": "ck"
+    },
+    {
+      "from": "ck",
+      "to": "tr"
+    },
+    {
+      "from": "tr",
+      "to": "ky"
+    },
+    {
+      "from": "ky",
+      "to": "dep",
+      "label": "all passed"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "push>gl",
+      "text": "A push starts the pipeline. GitLeaks looks for passwords and keys."
+    },
+    {
+      "edge": "gl>ck",
+      "text": "Checkov looks for insecure settings in the manifests, such as privileged containers."
+    },
+    {
+      "edge": "ck>tr",
+      "text": "Trivy, with scan-type config, checks the manifests too and stops on HIGH or CRITICAL problems."
+    },
+    {
+      "edge": "tr>ky",
+      "text": "The Kyverno CLI tests the manifests against your own policies."
+    },
+    {
+      "edge": "ky>dep",
+      "text": "Only when all of these pass does the pipeline deploy to the cluster."
+    }
+  ]
+}

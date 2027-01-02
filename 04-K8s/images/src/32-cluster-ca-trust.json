@@ -1,0 +1,88 @@
+{
+  "title": "One CA signs them all",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "ca",
+      "label": "Cluster CA",
+      "note": "ca.crt, ca.key",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "kub",
+      "label": "kubelet",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "sch",
+      "label": "Scheduler",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "cm",
+      "label": "Controller manager",
+      "at": [
+        0,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "adm",
+      "label": "Admin user",
+      "at": [
+        2,
+        2
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ca",
+      "to": "api",
+      "label": "signs"
+    },
+    {
+      "from": "ca",
+      "to": "kub",
+      "label": "signs"
+    },
+    {
+      "from": "ca",
+      "to": "sch",
+      "label": "signs"
+    },
+    {
+      "from": "ca",
+      "to": "cm",
+      "label": "signs"
+    },
+    {
+      "from": "ca",
+      "to": "adm",
+      "label": "signs"
+    }
+  ]
+}

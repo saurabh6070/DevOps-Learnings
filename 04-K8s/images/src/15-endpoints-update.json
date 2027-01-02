@@ -1,0 +1,98 @@
+{
+  "title": "Endpoints follow the Pods",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "pod",
+      "label": "New Pod",
+      "note": "10.244.2.9",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "ctrl",
+      "label": "Endpoint controller",
+      "note": "checks labels",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ep",
+      "label": "EndpointSlice",
+      "note": "ready Pod IPs",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "proxy",
+      "label": "kube-proxy",
+      "note": "on every node",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "client",
+      "label": "Client",
+      "note": "same Service IP",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pod",
+      "to": "ctrl",
+      "label": "ready"
+    },
+    {
+      "from": "ctrl",
+      "to": "ep",
+      "label": "update"
+    },
+    {
+      "from": "ep",
+      "to": "proxy"
+    },
+    {
+      "from": "client",
+      "to": "proxy"
+    }
+  ],
+  "steps": [
+    {
+      "node": "pod",
+      "text": "A Pod dies, and its replacement gets a new IP."
+    },
+    {
+      "edge": "pod>ctrl",
+      "text": "When the new Pod is ready, the controller sees that its labels match the selector."
+    },
+    {
+      "edge": "ctrl>ep",
+      "text": "It adds the new IP to the EndpointSlice. The old one has been removed."
+    },
+    {
+      "edge": "ep>proxy",
+      "text": "kube-proxy on every node updates its rules."
+    },
+    {
+      "edge": "client>proxy",
+      "text": "Clients still use the same Service IP and notice nothing."
+    }
+  ]
+}

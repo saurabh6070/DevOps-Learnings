@@ -1,0 +1,121 @@
+{
+  "title": "From a PVC to a Ceph disk",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "pvc",
+      "label": "PVC",
+      "note": "uses an RBD class",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "prov",
+      "label": "csi-rbdplugin provisioner",
+      "note": "Deployment",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "ceph",
+      "label": "Ceph cluster",
+      "note": "rbdpool",
+      "at": [
+        2,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "pv",
+      "label": "PV",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "plug",
+      "label": "csi-rbdplugin",
+      "note": "DaemonSet, every node",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "at": [
+        1,
+        2
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pvc",
+      "to": "prov"
+    },
+    {
+      "from": "prov",
+      "to": "ceph",
+      "label": "create"
+    },
+    {
+      "from": "prov",
+      "to": "pv",
+      "label": "create"
+    },
+    {
+      "from": "pvc",
+      "to": "pv",
+      "label": "bind"
+    },
+    {
+      "from": "plug",
+      "to": "ceph",
+      "label": "map"
+    },
+    {
+      "from": "plug",
+      "to": "pod",
+      "label": "mount"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "pvc>prov",
+      "text": "You create a PVC whose StorageClass uses the Ceph RBD driver."
+    },
+    {
+      "edge": "prov>ceph",
+      "text": "The provisioner creates an RBD image in the Ceph pool."
+    },
+    {
+      "edge": "prov>pv",
+      "text": "A PV that points to this image is created."
+    },
+    {
+      "edge": "pvc>pv",
+      "text": "The PVC is bound to the PV."
+    },
+    {
+      "edge": "plug>ceph",
+      "text": "When a Pod is scheduled, the plugin on that node maps the RBD image as a disk."
+    },
+    {
+      "edge": "plug>pod",
+      "text": "It mounts the disk, and the Pod can read and write."
+    }
+  ]
+}

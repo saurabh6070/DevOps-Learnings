@@ -26,7 +26,7 @@ python3 .claude/skills/create-manuscript/scripts/manuscript.py pending 03-Docker
 - **One file asked for:** write that one, even if `pending` skips it.
 - **A folder or "all files":** work in the order listed, finishing and checking each before starting the next. Do as many as you can do well, then report what is left. Never thin out later scripts to get through the list.
 - **Long notes:** above roughly 600 lines, split at `##` boundaries into `NN-Title-Part-1.md`, `-Part-2.md` and so on, each a complete episode. Decide the split before writing, so every section belongs to a part.
-- **Overlapping notes:** where a long note repeats a lesson that already has a manuscript, point to that episode briefly and spend the time on what is new. This applies to `01-Git` and to `04-K8s` with `10-K8s`.
+- **Overlapping notes:** where a long note repeats a lesson that already has a manuscript, point to that episode briefly and spend the time on what is new. This applies to `01-Git` and to the overlapping notes in `04-K8s`.
 - **Existing manuscripts are existing knowledge.** Don't overwrite them. If one is incomplete, add to it.
 - **Never change the source note.** If it has an error, say the correct thing in the script and report the error.
 

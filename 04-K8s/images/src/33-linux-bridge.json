@@ -1,0 +1,89 @@
+{
+  "title": "A bridge joins many namespaces",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "r",
+      "label": "red",
+      "note": "192.168.15.1",
+      "at": [
+        0,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "b",
+      "label": "blue",
+      "note": "192.168.15.2",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "g",
+      "label": "green",
+      "note": "192.168.15.3",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "br",
+      "label": "Bridge v-net-0",
+      "note": "192.168.15.5",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "eth",
+      "label": "Host eth0",
+      "note": "to the outside",
+      "at": [
+        2,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Linux host",
+      "nodes": [
+        "r",
+        "b",
+        "g",
+        "br",
+        "eth"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "r",
+      "to": "br",
+      "label": "veth"
+    },
+    {
+      "from": "b",
+      "to": "br",
+      "label": "veth"
+    },
+    {
+      "from": "g",
+      "to": "br",
+      "label": "veth"
+    },
+    {
+      "from": "br",
+      "to": "eth"
+    }
+  ]
+}

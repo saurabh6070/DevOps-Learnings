@@ -1,0 +1,111 @@
+{
+  "title": "Static provisioning",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "admin",
+      "label": "Administrator",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "disk",
+      "label": "Disk",
+      "note": "EBS, NFS",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "pv",
+      "label": "PV",
+      "note": "points to the disk",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "at": [
+        0,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "pvc",
+      "label": "PVC",
+      "note": "request",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "at": [
+        1,
+        2
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "admin",
+      "to": "disk",
+      "label": "create"
+    },
+    {
+      "from": "disk",
+      "to": "pv"
+    },
+    {
+      "from": "user",
+      "to": "pvc",
+      "label": "create"
+    },
+    {
+      "from": "pvc",
+      "to": "pv",
+      "label": "bind"
+    },
+    {
+      "from": "pod",
+      "to": "pvc",
+      "label": "use"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "admin>disk",
+      "text": "The administrator creates the storage by hand."
+    },
+    {
+      "edge": "disk>pv",
+      "text": "They then create a PV that points to it."
+    },
+    {
+      "edge": "user>pvc",
+      "text": "Later, a user creates a PVC that asks for a size and an access mode."
+    },
+    {
+      "edge": "pvc>pv",
+      "text": "Kubernetes binds the PVC to a PV that fits. If none fits, the PVC stays Pending."
+    },
+    {
+      "edge": "pod>pvc",
+      "text": "The Pod names the PVC and gets the storage."
+    }
+  ]
+}

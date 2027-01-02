@@ -1,0 +1,99 @@
+{
+  "title": "A log line travels through ELK",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "app",
+      "label": "App Pods",
+      "note": "stdout",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "fb",
+      "label": "Filebeat",
+      "note": "DaemonSet",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "ls",
+      "label": "Logstash",
+      "note": "input, filter, output",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "es",
+      "label": "Elasticsearch",
+      "note": "StatefulSet",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "kb",
+      "label": "Kibana",
+      "note": "Deployment",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "app",
+      "to": "fb",
+      "label": "log files"
+    },
+    {
+      "from": "fb",
+      "to": "ls",
+      "label": "ship"
+    },
+    {
+      "from": "ls",
+      "to": "es"
+    },
+    {
+      "from": "kb",
+      "to": "es",
+      "label": "search"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "app>fb",
+      "text": "The containers' output is saved in files on the node, and Filebeat reads them."
+    },
+    {
+      "edge": "fb>ls",
+      "text": "Filebeat ships the lines to Logstash and remembers how far it has read."
+    },
+    {
+      "node": "ls",
+      "text": "Logstash parses the text into fields, for example with grok, and can drop what you do not need."
+    },
+    {
+      "edge": "ls>es",
+      "text": "It sends the structured documents to Elasticsearch, which indexes them."
+    },
+    {
+      "edge": "kb>es",
+      "text": "Kibana searches them and draws the dashboards."
+    }
+  ]
+}

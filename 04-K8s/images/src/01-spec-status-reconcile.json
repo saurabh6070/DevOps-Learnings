@@ -1,0 +1,98 @@
+{
+  "title": "Matching status to spec",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "note": "spec.replicas: 3",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "stores spec and status",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ctrl",
+      "label": "ReplicaSet controller",
+      "note": "compares both",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "pods",
+      "label": "Pods",
+      "note": "2 running, then 3",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "api",
+      "label": "want 3"
+    },
+    {
+      "from": "pods",
+      "to": "api",
+      "label": "2 running"
+    },
+    {
+      "from": "api",
+      "to": "ctrl",
+      "label": "3 vs 2"
+    },
+    {
+      "from": "ctrl",
+      "to": "api",
+      "label": "add 1"
+    },
+    {
+      "from": "api",
+      "to": "pods"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "you>api",
+      "text": "You ask for 3 replicas. This is the spec, the state you want."
+    },
+    {
+      "edge": "pods>api",
+      "text": "Only 2 Pods are running. This is the status, the state that exists."
+    },
+    {
+      "edge": "api>ctrl",
+      "text": "The ReplicaSet controller sees that the two do not match."
+    },
+    {
+      "edge": "ctrl>api",
+      "text": "It asks the API server to create 1 more Pod."
+    },
+    {
+      "edge": "api>pods",
+      "text": "The new Pod is scheduled and started."
+    },
+    {
+      "node": "api",
+      "text": "The status is now 3, the same as the spec. The controller keeps watching for the next difference."
+    }
+  ]
+}

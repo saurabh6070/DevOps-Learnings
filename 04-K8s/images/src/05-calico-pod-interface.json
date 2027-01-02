@@ -1,0 +1,120 @@
+{
+  "title": "How a Pod gets its network interface",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "kubelet",
+      "label": "kubelet",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "rt",
+      "label": "containerd",
+      "note": "container runtime",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "cni",
+      "label": "Calico plugin",
+      "note": "CNI and IPAM",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "route",
+      "label": "Node route",
+      "note": "Pod IP to cali...",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "host",
+      "label": "cali... interface",
+      "note": "host end of veth",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "pod",
+      "label": "Pod eth0",
+      "note": "10.244.x.x",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kubelet",
+      "to": "rt",
+      "label": "create Pod"
+    },
+    {
+      "from": "rt",
+      "to": "cni",
+      "label": "CNI ADD"
+    },
+    {
+      "from": "cni",
+      "to": "pod"
+    },
+    {
+      "from": "cni",
+      "to": "host"
+    },
+    {
+      "from": "host",
+      "to": "pod",
+      "label": "veth"
+    },
+    {
+      "from": "route",
+      "to": "host"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "kubelet>rt",
+      "text": "The kubelet asks containerd to create the Pod's sandbox, which has its own network namespace."
+    },
+    {
+      "edge": "rt>cni",
+      "text": "containerd calls the Calico CNI plugin."
+    },
+    {
+      "edge": "cni>host",
+      "text": "Calico creates a veth pair, a virtual cable. One end stays on the host."
+    },
+    {
+      "edge": "cni>pod",
+      "text": "The other end becomes eth0 inside the Pod, with an IP from the Pod network range."
+    },
+    {
+      "edge": "route>host",
+      "text": "A route on the node sends traffic for that Pod IP to the host end."
+    },
+    {
+      "edge": "host>pod",
+      "text": "Packets can now travel through the veth pair, in both directions."
+    }
+  ]
+}

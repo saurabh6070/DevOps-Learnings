@@ -1,0 +1,122 @@
+{
+  "title": "How cert-manager gets a certificate",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "note": "Certificate",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "cm",
+      "label": "cert-manager",
+      "note": "controller",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "iss",
+      "label": "Issuer",
+      "note": "which CA to use",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ca",
+      "label": "Vault PKI",
+      "note": "or Let's Encrypt",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "sec",
+      "label": "TLS Secret",
+      "note": "key and certificate",
+      "at": [
+        2,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "ing",
+      "label": "Ingress",
+      "note": "serves HTTPS",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "cm",
+      "label": "apply"
+    },
+    {
+      "from": "iss",
+      "to": "cm"
+    },
+    {
+      "from": "cm",
+      "to": "ca",
+      "label": "sign"
+    },
+    {
+      "from": "ca",
+      "to": "cm",
+      "label": "signed"
+    },
+    {
+      "from": "cm",
+      "to": "sec",
+      "label": "store"
+    },
+    {
+      "from": "sec",
+      "to": "ing"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "you>cm",
+      "text": "You create a Certificate resource for a domain."
+    },
+    {
+      "edge": "iss>cm",
+      "text": "cert-manager reads the Issuer or ClusterIssuer to learn which CA to use."
+    },
+    {
+      "edge": "cm>ca",
+      "text": "It creates a private key and sends a signing request to the CA."
+    },
+    {
+      "edge": "ca>cm",
+      "text": "The CA checks the request and returns a signed certificate. Let's Encrypt first asks for proof that you control the domain."
+    },
+    {
+      "edge": "cm>sec",
+      "text": "cert-manager stores the key and the certificate in a Kubernetes Secret."
+    },
+    {
+      "edge": "sec>ing",
+      "text": "The Ingress uses this Secret for HTTPS."
+    }
+  ]
+}

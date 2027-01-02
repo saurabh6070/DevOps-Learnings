@@ -1,0 +1,95 @@
+{
+  "title": "Taints keep Pods away",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Pod A",
+      "note": "no toleration",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "b",
+      "label": "Pod B",
+      "note": "tolerates spray=mortein",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "sched",
+      "label": "Scheduler",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "n1",
+      "label": "node01",
+      "note": "taint: spray=mortein",
+      "at": [
+        2,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "n2",
+      "label": "node02",
+      "note": "no taint",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "sched"
+    },
+    {
+      "from": "b",
+      "to": "sched"
+    },
+    {
+      "from": "sched",
+      "to": "n1"
+    },
+    {
+      "from": "sched",
+      "to": "n2"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "a>sched",
+      "text": "Pod A has no toleration."
+    },
+    {
+      "edge": "sched>n2",
+      "text": "node01 has the taint spray=mortein:NoSchedule, so only node02 is possible for Pod A."
+    },
+    {
+      "edge": "b>sched",
+      "text": "Pod B has a toleration that matches the taint."
+    },
+    {
+      "edge": "sched>n1",
+      "text": "Pod B is allowed on node01."
+    },
+    {
+      "edge": "sched>n2",
+      "text": "It could still go to node02. To force it onto node01, add node affinity as well."
+    }
+  ]
+}

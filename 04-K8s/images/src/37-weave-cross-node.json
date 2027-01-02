@@ -1,0 +1,125 @@
+{
+  "title": "A packet through Weave Net",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Pod A",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "b1",
+      "label": "Weave bridge",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "w1",
+      "label": "Weave agent",
+      "note": "wraps",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "w2",
+      "label": "Weave agent",
+      "note": "unwraps",
+      "at": [
+        1,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "b2",
+      "label": "Weave bridge",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "b",
+      "label": "Pod B",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Node 1",
+      "nodes": [
+        "a",
+        "b1",
+        "w1"
+      ]
+    },
+    {
+      "label": "Node 2",
+      "nodes": [
+        "b",
+        "b2",
+        "w2"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b1"
+    },
+    {
+      "from": "b1",
+      "to": "w1"
+    },
+    {
+      "from": "w1",
+      "to": "w2",
+      "label": "tunnel"
+    },
+    {
+      "from": "w2",
+      "to": "b2"
+    },
+    {
+      "from": "b2",
+      "to": "b"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "a>b1",
+      "text": "Pod A sends a packet to Pod B's IP. It reaches the Weave bridge on node 1."
+    },
+    {
+      "edge": "b1>w1",
+      "text": "Pod B is on another node, so the packet goes to Weave."
+    },
+    {
+      "edge": "w1>w2",
+      "text": "Weave puts it inside another packet addressed to node 2 and sends it over the physical network."
+    },
+    {
+      "edge": "w2>b2",
+      "text": "Weave on node 2 takes out the original packet."
+    },
+    {
+      "edge": "b2>b",
+      "text": "The bridge delivers it to Pod B."
+    }
+  ]
+}

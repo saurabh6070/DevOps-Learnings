@@ -1,0 +1,85 @@
+{
+  "title": "A NetworkPolicy at work",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "f",
+      "label": "Frontend Pod",
+      "note": "role: frontend",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "o",
+      "label": "Other Pod",
+      "note": "role: test",
+      "at": [
+        0,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "pol",
+      "label": "NetworkPolicy",
+      "note": "enforced by the CNI",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b",
+      "label": "Backend Pod",
+      "note": "ports 80 and 443",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "f",
+      "to": "pol",
+      "label": "port 80"
+    },
+    {
+      "from": "o",
+      "to": "pol",
+      "label": "port 80"
+    },
+    {
+      "from": "pol",
+      "to": "b",
+      "label": "allowed"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "f>pol",
+      "text": "A Pod with the label role: frontend calls port 80."
+    },
+    {
+      "edge": "pol>b",
+      "text": "The policy allows this label and port, so the traffic goes through."
+    },
+    {
+      "edge": "o>pol",
+      "text": "A Pod without that label calls the same port."
+    },
+    {
+      "node": "pol",
+      "text": "No rule allows it, so the packets are dropped. The caller sees a timeout, not an error message."
+    },
+    {
+      "edge": "f>pol",
+      "text": "The frontend Pod on any other port, such as 22, is dropped as well."
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "title": "Merge without LFS content",
+  "shows": "flow",
+  "nodes": [
+    {"id": "main", "label": "main", "note": "pointer A", "at": [0, 0], "color": "purple"},
+    {"id": "feat", "label": "feature", "note": "pointer B", "at": [0, 2], "color": "purple"},
+    {"id": "merge", "label": "git merge", "note": "skip smudge = 1", "at": [1, 1], "color": "blue"},
+    {"id": "tree", "label": "Working tree", "note": "pointer B", "at": [2, 0], "color": "green"},
+    {"id": "commit", "label": "Merge commit", "note": "pointer B", "at": [2, 1], "color": "purple"},
+    {"id": "lfs", "label": "LFS server", "note": "not contacted", "at": [2, 2], "color": "gray"}
+  ],
+  "edges": [
+    {"from": "main", "to": "merge"},
+    {"from": "feat", "to": "merge"},
+    {"from": "merge", "to": "tree"},
+    {"from": "merge", "to": "commit"}
+  ],
+  "steps": [
+    {"edge": "feat>merge", "text": "The merge reads the pointer files from both branches."},
+    {"node": "merge", "text": "Git creates the merged result, which also contains pointers."},
+    {"edge": "merge>tree", "text": "Smudge is skipped, so the working tree receives pointers."},
+    {"edge": "merge>commit", "text": "The merge commit is recorded. The LFS server was never contacted."}
+  ]
+}

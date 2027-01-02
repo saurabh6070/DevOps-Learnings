@@ -1,0 +1,85 @@
+{
+  "title": "Three Docker network modes",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "c1",
+      "label": "Container",
+      "note": "--network=none",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "c2",
+      "label": "Container",
+      "note": "--network=host",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "c3",
+      "label": "Container",
+      "note": "--network=bridge",
+      "at": [
+        0,
+        2
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "br",
+      "label": "docker0",
+      "note": "internal network",
+      "at": [
+        1,
+        2
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "eth",
+      "label": "Host eth0",
+      "note": "host's IP and ports",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Docker host",
+      "nodes": [
+        "c1",
+        "c2",
+        "c3",
+        "br",
+        "eth"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "c2",
+      "to": "eth",
+      "label": "direct"
+    },
+    {
+      "from": "c3",
+      "to": "br",
+      "label": "veth"
+    },
+    {
+      "from": "br",
+      "to": "eth",
+      "label": "NAT"
+    }
+  ]
+}

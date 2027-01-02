@@ -1,0 +1,108 @@
+{
+  "title": "From Service name to IP address",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "pod",
+      "label": "App Pod",
+      "note": "needs mysql.payroll",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "dns",
+      "label": "CoreDNS",
+      "note": "cluster DNS",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "knows all Services",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "svc",
+      "label": "mysql Service",
+      "note": "10.108.177.160",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "db",
+      "label": "MySQL Pod",
+      "note": "in payroll",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api",
+      "to": "dns",
+      "label": "Services"
+    },
+    {
+      "from": "pod",
+      "to": "dns",
+      "label": "name?"
+    },
+    {
+      "from": "dns",
+      "to": "pod",
+      "label": "IP"
+    },
+    {
+      "from": "pod",
+      "to": "svc",
+      "label": "connect"
+    },
+    {
+      "from": "svc",
+      "to": "db"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "api>dns",
+      "text": "CoreDNS watches the API server, so it knows every Service and its IP."
+    },
+    {
+      "node": "pod",
+      "text": "The application asks for mysql.payroll. The search list in /etc/resolv.conf turns it into mysql.payroll.svc.cluster.local."
+    },
+    {
+      "edge": "pod>dns",
+      "text": "The query goes to the CoreDNS Service IP, which is the nameserver in the same file."
+    },
+    {
+      "edge": "dns>pod",
+      "text": "CoreDNS answers with the Service IP."
+    },
+    {
+      "edge": "pod>svc",
+      "text": "The application connects to that IP."
+    },
+    {
+      "edge": "svc>db",
+      "text": "The Service passes the connection to a MySQL Pod."
+    }
+  ]
+}

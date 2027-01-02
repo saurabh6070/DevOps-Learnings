@@ -1,0 +1,60 @@
+{
+  "title": "Liveness probe: restart if stuck",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "kubelet",
+      "label": "kubelet",
+      "note": "runs the probe",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "app",
+      "label": "Container",
+      "note": "GET / on port 80",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kubelet",
+      "to": "app",
+      "label": "probe"
+    },
+    {
+      "from": "app",
+      "to": "kubelet",
+      "label": "answer"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "kubelet>app",
+      "text": "Every periodSeconds the kubelet sends the probe, here an HTTP request."
+    },
+    {
+      "edge": "app>kubelet",
+      "text": "A 2xx or 3xx answer means the container is healthy. Nothing changes."
+    },
+    {
+      "edge": "kubelet>app",
+      "text": "Later the application is stuck. The probe times out or returns an error."
+    },
+    {
+      "node": "kubelet",
+      "text": "The kubelet counts the failures until they reach failureThreshold, which is 3 by default."
+    },
+    {
+      "edge": "kubelet>app",
+      "text": "It then stops the container and starts it again in the same Pod."
+    }
+  ]
+}

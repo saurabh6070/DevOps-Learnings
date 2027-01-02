@@ -1,0 +1,90 @@
+{
+  "title": "Rolling update, Pod by Pod",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "dep",
+      "label": "Deployment",
+      "note": "new image v2",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "old",
+      "label": "Old ReplicaSet",
+      "note": "v1: 3, 2, 1, 0",
+      "at": [
+        0,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "new",
+      "label": "New ReplicaSet",
+      "note": "v2: 0, 1, 2, 3",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "svc",
+      "label": "Service",
+      "note": "always has Pods",
+      "at": [
+        1,
+        2
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dep",
+      "to": "new"
+    },
+    {
+      "from": "dep",
+      "to": "old"
+    },
+    {
+      "from": "svc",
+      "to": "old"
+    },
+    {
+      "from": "svc",
+      "to": "new"
+    }
+  ],
+  "steps": [
+    {
+      "node": "dep",
+      "text": "You set a new image. The Deployment starts a rolling update."
+    },
+    {
+      "edge": "dep>new",
+      "text": "It creates a new ReplicaSet and adds one Pod with v2."
+    },
+    {
+      "edge": "svc>new",
+      "text": "When the new Pod is ready, the Service sends traffic to it."
+    },
+    {
+      "edge": "dep>old",
+      "text": "The Deployment then removes one Pod from the old ReplicaSet."
+    },
+    {
+      "edge": "dep>new",
+      "text": "These two steps repeat until all the Pods run v2."
+    },
+    {
+      "node": "old",
+      "text": "The old ReplicaSet stays with 0 Pods, so kubectl rollout undo can scale it up again."
+    }
+  ]
+}

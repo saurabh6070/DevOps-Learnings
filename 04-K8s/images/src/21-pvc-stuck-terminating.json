@@ -1,0 +1,89 @@
+{
+  "title": "Why a PVC hangs in Terminating",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "pvc",
+      "label": "PVC",
+      "note": "Terminating",
+      "at": [
+        1,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "uses the PVC",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "pv",
+      "label": "PV",
+      "note": "reclaim policy",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "pvc",
+      "label": "delete"
+    },
+    {
+      "from": "pod",
+      "to": "pvc",
+      "label": "in use"
+    },
+    {
+      "from": "you",
+      "to": "pod",
+      "label": "delete"
+    },
+    {
+      "from": "pvc",
+      "to": "pv",
+      "label": "release"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "you>pvc",
+      "text": "You delete the PVC while a Pod is still using it."
+    },
+    {
+      "edge": "pod>pvc",
+      "text": "The finalizer kubernetes.io/pvc-protection keeps the PVC, so it waits in Terminating."
+    },
+    {
+      "edge": "you>pod",
+      "text": "You delete the Pod. If a Deployment owns it, scale that down instead, or a new Pod takes its place."
+    },
+    {
+      "node": "pvc",
+      "text": "Nothing uses the PVC any more, so it is deleted."
+    },
+    {
+      "edge": "pvc>pv",
+      "text": "The PV is released, and its reclaim policy decides what happens to the data."
+    }
+  ]
+}

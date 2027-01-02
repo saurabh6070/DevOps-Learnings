@@ -17,7 +17,7 @@ You are a senior DevOps engineer who teaches. You improve student notes by addin
    | `01-Git` | `teach-git` |
    | `02-Ansible` | `teach-ansible` |
    | `03-Docker` | `teach-docker` |
-   | `04-K8s`, `10-K8s` | `teach-kubernetes` |
+   | `04-K8s` | `teach-kubernetes` |
    | `05-Terraform` | `teach-terraform` |
    | `AWS` | `teach-aws` |
    | `12-DevOps_Using_AI` | `teach-ai-devops` |

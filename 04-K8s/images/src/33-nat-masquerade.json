@@ -1,0 +1,101 @@
+{
+  "title": "How a namespace reaches the internet",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "blue",
+      "label": "blue namespace",
+      "note": "192.168.15.2",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "br",
+      "label": "Bridge",
+      "note": "gateway 192.168.15.5",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "nat",
+      "label": "Host NAT",
+      "note": "MASQUERADE",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "net",
+      "label": "Internet",
+      "note": "8.8.8.8",
+      "at": [
+        3,
+        0
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "blue",
+      "to": "br",
+      "label": "ping"
+    },
+    {
+      "from": "br",
+      "to": "nat"
+    },
+    {
+      "from": "nat",
+      "to": "net",
+      "label": "host IP"
+    },
+    {
+      "from": "net",
+      "to": "nat",
+      "label": "reply"
+    },
+    {
+      "from": "nat",
+      "to": "br"
+    },
+    {
+      "from": "br",
+      "to": "blue"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "blue>br",
+      "text": "The packet goes to the default gateway, which is the bridge."
+    },
+    {
+      "edge": "br>nat",
+      "text": "The host forwards it. IP forwarding must be enabled."
+    },
+    {
+      "edge": "nat>net",
+      "text": "The host replaces 192.168.15.2 with its own address and remembers this."
+    },
+    {
+      "edge": "net>nat",
+      "text": "The reply comes back to the host's address."
+    },
+    {
+      "edge": "nat>br",
+      "text": "The host changes the destination back to 192.168.15.2."
+    },
+    {
+      "edge": "br>blue",
+      "text": "The reply arrives in the namespace."
+    }
+  ]
+}

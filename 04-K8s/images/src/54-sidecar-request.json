@@ -1,0 +1,113 @@
+{
+  "title": "A request between two services",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "App A",
+      "note": "plain HTTP",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "ea",
+      "label": "Envoy A",
+      "note": "sidecar",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "eb",
+      "label": "Envoy B",
+      "note": "sidecar",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "b",
+      "label": "App B",
+      "note": "plain HTTP",
+      "at": [
+        3,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "m",
+      "label": "Metrics",
+      "note": "Prometheus, Kiali",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Pod A",
+      "nodes": [
+        "a",
+        "ea"
+      ]
+    },
+    {
+      "label": "Pod B",
+      "nodes": [
+        "eb",
+        "b"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "ea"
+    },
+    {
+      "from": "ea",
+      "to": "eb",
+      "label": "mTLS"
+    },
+    {
+      "from": "eb",
+      "to": "b"
+    },
+    {
+      "from": "ea",
+      "to": "m"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "a>ea",
+      "text": "App A calls App B by its Service name. The call is redirected to its own sidecar."
+    },
+    {
+      "node": "ea",
+      "text": "Envoy A picks a version and a Pod of App B, following your VirtualService and DestinationRule."
+    },
+    {
+      "edge": "ea>eb",
+      "text": "It sends the request encrypted. Both sides prove who they are with certificates (mTLS)."
+    },
+    {
+      "edge": "eb>b",
+      "text": "Envoy B checks whether App A is allowed, then passes the request to App B."
+    },
+    {
+      "edge": "ea>m",
+      "text": "The proxies record the time taken, errors and traffic. You did not change any code."
+    }
+  ]
+}

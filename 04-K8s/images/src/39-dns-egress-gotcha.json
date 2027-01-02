@@ -1,0 +1,81 @@
+{
+  "title": "Deny-all egress also blocks DNS",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "pod",
+      "label": "Pod",
+      "note": "egress denied",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "pol",
+      "label": "NetworkPolicy",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "dns",
+      "label": "CoreDNS",
+      "note": "port 53",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "db",
+      "label": "db-service",
+      "note": "port 5432",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "pod",
+      "to": "pol"
+    },
+    {
+      "from": "pol",
+      "to": "dns"
+    },
+    {
+      "from": "pol",
+      "to": "db"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "pod>pol",
+      "text": "The Pod wants to reach db-service, so it first needs the IP and sends a DNS query."
+    },
+    {
+      "node": "pol",
+      "text": "Egress is denied, and nothing allows DNS. The query is dropped, and the app reports that it cannot resolve the name."
+    },
+    {
+      "edge": "pol>dns",
+      "text": "You add an egress rule for UDP and TCP port 53 to CoreDNS. The lookup now works."
+    },
+    {
+      "edge": "pod>pol",
+      "text": "The Pod knows the IP and tries to connect to the database."
+    },
+    {
+      "edge": "pol>db",
+      "text": "This needs its own egress rule, for port 5432."
+    }
+  ]
+}

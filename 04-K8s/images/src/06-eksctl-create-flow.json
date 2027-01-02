@@ -1,0 +1,109 @@
+{
+  "title": "What eksctl create cluster does",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "note": "eksctl create cluster",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "cli",
+      "label": "eksctl",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "cfn",
+      "label": "CloudFormation",
+      "note": "stacks",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "cp",
+      "label": "EKS control plane",
+      "note": "managed by AWS",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ng",
+      "label": "Node group",
+      "note": "EC2 instances",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "cli"
+    },
+    {
+      "from": "cli",
+      "to": "cfn"
+    },
+    {
+      "from": "cfn",
+      "to": "cp"
+    },
+    {
+      "from": "cfn",
+      "to": "ng"
+    },
+    {
+      "from": "ng",
+      "to": "cp",
+      "label": "join"
+    },
+    {
+      "from": "cli",
+      "to": "you",
+      "label": "kubeconfig"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "you>cli",
+      "text": "You run the command with a cluster name, region and node settings."
+    },
+    {
+      "edge": "cli>cfn",
+      "text": "eksctl turns these into CloudFormation stacks."
+    },
+    {
+      "edge": "cfn>cp",
+      "text": "The first stack creates the network, IAM roles and the control plane. This takes several minutes."
+    },
+    {
+      "edge": "cfn>ng",
+      "text": "The next stack creates the managed node group."
+    },
+    {
+      "edge": "ng>cp",
+      "text": "The EC2 instances start and join the cluster as worker nodes."
+    },
+    {
+      "edge": "cli>you",
+      "text": "eksctl adds the cluster to your kubeconfig, so kubectl works at once."
+    }
+  ]
+}

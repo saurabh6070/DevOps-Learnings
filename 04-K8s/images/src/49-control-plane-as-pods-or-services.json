@@ -1,0 +1,74 @@
+{
+  "title": "Two ways to run the control plane",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "API server, scheduler, controller manager",
+      "note": "static Pods",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b",
+      "label": "kubectl logs",
+      "note": "or crictl logs",
+      "at": [
+        1,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "c",
+      "label": "API server, scheduler, controller manager",
+      "note": "systemd services",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "d",
+      "label": "systemctl status",
+      "note": "and journalctl -u",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Installed with kubeadm",
+      "nodes": [
+        "a",
+        "b"
+      ]
+    },
+    {
+      "label": "Installed by hand",
+      "nodes": [
+        "c",
+        "d"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "b",
+      "to": "a",
+      "label": "check"
+    },
+    {
+      "from": "d",
+      "to": "c",
+      "label": "check"
+    }
+  ]
+}

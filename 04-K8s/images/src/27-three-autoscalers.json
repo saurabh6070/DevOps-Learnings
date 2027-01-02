@@ -1,0 +1,80 @@
+{
+  "title": "Three autoscalers, three directions",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "h",
+      "label": "HPA",
+      "note": "load per Pod is high",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "v",
+      "label": "VPA",
+      "note": "requests are wrong",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "c",
+      "label": "Cluster Autoscaler",
+      "note": "Pods are Pending",
+      "at": [
+        0,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "h2",
+      "label": "More Pods",
+      "note": "3 becomes 6",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "v2",
+      "label": "Bigger Pod",
+      "note": "250m becomes 500m",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "c2",
+      "label": "More nodes",
+      "note": "2 become 3",
+      "at": [
+        1,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "h",
+      "to": "h2"
+    },
+    {
+      "from": "v",
+      "to": "v2"
+    },
+    {
+      "from": "c",
+      "to": "c2"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "title": "Init containers run first",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "i1",
+      "label": "Init container 1",
+      "note": "gets the code",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "i2",
+      "label": "Init container 2",
+      "note": "waits for the DB",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "app",
+      "label": "App container",
+      "note": "stays running",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "log",
+      "label": "Logging container",
+      "note": "stays running",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "i1",
+      "to": "i2",
+      "label": "done"
+    },
+    {
+      "from": "i2",
+      "to": "app",
+      "label": "done"
+    },
+    {
+      "from": "i2",
+      "to": "log"
+    }
+  ],
+  "steps": [
+    {
+      "node": "i1",
+      "text": "The first init container runs alone. The application has not started yet."
+    },
+    {
+      "edge": "i1>i2",
+      "text": "It exits successfully, so the second init container starts."
+    },
+    {
+      "edge": "i2>app",
+      "text": "When the last init container has finished, the app container starts."
+    },
+    {
+      "edge": "i2>log",
+      "text": "The logging container starts too. Both keep running for the life of the Pod."
+    },
+    {
+      "node": "i1",
+      "text": "If an init container fails, it is tried again until it succeeds, and the app keeps waiting."
+    }
+  ]
+}

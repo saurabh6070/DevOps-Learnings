@@ -1,0 +1,114 @@
+{
+  "title": "How a Service finds a Pod",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "Client Pod",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "rules",
+      "label": "Service rules",
+      "note": "on the client's node",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p1",
+      "label": "Pod A",
+      "note": "10.244.1.5",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "p2",
+      "label": "Pod B",
+      "note": "10.244.2.7",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "proxy",
+      "label": "kube-proxy",
+      "note": "writes the rules",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "ep",
+      "label": "Endpoints",
+      "note": "list of ready Pod IPs",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "ep",
+      "to": "proxy"
+    },
+    {
+      "from": "proxy",
+      "to": "rules"
+    },
+    {
+      "from": "client",
+      "to": "rules",
+      "label": "Service IP"
+    },
+    {
+      "from": "rules",
+      "to": "p1"
+    },
+    {
+      "from": "rules",
+      "to": "p2"
+    }
+  ],
+  "steps": [
+    {
+      "node": "ep",
+      "text": "Kubernetes keeps a list of ready Pods whose labels match the Service's selector."
+    },
+    {
+      "edge": "ep>proxy",
+      "text": "kube-proxy on every node reads this list."
+    },
+    {
+      "edge": "proxy>rules",
+      "text": "It writes iptables or IPVS rules for the Service IP."
+    },
+    {
+      "edge": "client>rules",
+      "text": "A Pod sends a request to the Service IP. The rules on its own node catch it."
+    },
+    {
+      "edge": "rules>p2",
+      "text": "They replace the Service IP with the IP of one Pod, here Pod B."
+    },
+    {
+      "edge": "rules>p1",
+      "text": "Another connection may go to Pod A. This spreads the load."
+    }
+  ]
+}

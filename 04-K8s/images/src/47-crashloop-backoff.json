@@ -1,0 +1,91 @@
+{
+  "title": "What CrashLoopBackOff means",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "st",
+      "label": "Container starts",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "cr",
+      "label": "It crashes",
+      "note": "exit code not 0",
+      "at": [
+        1,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "w",
+      "label": "kubelet waits",
+      "note": "10s, 20s, 40s ... 5 min",
+      "at": [
+        0,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "you",
+      "label": "You",
+      "note": "logs --previous",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "st",
+      "to": "cr"
+    },
+    {
+      "from": "cr",
+      "to": "w"
+    },
+    {
+      "from": "w",
+      "to": "st",
+      "label": "restart"
+    },
+    {
+      "from": "you",
+      "to": "cr",
+      "label": "read"
+    }
+  ],
+  "steps": [
+    {
+      "node": "st",
+      "text": "The kubelet starts the container."
+    },
+    {
+      "edge": "st>cr",
+      "text": "The application fails and exits."
+    },
+    {
+      "edge": "cr>w",
+      "text": "The kubelet waits 10 seconds before trying again. The status is CrashLoopBackOff."
+    },
+    {
+      "edge": "w>st",
+      "text": "It restarts the container in the same Pod."
+    },
+    {
+      "edge": "cr>w",
+      "text": "Each crash doubles the wait, up to 5 minutes. It is reset after 10 minutes without a crash."
+    },
+    {
+      "edge": "you>cr",
+      "text": "kubectl logs --previous shows the output of the container that crashed."
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "title": "Kyverno checks a request",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "note": "kubectl apply",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "auth",
+      "label": "Authentication, authorisation",
+      "note": "who, and may they?",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "mut",
+      "label": "Mutating webhook",
+      "note": "Kyverno may add labels",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "val",
+      "label": "Validating webhook",
+      "note": "Kyverno says yes or no",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "etcd",
+      "label": "etcd",
+      "note": "saved",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "rej",
+      "label": "Rejected",
+      "note": "image tag latest",
+      "at": [
+        2,
+        2
+      ],
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "auth"
+    },
+    {
+      "from": "auth",
+      "to": "mut"
+    },
+    {
+      "from": "mut",
+      "to": "val"
+    },
+    {
+      "from": "val",
+      "to": "etcd",
+      "label": "accept"
+    },
+    {
+      "from": "val",
+      "to": "rej",
+      "label": "deny"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "you>auth",
+      "text": "You apply a Deployment. The API server checks who you are and what RBAC allows."
+    },
+    {
+      "edge": "auth>mut",
+      "text": "Mutating policies run first. Kyverno can add missing labels or defaults."
+    },
+    {
+      "edge": "mut>val",
+      "text": "Validating policies then check the final version of the object."
+    },
+    {
+      "edge": "val>etcd",
+      "text": "If every policy passes, the object is saved in etcd."
+    },
+    {
+      "edge": "val>rej",
+      "text": "If one fails, for example because the image tag is latest, the request is refused with the policy's message."
+    }
+  ]
+}

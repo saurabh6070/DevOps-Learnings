@@ -1,0 +1,98 @@
+{
+  "title": "How a ServiceAccount token is renewed",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "kubelet",
+      "label": "kubelet",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "note": "TokenRequest API",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "file",
+      "label": "Token file",
+      "note": "in the Pod's volume",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "app",
+      "label": "Application",
+      "note": "in the Pod",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "kubelet",
+      "to": "api",
+      "label": "request"
+    },
+    {
+      "from": "api",
+      "to": "kubelet",
+      "label": "token"
+    },
+    {
+      "from": "kubelet",
+      "to": "file",
+      "label": "write"
+    },
+    {
+      "from": "app",
+      "to": "file",
+      "label": "read"
+    },
+    {
+      "from": "app",
+      "to": "api",
+      "label": "call"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "kubelet>api",
+      "text": "The kubelet asks for a token for the Pod's ServiceAccount."
+    },
+    {
+      "edge": "api>kubelet",
+      "text": "It gets a token that is valid for about 1 hour."
+    },
+    {
+      "edge": "kubelet>file",
+      "text": "It writes the token to a file inside the Pod."
+    },
+    {
+      "edge": "app>file",
+      "text": "The application reads the token from the file."
+    },
+    {
+      "edge": "app>api",
+      "text": "It sends the token with each API call."
+    },
+    {
+      "edge": "kubelet>file",
+      "text": "At about 80% of the lifetime, the kubelet gets a new token and replaces the file. An app that keeps the old one in memory soon gets 401 Unauthorized."
+    }
+  ]
+}

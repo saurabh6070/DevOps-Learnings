@@ -1,0 +1,101 @@
+{
+  "title": "Building a cluster with kubeadm",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "note": "SSH and kubectl",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "cp",
+      "label": "Control plane node",
+      "note": "kubeadm init",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "cni",
+      "label": "Calico",
+      "note": "Pod network",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "worker",
+      "label": "Worker node",
+      "note": "kubeadm join",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "cp"
+    },
+    {
+      "from": "cp",
+      "to": "you",
+      "label": "join command"
+    },
+    {
+      "from": "you",
+      "to": "cni",
+      "label": "apply"
+    },
+    {
+      "from": "you",
+      "to": "worker"
+    },
+    {
+      "from": "worker",
+      "to": "cp",
+      "label": "register"
+    },
+    {
+      "from": "cni",
+      "to": "worker"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "you>cp",
+      "text": "On the master, install containerd, kubelet, kubeadm and kubectl, then run kubeadm init."
+    },
+    {
+      "edge": "cp>you",
+      "text": "kubeadm starts the control plane and prints a join command with a token and a CA hash."
+    },
+    {
+      "edge": "you>cni",
+      "text": "Install Calico. Until a Pod network exists, the nodes stay NotReady."
+    },
+    {
+      "edge": "you>worker",
+      "text": "Prepare the worker in the same way, then run the join command on it."
+    },
+    {
+      "edge": "worker>cp",
+      "text": "The worker proves itself with the token, gets its certificate and registers."
+    },
+    {
+      "edge": "cni>worker",
+      "text": "A Calico Pod starts on the worker, and the node becomes Ready."
+    }
+  ]
+}

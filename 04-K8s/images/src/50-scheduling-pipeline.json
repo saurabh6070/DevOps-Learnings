@@ -1,0 +1,129 @@
+{
+  "title": "How the scheduler picks a node",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "q",
+      "label": "Queue",
+      "note": "sorted by priority",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "f",
+      "label": "Filter",
+      "note": "which nodes can?",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "s",
+      "label": "Score",
+      "note": "which is best?",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b",
+      "label": "Bind",
+      "note": "save the choice",
+      "at": [
+        3,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "n1",
+      "label": "Node 1",
+      "note": "too full",
+      "at": [
+        1,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "n2",
+      "label": "Node 2",
+      "note": "score 60",
+      "at": [
+        2,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "n3",
+      "label": "Node 3",
+      "note": "score 85",
+      "at": [
+        3,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q",
+      "to": "f"
+    },
+    {
+      "from": "f",
+      "to": "s"
+    },
+    {
+      "from": "s",
+      "to": "b"
+    },
+    {
+      "from": "f",
+      "to": "n1",
+      "label": "out"
+    },
+    {
+      "from": "s",
+      "to": "n2"
+    },
+    {
+      "from": "b",
+      "to": "n3"
+    }
+  ],
+  "steps": [
+    {
+      "node": "q",
+      "text": "A new Pod waits in the queue. Pods with a higher priority come first."
+    },
+    {
+      "edge": "q>f",
+      "text": "The scheduler takes one Pod and looks at all the nodes."
+    },
+    {
+      "edge": "f>n1",
+      "text": "Node 1 does not have enough free CPU, so it is filtered out. Taints and affinity are checked here too."
+    },
+    {
+      "edge": "f>s",
+      "text": "The nodes that are left are scored. Node 2 gets 60 and Node 3 gets 85."
+    },
+    {
+      "edge": "s>b",
+      "text": "The highest score wins."
+    },
+    {
+      "edge": "b>n3",
+      "text": "The Pod is bound to Node 3, and the kubelet there starts it."
+    }
+  ]
+}

@@ -16,7 +16,7 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 - `01-Introduction.md`: the main note, 20 sections from virtualization to Swarm.
 - `02-Common-Commands.md`: command list, showing that containers are host processes.
 - `03-Miscelleneous.md`: `docker ps` failures, the containerd socket, `ss`.
-- `04-Networking.md`: Linux networking as groundwork for Kubernetes. It overlaps `10-K8s/08-*/01-Linux Networking Fundamentals.md`; carry corrections across.
+- `04-Networking.md`: Linux networking as groundwork for Kubernetes. It overlaps `04-K8s/33-Linux-Networking-Fundamentals.md`; carry corrections across.
 - `05-DevSecOps-Docker.md`: container security.
 
 ## How to teach it

@@ -1,0 +1,87 @@
+{
+  "title": "What -p 8080:80 does",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "cl",
+      "label": "Client",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "nat",
+      "label": "iptables rule",
+      "note": "DNAT 8080 to 80",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "br",
+      "label": "docker0",
+      "note": "bridge",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "c",
+      "label": "nginx container",
+      "note": "port 80",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "cl",
+      "to": "nat",
+      "label": "host:8080"
+    },
+    {
+      "from": "nat",
+      "to": "br"
+    },
+    {
+      "from": "br",
+      "to": "c"
+    },
+    {
+      "from": "nat",
+      "to": "cl",
+      "label": "answer"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "cl>nat",
+      "text": "The client calls port 8080 on the host's IP."
+    },
+    {
+      "node": "nat",
+      "text": "A rule that Docker created changes the destination to the container's IP and port 80."
+    },
+    {
+      "edge": "nat>br",
+      "text": "The packet goes to the bridge."
+    },
+    {
+      "edge": "br>c",
+      "text": "The bridge delivers it to nginx."
+    },
+    {
+      "edge": "nat>cl",
+      "text": "The answer passes through the host, so the client only ever sees host:8080."
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "title": "Taking a node out for maintenance",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "you",
+      "label": "You",
+      "note": "kubectl",
+      "at": [
+        0,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "n1",
+      "label": "node01",
+      "note": "under maintenance",
+      "at": [
+        1,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "ctrl",
+      "label": "Controllers",
+      "note": "ReplicaSet and others",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "n2",
+      "label": "node02",
+      "note": "runs the replacements",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "you",
+      "to": "n1"
+    },
+    {
+      "from": "n1",
+      "to": "ctrl",
+      "label": "evicted"
+    },
+    {
+      "from": "ctrl",
+      "to": "n2",
+      "label": "new Pods"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "you>n1",
+      "text": "kubectl drain node01 first cordons the node, so no new Pods are placed on it."
+    },
+    {
+      "edge": "n1>ctrl",
+      "text": "It then evicts the Pods, respecting PodDisruptionBudgets."
+    },
+    {
+      "edge": "ctrl>n2",
+      "text": "Their controllers create replacements, which are scheduled on other nodes."
+    },
+    {
+      "node": "n1",
+      "text": "The node is empty except for DaemonSet and static Pods. Patch it or reboot it now."
+    },
+    {
+      "edge": "you>n1",
+      "text": "kubectl uncordon node01 allows new Pods again."
+    },
+    {
+      "node": "n2",
+      "text": "The moved Pods stay on node02. Nothing moves back automatically."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "title": "How a Job reaches completion",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "job",
+      "label": "Job",
+      "note": "completions: 1",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p1",
+      "label": "Pod 1",
+      "note": "exits with 1",
+      "at": [
+        1,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "p2",
+      "label": "Pod 2",
+      "note": "exits with 0",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "job",
+      "to": "p1"
+    },
+    {
+      "from": "p1",
+      "to": "job",
+      "label": "failed"
+    },
+    {
+      "from": "job",
+      "to": "p2"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "job>p1",
+      "text": "The Job creates a Pod to do the work."
+    },
+    {
+      "edge": "p1>job",
+      "text": "The Pod fails. The Job counts this against backoffLimit, which is 6 by default."
+    },
+    {
+      "edge": "job>p2",
+      "text": "It waits a moment, then creates a new Pod."
+    },
+    {
+      "node": "p2",
+      "text": "This Pod does its work and exits with code 0."
+    },
+    {
+      "node": "job",
+      "text": "One successful completion was needed, so the Job is complete and creates no more Pods."
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "title": "From chart to running application",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "val",
+      "label": "values.yaml",
+      "note": "and --set",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "tpl",
+      "label": "templates/",
+      "note": "with placeholders",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "helm",
+      "label": "Helm CLI",
+      "note": "renders YAML",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "api",
+      "label": "API server",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "app",
+      "label": "Application",
+      "note": "Deployment, Service",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "rel",
+      "label": "Release Secret",
+      "note": "revision 1",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "val",
+      "to": "helm"
+    },
+    {
+      "from": "tpl",
+      "to": "helm"
+    },
+    {
+      "from": "helm",
+      "to": "api",
+      "label": "YAML"
+    },
+    {
+      "from": "api",
+      "to": "app"
+    },
+    {
+      "from": "helm",
+      "to": "rel",
+      "label": "history"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "val>helm",
+      "text": "Helm reads the default values and anything you set yourself."
+    },
+    {
+      "edge": "tpl>helm",
+      "text": "It puts them into the placeholders in the templates."
+    },
+    {
+      "node": "helm",
+      "text": "The result is ordinary Kubernetes YAML. See it with helm template."
+    },
+    {
+      "edge": "helm>api",
+      "text": "Helm sends it to the API server."
+    },
+    {
+      "edge": "api>app",
+      "text": "Kubernetes creates the objects."
+    },
+    {
+      "edge": "helm>rel",
+      "text": "Helm saves this revision as a Secret in the namespace, so it can roll back later."
+    }
+  ]
+}

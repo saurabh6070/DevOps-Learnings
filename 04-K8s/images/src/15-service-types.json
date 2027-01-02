@@ -1,0 +1,86 @@
+{
+  "title": "Each Service type builds on the last",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "lb",
+      "label": "Load balancer",
+      "note": "public address",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "np",
+      "label": "Node port",
+      "note": "30000-32767",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "ip",
+      "label": "ClusterIP",
+      "note": "internal address",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "pods",
+      "label": "Pods",
+      "note": "targetPort",
+      "at": [
+        3,
+        0
+      ],
+      "color": "orange"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Type LoadBalancer",
+      "nodes": [
+        "lb",
+        "np",
+        "ip",
+        "pods"
+      ]
+    },
+    {
+      "label": "Type NodePort",
+      "nodes": [
+        "np",
+        "ip",
+        "pods"
+      ]
+    },
+    {
+      "label": "Type ClusterIP",
+      "nodes": [
+        "ip",
+        "pods"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "lb",
+      "to": "np"
+    },
+    {
+      "from": "np",
+      "to": "ip"
+    },
+    {
+      "from": "ip",
+      "to": "pods"
+    }
+  ]
+}

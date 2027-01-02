@@ -1,0 +1,89 @@
+{
+  "title": "Kubernetes hands networking to CNI",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "k8s",
+      "label": "Kubernetes",
+      "note": "kubelet",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "rt",
+      "label": "Container runtime",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "cni",
+      "label": "CNI plugin",
+      "note": "bridge, Calico",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "c",
+      "label": "Container",
+      "note": "no network yet",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "k8s",
+      "to": "rt",
+      "label": "new Pod"
+    },
+    {
+      "from": "rt",
+      "to": "c",
+      "label": "create"
+    },
+    {
+      "from": "rt",
+      "to": "cni",
+      "label": "ADD"
+    },
+    {
+      "from": "cni",
+      "to": "c",
+      "label": "IP, veth"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "k8s>rt",
+      "text": "Kubernetes asks the container runtime for a new Pod."
+    },
+    {
+      "edge": "rt>c",
+      "text": "The runtime creates a network namespace with no connection."
+    },
+    {
+      "edge": "rt>cni",
+      "text": "It calls the CNI plugin with ADD, the container ID and the namespace."
+    },
+    {
+      "edge": "cni>c",
+      "text": "The plugin adds an interface, assigns an IP and sets the routes."
+    },
+    {
+      "edge": "rt>cni",
+      "text": "When the Pod is removed, the plugin is called with DEL to clean up."
+    }
+  ]
+}
