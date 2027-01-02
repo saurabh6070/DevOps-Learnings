@@ -1,3 +1,102 @@
+# 🌐 Dynamic Inventory
+
+## 1. 🌐 Dynamic Inventory
+
+**Dynamic Inventory** automatically queries cloud providers or external sources to build the inventory at runtime — instead of a static file.
+
+### 1.1 Static vs Dynamic
+
+| | Static Inventory | Dynamic Inventory |
+|--|-----------------|------------------|
+| **Source** | Manual `hosts` file | Cloud API / Script |
+| **Updates** | Manual edit | Auto-refreshed |
+| **Best for** | Small, fixed infrastructure | Cloud, auto-scaling |
+| **Format** | INI / YAML file | Python script / Plugin |
+
+### 1.2 AWS EC2 Dynamic Inventory
+
+```bash
+# Install AWS inventory plugin:
+pip3 install boto3 botocore
+
+# aws_ec2.yml (inventory plugin config):
+plugin: amazon.aws.aws_ec2
+regions:
+  - us-east-1
+  - us-west-2
+filters:
+  instance-state-name: running
+  tag:Environment: production
+keyed_groups:
+  - key: tags.Role
+    prefix: role
+  - key: placement.region
+    prefix: aws_region
+hostnames:
+  - private-ip-address
+```
+
+```bash
+# Test dynamic inventory:
+ansible-inventory -i aws_ec2.yml --list
+ansible-inventory -i aws_ec2.yml --graph
+
+# Use with playbook:
+ansible-playbook -i aws_ec2.yml playbook.yml
+```
+
+### 1.3 GCP Dynamic Inventory
+
+```yaml
+# gcp.yml
+plugin: google.cloud.gcp_compute
+projects:
+  - my-gcp-project
+regions:
+  - us-central1
+auth_kind: serviceaccount
+service_account_file: /path/to/credentials.json
+```
+
+### 1.4 Azure Dynamic Inventory
+
+```bash
+pip install azure-cli
+# Use azure_rm inventory plugin
+```
+
+### 1.5 Custom Dynamic Inventory Script
+
+```python
+#!/usr/bin/env python3
+# custom_inventory.py
+import json
+
+inventory = {
+    "webservers": {
+        "hosts": ["10.0.1.10", "10.0.1.11"],
+        "vars": {"http_port": 80}
+    },
+    "_meta": {
+        "hostvars": {
+            "10.0.1.10": {"ansible_user": "ubuntu"},
+            "10.0.1.11": {"ansible_user": "ubuntu"}
+        }
+    }
+}
+
+print(json.dumps(inventory))
+```
+
+```bash
+chmod +x custom_inventory.py
+ansible all -i custom_inventory.py -m ping
+```
+
+---
+
+## ☁️ Use Case: EC2 Inventory by Tags
+
 Dynamic Inventory File
 
 Ansible can interact with EC2 instances based on labels (tags) by dynamically generating inventory and performing tasks on instances that match specific tags.

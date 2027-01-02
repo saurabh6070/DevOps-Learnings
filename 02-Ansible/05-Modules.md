@@ -1,3 +1,105 @@
+# 📦 Ansible Modules
+
+## 1. 📦 Ansible Modules — Deep Dive
+
+Modules are the building blocks of Ansible. They are **Python scripts** executed on managed nodes.
+
+```bash
+# View all installed modules:
+ansible-doc -l
+
+# Read module documentation:
+ansible-doc apt
+ansible-doc service
+ansible-doc copy
+```
+
+### 1.1 Module Location
+
+```bash
+cd /usr/lib/python3/dist-packages/ansible/modules/
+ls
+```
+
+### 1.2 Important Modules by Category
+
+#### 📦 Package Management
+```yaml
+# apt (Debian/Ubuntu):
+- apt: { name: nginx, state: present, update_cache: yes }
+
+# yum / dnf (RHEL/CentOS):
+- yum: { name: httpd, state: latest }
+
+# pip (Python):
+- pip: { name: flask, version: "2.0" }
+
+# package (generic — works on any OS):
+- package: { name: curl, state: present }
+```
+
+#### 🔧 File Operations
+```yaml
+- file:
+    path: /opt/myapp
+    state: directory      # touch / directory / absent / link
+    owner: www-data
+    group: www-data
+    mode: '0755'
+
+- copy:
+    src: local/file.conf
+    dest: /etc/app/file.conf
+    backup: yes           # Keep backup of old file
+
+- lineinfile:
+    path: /etc/ssh/sshd_config
+    regexp: '^PasswordAuthentication'
+    line: 'PasswordAuthentication no'
+    backup: yes
+
+- replace:
+    path: /etc/app.conf
+    regexp: 'old_value'
+    replace: 'new_value'
+
+- fetch:
+    src: /var/log/app.log
+    dest: ./logs/{{ inventory_hostname }}/
+    flat: no
+```
+
+#### 🌐 Network / Web
+```yaml
+- uri:
+    url: https://api.example.com/health
+    method: GET
+    status_code: 200
+    return_content: yes
+  register: health_check
+
+- get_url:
+    url: https://example.com/file.tar.gz
+    dest: /tmp/file.tar.gz
+    checksum: "sha256:abc123..."
+```
+
+#### ☁️ Cloud
+```yaml
+# AWS EC2:
+- amazon.aws.ec2_instance:
+    name: my-server
+    key_name: my-keypair
+    instance_type: t3.micro
+    image_id: ami-0abcdef123456
+    region: us-east-1
+    state: present
+```
+
+---
+
+## 🧰 Built-In Functions
+
 1. Initial Configuration Post-Launch
 Once EC2 instances are provisioned, you often want to configure them:
 
