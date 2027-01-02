@@ -1,0 +1,254 @@
+{
+  "lessons": [
+    {
+      "file": "02-Ansible/01-Ansible-Introduction-and-Architecture.md",
+      "title": "",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "(preamble)"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "1. ⚙️ Configuration Management"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "2. 🤖 What is Ansible?"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "3. 🏗️ Ansible Architecture"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/02-Installation-and-SSH-Setup.md",
+      "title": "📥 Installing Ansible and SSH Setup",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "4. ✅ Pre-Requisites"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "5. 📥 Installing Ansible"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "7. 🔐 Password-less SSH Setup"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/03-Inventory-and-Ad-Hoc-Commands.md",
+      "title": "📂 Inventory and Ad-Hoc Commands",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "6. 📂 Inventory File"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "8. ⚡ Ad-Hoc Commands"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/04-Playbooks.md",
+      "title": "📜 Ansible Playbooks",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "9. 📜 Ansible Playbooks"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/05-Modules.md",
+      "title": "📦 Ansible Modules",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "25. 📦 Ansible Modules — Deep Dive"
+        ],
+        [
+          "02-Ansible/01-Introduction-Built-In-Functions.md",
+          "(preamble)"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/06-Variables-and-Facts.md",
+      "title": "🔢 Variables and Facts",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "10. 🔢 Variables in Ansible"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "26. 🔧 group_vars & host_vars"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "11. 🔍 Ansible Facts"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/07-Conditionals-and-Loops.md",
+      "title": "🔀 Conditionals and Loops",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "12. 🔀 Conditionals"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "13. 🔁 Loops"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/08-Templates-and-Handlers.md",
+      "title": "📄 Templates and Handlers",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "14. 📄 Templates (Jinja2)"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "17. 🔔 Handlers"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/09-Roles-and-Galaxy.md",
+      "title": "🎭 Roles and Galaxy",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "16. 🎭 Ansible Roles"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "20. 🌌 Ansible Galaxy"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/10-Tags-and-Execution-Strategies.md",
+      "title": "🏷️ Tags and Execution Strategies",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "18. 🏷️ Tags in Ansible"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "27. 🚀 Ansible Execution Strategies"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/11-Error-Handling-and-Debugging.md",
+      "title": "💥 Error Handling and Debugging",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "22. 💥 Error Handling"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "28. 🔍 Debugging in Ansible"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/12-Logging-Use-Cases.md",
+      "title": "📋 Logging Use Cases",
+      "sections": [
+        [
+          "02-Ansible/03-Use-Case-1-Manual-Logging.md",
+          "(preamble)"
+        ],
+        [
+          "02-Ansible/04-Use-Case-2-Logging-CallBack-Plugins.md",
+          "(preamble)"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/13-Vault-and-Security.md",
+      "title": "🔐 Vault and Security",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "15. 🔐 Ansible Vault"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "29. 🔒 Security Best Practices"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/14-Dynamic-Inventory.md",
+      "title": "🌐 Dynamic Inventory",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "19. 🌐 Dynamic Inventory"
+        ],
+        [
+          "02-Ansible/05-Use-Case-3-Dyanmic-Inventory-File-EC2.md",
+          "(preamble)"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/15-Tower-AWX, CI-CD, Containers.md",
+      "title": "🔄 Tower/AWX, CI/CD and Containers",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "21. 🖥️ Ansible Tower / AWX"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "23. 🔄 Ansible with CI/CD"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "24. 🐳 Ansible with Containers"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/16-Best-Practices-and-Cheat-Sheet.md",
+      "title": "✅ Best Practices and Cheat Sheet",
+      "sections": [
+        [
+          "02-Ansible/01-Introduction.md",
+          "30. ✅ Ansible Best Practices"
+        ],
+        [
+          "02-Ansible/01-Introduction.md",
+          "31. ⚡ Quick Reference Cheat Sheet"
+        ]
+      ]
+    },
+    {
+      "file": "02-Ansible/17-Interview-Questions.md",
+      "title": "",
+      "sections": [
+        [
+          "02-Ansible/02-Questionaire-Interview.md",
+          "*"
+        ]
+      ]
+    }
+  ]
+}

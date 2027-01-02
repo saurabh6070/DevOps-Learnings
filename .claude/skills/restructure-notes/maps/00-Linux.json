@@ -1,0 +1,240 @@
+{
+  "lessons": [
+    {
+      "file": "00-Linux/01-Introduction-and-Architecture.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/01-Introduction-and-Architecture.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/02-Essential-Commands-and-File-Management.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/02-Essential-Commands-and-File-Management.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/03-Shell-Vim-and-Environment.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/03-Shell-Vim-and-Environment.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/04-Users-Groups-and-Security.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/04-Users-Groups-and-Security.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/05-Systemd-Processes-and-Memory.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/05-Systemd-Processes-and-Memory.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/06-Storage-and-RAID-LVM.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/06-Storage-and-RAID-LVM.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/07-Package-Management.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/07-Package-Management.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/08-Networking.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/08-Networking-and-SSH.md",
+          "(preamble)"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/08-Networking-and-SSH.md",
+          "🌐 27. Networking in Linux"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/08-Networking-and-SSH.md",
+          "🌐 28. Networking in Linux — LAN, WAN, OSI, and Configuration Files"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/09-SSH.md",
+      "title": "🔒 SSH and Remote Access",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/08-Networking-and-SSH.md",
+          "🔒 29. SSH & Remote Access"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/08-Networking-and-SSH.md",
+          "🔐 30. Password-less SSH Authentication — Complete Setup"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/10-Firewall-and-Routing.md",
+      "title": "🔥 Firewall, NAT and Routing",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/08-Networking-and-SSH.md",
+          "🔥 31. Firewall Management"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/08-Networking-and-SSH.md",
+          "🔥 32. Firewall — SNAT, DNAT, Source-Based Routing"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/11-DNS, DHCP, NTP.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/09-Servers-and-Services.md",
+          "(preamble)"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/09-Servers-and-Services.md",
+          "🌐 33. DNS Server Setup — named.conf, Record Types, Zones"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/09-Servers-and-Services.md",
+          "🖥️ 34. DHCP Server Setup"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/09-Servers-and-Services.md",
+          "🕐 35. NTP — Network Time Protocol"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/12-Samba, NFS, Apache.md",
+      "title": "🗃️ Samba, NFS and Apache",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/09-Servers-and-Services.md",
+          "🌐 36. Samba Server — Full Implementation"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/09-Servers-and-Services.md",
+          "🗃️ 37. NFS & Samba (File Sharing)"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/09-Servers-and-Services.md",
+          "🌐 38. HTTP Server — Apache httpd.conf"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/13-Sudo, Hardening, GRUB-Recovery.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/10-Security-Hardening-and-Backup.md",
+          "(preamble)"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/09-Servers-and-Services.md",
+          "🔒 39. sudo and visudo — Privilege Management"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/10-Security-Hardening-and-Backup.md",
+          "🔒 40. Linux Security & Hardening"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/10-Security-Hardening-and-Backup.md",
+          "🔐 41. GRUB2 Password — Recovery When Password Forgotten"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/14-Backup-and-Performance.md",
+      "title": "🔄 Backup and Performance Tuning",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/10-Security-Hardening-and-Backup.md",
+          "🔄 42. Backup & Recovery"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/10-Security-Hardening-and-Backup.md",
+          "🚀 43. Performance Tuning"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/15-Text-Processing-and-Shell-Scripting.md",
+      "title": "📜 Text Processing and Shell Scripting",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/10-Security-Hardening-and-Backup.md",
+          "📝 44. Text Processing — grep, awk, sed"
+        ],
+        [
+          "00-Linux/Topicwise-Notes/10-Security-Hardening-and-Backup.md",
+          "📜 45. Shell Scripting"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/16-Cron-and-At.md",
+      "title": "⏰ Scheduling with Cron and At",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/10-Security-Hardening-and-Backup.md",
+          "📌 ⏰ 46. Scheduling Tasks — Cron & At"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/17-Quick-Reference.md",
+      "title": "⚡ Linux Quick Reference",
+      "sections": [
+        [
+          "00-Linux/Topicwise-Notes/10-Security-Hardening-and-Backup.md",
+          "⚡ 47. Quick Reference Cheat Sheet"
+        ]
+      ]
+    },
+    {
+      "file": "00-Linux/18-Complete-Reference.md",
+      "title": "",
+      "sections": [
+        [
+          "00-Linux/01-Introduction.md",
+          "*"
+        ]
+      ]
+    }
+  ]
+}

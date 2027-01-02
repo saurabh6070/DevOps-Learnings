@@ -1,0 +1,380 @@
+{
+  "lessons": [
+    {
+      "file": "01-Git/01-Version-Control-and-Git-Basics.md",
+      "title": "",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "(preamble)"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "1. 🗂️ Version Control System (VCS)"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "2. 🔧 What is Git?"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "3. 📖 Basic Terminologies"
+        ],
+        [
+          "01-Git/TopicWise-Notes/01-Git-Fundamentals-and-Setup.md",
+          "(preamble)"
+        ],
+        [
+          "01-Git/TopicWise-Notes/01-Git-Fundamentals-and-Setup.md",
+          "📌 1. Version Control System (VCS)"
+        ],
+        [
+          "01-Git/TopicWise-Notes/01-Git-Fundamentals-and-Setup.md",
+          "📌 2. What is Git?"
+        ],
+        [
+          "01-Git/TopicWise-Notes/01-Git-Fundamentals-and-Setup.md",
+          "📌 3. Basic Terminologies"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/02-Git-Setup-and-Configuration.md",
+      "title": "⚙️ Git Setup and Configuration",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "4. ⚙️ Setting Up Git"
+        ],
+        [
+          "01-Git/TopicWise-Notes/01-Git-Fundamentals-and-Setup.md",
+          "📌 4. Setting Up Git"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "28. ⚙️ Git Config Levels"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/03-Setting-Git.md",
+      "title": "",
+      "sections": [
+        [
+          "01-Git/01-Setting-Git",
+          "(preamble)"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/04-Repositories-and-Everyday-Workflow.md",
+      "title": "📝 Repositories and Everyday Workflow",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "5. 📁 Repository Commands"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "6. 📝 Working with Files"
+        ],
+        [
+          "01-Git/TopicWise-Notes/01-Git-Fundamentals-and-Setup.md",
+          "📌 5. Repository Commands"
+        ],
+        [
+          "01-Git/TopicWise-Notes/01-Git-Fundamentals-and-Setup.md",
+          "📌 6. Working with Files"
+        ],
+        [
+          "01-Git/TopicWise-Notes/02-Git-Repository-Workflow.md",
+          "(preamble)"
+        ],
+        [
+          "01-Git/TopicWise-Notes/02-Git-Repository-Workflow.md",
+          "📌 1. Checking Repository Status"
+        ],
+        [
+          "01-Git/TopicWise-Notes/02-Git-Repository-Workflow.md",
+          "📌 2. Adding Files to the Staging Area"
+        ],
+        [
+          "01-Git/TopicWise-Notes/02-Git-Repository-Workflow.md",
+          "📌 3. Committing Changes"
+        ],
+        [
+          "01-Git/TopicWise-Notes/02-Git-Repository-Workflow.md",
+          "📌 4. Removing Files from Git"
+        ],
+        [
+          "01-Git/TopicWise-Notes/02-Git-Repository-Workflow.md",
+          "📌 5. Viewing Changes"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/05-Git-Ignore-and-Clean.md",
+      "title": "🙈 Git Ignore and Clean",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "24. 🙈 Git Ignore"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "22. 🧹 Git Clean"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/06-Branching-and-Merging.md",
+      "title": "🌿 Branching and Merging",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "7. 🌿 Branching and Merging"
+        ],
+        [
+          "01-Git/TopicWise-Notes/03-Git-Branching-Merging-and-PRs.md",
+          "(preamble)"
+        ],
+        [
+          "01-Git/TopicWise-Notes/03-Git-Branching-Merging-and-PRs.md",
+          "📌 1. Branching Basics"
+        ],
+        [
+          "01-Git/TopicWise-Notes/03-Git-Branching-Merging-and-PRs.md",
+          "📌 2. Listing and Deleting Branches"
+        ],
+        [
+          "01-Git/TopicWise-Notes/03-Git-Branching-Merging-and-PRs.md",
+          "📌 3. Fast-Forward Merge"
+        ],
+        [
+          "01-Git/TopicWise-Notes/03-Git-Branching-Merging-and-PRs.md",
+          "📌 4. Three-Way Merge and Merge Conflicts"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/07-Remotes, Upstream, Pull-Requests.md",
+      "title": "🌐 Remotes, Upstream and Pull Requests",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "8. 🌐 Working with Remotes"
+        ],
+        [
+          "01-Git/TopicWise-Notes/03-Git-Branching-Merging-and-PRs.md",
+          "📌 5. Working with Remotes"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "27. 🔗 Git Upstream"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "29. 🔁 Pull Request Workflow"
+        ],
+        [
+          "01-Git/TopicWise-Notes/03-Git-Branching-Merging-and-PRs.md",
+          "📌 6. Pull Request Workflow"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/08-Workflow-Strategies.md",
+      "title": "🚦 Git Workflow Strategies",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "13. 🚦 Git Workflow Strategies"
+        ],
+        [
+          "01-Git/TopicWise-Notes/03-Git-Branching-Merging-and-PRs.md",
+          "📌 7. Workflow Strategies"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/09-Undo-Restore, Reset, Revert.md",
+      "title": "♻️ Undoing Changes: Restore, Reset and Revert",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "9. ♻️ Git Restore"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "10. ↩️ Git Reset"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "11. ⏪ Git Revert"
+        ],
+        [
+          "01-Git/TopicWise-Notes/04-Git-Undo-Restore-and-Revert.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/10-Rebase-and-Cherry-Pick.md",
+      "title": "🔀 Rebase and Cherry-Pick",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "12. 🔀 Git Rebase"
+        ],
+        [
+          "01-Git/TopicWise-Notes/05-Git-Rebase-Stash-and-Advanced-Commands.md",
+          "(preamble)"
+        ],
+        [
+          "01-Git/TopicWise-Notes/05-Git-Rebase-Stash-and-Advanced-Commands.md",
+          "📌 1. Git Rebase"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "17. 🍒 Git Cherry-Pick"
+        ],
+        [
+          "01-Git/TopicWise-Notes/05-Git-Rebase-Stash-and-Advanced-Commands.md",
+          "📌 4. Git Cherry-Pick"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/11-Stash-and-Tags.md",
+      "title": "📦 Stash and Tags",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "14. 📦 Git Stash"
+        ],
+        [
+          "01-Git/TopicWise-Notes/05-Git-Rebase-Stash-and-Advanced-Commands.md",
+          "📌 2. Git Stash"
+        ],
+        [
+          "01-Git/TopicWise-Notes/02-Git-Repository-Workflow.md",
+          "📌 7. Temporary Save with Git Stash"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "15. 🏷️ Git Tags"
+        ],
+        [
+          "01-Git/TopicWise-Notes/05-Git-Rebase-Stash-and-Advanced-Commands.md",
+          "📌 3. Git Tags"
+        ],
+        [
+          "01-Git/TopicWise-Notes/02-Git-Repository-Workflow.md",
+          "📌 6. Working with Tags"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/12-Diff, Log, Bisect.md",
+      "title": "🔍 Diff, Log and Bisect",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "16. 🔍 Git Diff"
+        ],
+        [
+          "01-Git/TopicWise-Notes/05-Git-Rebase-Stash-and-Advanced-Commands.md",
+          "📌 5. Git Diff"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "18. 📜 Git Log — Advanced"
+        ],
+        [
+          "01-Git/TopicWise-Notes/05-Git-Rebase-Stash-and-Advanced-Commands.md",
+          "📌 6. Git Log"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "23. 🐛 Git Bisect"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/13-Aliases, Hooks, Submodules.md",
+      "title": "🪝 Aliases, Hooks and Submodules",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "19. 🔑 Git Aliases"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "20. 🪝 Git Hooks"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "21. 📎 Git Submodules"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/14-Git-LFS-and-Sparse-Checkout.md",
+      "title": "",
+      "sections": [
+        [
+          "01-Git/TopicWise-Notes/06-Git-LFS-and-Sparse-Checkout.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/15-Git-Internals.md",
+      "title": "🧠 Git Internals",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "26. 🧠 Git Internals (Advanced)"
+        ],
+        [
+          "01-Git/01-Introduction.md",
+          "25. 🔬 Git Cat-File"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/16-DevSecOps-Git.md",
+      "title": "",
+      "sections": [
+        [
+          "01-Git/02-DevSecOps in Git.md",
+          "*"
+        ],
+        [
+          "01-Git/TopicWise-Notes/07-DevSecOps-for-Git.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/17-Quick-Reference.md",
+      "title": "⚡ Git Quick Reference",
+      "sections": [
+        [
+          "01-Git/01-Introduction.md",
+          "30. ⚡ Quick Reference Cheat Sheet"
+        ]
+      ]
+    },
+    {
+      "file": "01-Git/18-Interview-Questions.md",
+      "title": "",
+      "sections": [
+        [
+          "01-Git/03-Questionaire-Interview.md",
+          "*"
+        ]
+      ]
+    }
+  ]
+}

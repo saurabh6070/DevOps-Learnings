@@ -1,0 +1,74 @@
+{
+  "lessons": [
+    {
+      "file": "05-Terraform/01-IaC-Security-and-Terraform-Basics.md",
+      "title": "",
+      "sections": [
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "(preamble)"
+        ],
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "🔐 1. What is IaC Security?"
+        ],
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "⚙️ 2. Terraform Basics and Security Posture"
+        ]
+      ]
+    },
+    {
+      "file": "05-Terraform/02-Terraform-in-Git.md",
+      "title": "🐙 Terraform in Git and GitHub",
+      "sections": [
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "🐙 3. Securing Terraform in Git"
+        ],
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "📦 5. Advantages of Storing Terraform in GitHub"
+        ]
+      ]
+    },
+    {
+      "file": "05-Terraform/03-Checkov.md",
+      "title": "🔍 Checkov",
+      "sections": [
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "🔍 4. Checkov — IaC Misconfiguration Scanner"
+        ]
+      ]
+    },
+    {
+      "file": "05-Terraform/04-Vault-Dynamic-Secrets.md",
+      "title": "🔑 HashiCorp Vault with Terraform",
+      "sections": [
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "🔑 6. HashiCorp Vault — Dynamic Secret Management"
+        ]
+      ]
+    },
+    {
+      "file": "05-Terraform/05-End-to-End-Demo-and-Summary.md",
+      "title": "🚀 End-to-End Demo and Summary",
+      "sections": [
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "🚀 7. End-to-End Demo — Terraform + Vault + GitHub Actions"
+        ],
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "🔒 8. IaC Security — Defence in Depth"
+        ],
+        [
+          "05-Terraform/02-DevSecOps-Guidelines.md",
+          "✅ 9. Summary"
+        ]
+      ]
+    }
+  ]
+}

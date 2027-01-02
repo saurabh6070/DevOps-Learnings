@@ -1,0 +1,194 @@
+{
+  "lessons": [
+    {
+      "file": "AWS/01-Introduction.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/01-AWS-Introduction/01-Introduction.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/02-EC2-and-Launch-Templates.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/02-Compute & Networking/01-EC2-and-Launch-Templates.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/03-VPC-Subnetting-and-Networking.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/02-Compute & Networking/02-VPC-Subnetting-and-Networking.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/04-S3-and-Storage-Classes.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/03-Storage & Databases/01-S3-and-Storage-Classes.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/05-RDS-and-DynamoDB.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/03-Storage & Databases/02-RDS-and-DynamoDB.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/06-IAM-and-Access-Control.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/04-Security & Identity/01-IAM-and-Access-Control.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/07-KMS-and-Encryption.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/04-Security & Identity/02-KMS-and-Encryption.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/08-WAF-and-Shield.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/04-Security & Identity/03-WAF-and-Shield.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/09-High-Availability-and-Disaster-Recovery.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/05-Architecture & Resilience/01-High-Availability-and-Disaster-Recovery.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/10-Load-Balancing-and-Auto-Scaling.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/05-Architecture & Resilience/02-Load-Balancing-and-Auto-Scaling.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/11-ECS-EKS-and-Lambda.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/06-Containers & Automation/01-ECS-EKS-and-Lambda.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/12-CloudFormation-and-Terraform.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/06-Containers & Automation/02-CloudFormation-and-Terraform.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/13-SNS-SQS-and-EventBridge.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/06-Containers & Automation/03-SNS-SQS-and-EventBridge.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/14-CloudWatch-and-CloudTrail.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/07-Observability & Costing/01-CloudWatch-and-CloudTrail.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/15-Cost-Optimization-and-Billing.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/07-Observability & Costing/02-Cost-Optimization-and-Billing.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/16-Route53-and-CloudFront.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/08-Advanced AWS Services/01-Route53-and-CloudFront.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/17-Elastic-Beanstalk-and-Serverless.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/08-Advanced AWS Services/02-Elastic-Beanstalk-and-Serverless.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/18-Interview-Questions.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/10-Exam Prep & Misc/01-Interview-Questions.md",
+          "*"
+        ]
+      ]
+    },
+    {
+      "file": "AWS/19-Teaching-Playbook.md",
+      "title": "",
+      "sections": [
+        [
+          "AWS/10-Exam Prep & Misc/02-Teaching-Playbook.md",
+          "*"
+        ]
+      ]
+    }
+  ]
+}

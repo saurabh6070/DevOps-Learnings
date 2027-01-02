@@ -1,7 +1,7 @@
 {
   "lessons": [
     {
-      "file": "03-Docker/Topicwise-Notes/01-Virtualization-and-Containers.md",
+      "file": "03-Docker/01-Virtualization-and-Containers.md",
       "sections": [
         [
           "03-Docker/01-Introduction.md",
@@ -18,7 +18,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/02-Docker-Architecture-and-Installation.md",
+      "file": "03-Docker/02-Docker-Architecture-and-Installation.md",
       "title": "🐳 Docker Architecture and Installation",
       "sections": [
         [
@@ -36,7 +36,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/03-Dockerfile-and-Multi-Stage-Builds.md",
+      "file": "03-Docker/03-Dockerfile-and-Multi-Stage-Builds.md",
       "title": "📄 Dockerfile and Multi-Stage Builds",
       "sections": [
         [
@@ -50,7 +50,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/04-Images-and-Registries.md",
+      "file": "03-Docker/04-Images-and-Registries.md",
       "title": "🖼️ Docker Images and Registries",
       "sections": [
         [
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/05-Containers.md",
+      "file": "03-Docker/05-Containers.md",
       "title": "📦 Docker Containers",
       "sections": [
         [
@@ -78,7 +78,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/06-Volumes.md",
+      "file": "03-Docker/06-Volumes.md",
       "title": "🗂️ Docker Volumes",
       "sections": [
         [
@@ -88,7 +88,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/07-Linux-Networking-Fundamentals.md",
+      "file": "03-Docker/07-Linux-Networking-Fundamentals.md",
       "sections": [
         [
           "03-Docker/04-Networking.md",
@@ -137,7 +137,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/08-Docker-Networking.md",
+      "file": "03-Docker/08-Docker-Networking.md",
       "title": "🌐 Docker Networking",
       "sections": [
         [
@@ -171,7 +171,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/09-Docker-Compose.md",
+      "file": "03-Docker/09-Docker-Compose.md",
       "title": "🧩 Docker Compose",
       "sections": [
         [
@@ -181,7 +181,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/10-Resources-Logging-and-Troubleshooting.md",
+      "file": "03-Docker/10-Resources-Logging-and-Troubleshooting.md",
       "title": "📊 Resources, Logging, and Troubleshooting",
       "sections": [
         [
@@ -199,7 +199,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/11-Container-Security.md",
+      "file": "03-Docker/11-Container-Security.md",
       "sections": [
         [
           "03-Docker/05-DevSecOps-Docker.md",
@@ -216,7 +216,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/12-Docker-in-CI-CD.md",
+      "file": "03-Docker/12-Docker-in-CI-CD.md",
       "title": "🚀 Docker in CI/CD",
       "sections": [
         [
@@ -226,7 +226,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/13-Docker-Swarm.md",
+      "file": "03-Docker/13-Docker-Swarm.md",
       "title": "🌊 Docker Swarm",
       "sections": [
         [
@@ -236,7 +236,7 @@
       ]
     },
     {
-      "file": "03-Docker/Topicwise-Notes/14-Best-Practices-and-Cheat-Sheet.md",
+      "file": "03-Docker/14-Best-Practices-and-Cheat-Sheet.md",
       "title": "✅ Docker Best Practices and Cheat Sheet",
       "sections": [
         [
