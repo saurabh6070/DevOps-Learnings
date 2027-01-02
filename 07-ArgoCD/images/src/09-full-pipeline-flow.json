@@ -1,0 +1,100 @@
+{
+  "title": "From commit to cluster",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "d",
+      "label": "Application repo",
+      "note": "code",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "j",
+      "label": "Jenkins",
+      "note": "test, build",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "r",
+      "label": "Registry",
+      "note": "images",
+      "at": [
+        2,
+        0
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "c",
+      "label": "Config repo",
+      "note": "image tag",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "a",
+      "label": "Argo CD",
+      "note": "syncs staging",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "d",
+      "to": "j",
+      "label": "webhook"
+    },
+    {
+      "from": "j",
+      "to": "r",
+      "label": "push"
+    },
+    {
+      "from": "j",
+      "to": "c",
+      "label": "new tag"
+    },
+    {
+      "from": "c",
+      "to": "a",
+      "label": "read"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "d>j",
+      "text": "A developer merges a change into the application repository."
+    },
+    {
+      "node": "j",
+      "text": "Jenkins tests it and builds an image."
+    },
+    {
+      "edge": "j>r",
+      "text": "Jenkins pushes the image to the registry."
+    },
+    {
+      "edge": "j>c",
+      "text": "Jenkins commits the new tag to the config repository."
+    },
+    {
+      "edge": "c>a",
+      "text": "Argo CD notices the commit and syncs staging."
+    }
+  ]
+}

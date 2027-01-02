@@ -1,0 +1,76 @@
+{
+  "title": "Sync first, then health",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "q",
+      "label": "Synced?",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "h",
+      "label": "Healthy?",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "o",
+      "label": "All good",
+      "note": "check logs, metrics",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g",
+      "label": "Git or Argo CD",
+      "note": "diff, access, templates",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "p",
+      "label": "Pods or content",
+      "note": "describe, logs",
+      "at": [
+        1,
+        1
+      ],
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q",
+      "to": "h",
+      "label": "yes"
+    },
+    {
+      "from": "h",
+      "to": "o",
+      "label": "yes"
+    },
+    {
+      "from": "q",
+      "to": "g",
+      "label": "no"
+    },
+    {
+      "from": "h",
+      "to": "p",
+      "label": "no"
+    }
+  ]
+}

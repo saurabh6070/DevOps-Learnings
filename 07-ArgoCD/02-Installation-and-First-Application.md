@@ -344,3 +344,5 @@ Often yes, because otherwise removed resources stay forever. But first protect t
 - [Getting started](https://argo-cd.readthedocs.io/en/stable/getting_started/) and [CLI installation](https://argo-cd.readthedocs.io/en/stable/cli_installation/)
 - [Automated sync policy](https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/)
 - [App deletion](https://argo-cd.readthedocs.io/en/stable/user-guide/app_deletion/)
+
+➡️ **Next:** [Sync options, hooks and waves](03-Sync-Options%2C%20Hooks%2C%20Waves.md)

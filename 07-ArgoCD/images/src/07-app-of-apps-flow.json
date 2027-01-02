@@ -1,0 +1,127 @@
+{
+  "title": "App of apps",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "y",
+      "label": "You",
+      "note": "kubectl apply",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "r",
+      "label": "Root app",
+      "note": "path: apps",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "g",
+      "label": "Git",
+      "note": "apps/",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "a",
+      "label": "Child app",
+      "note": "shop-staging",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b",
+      "label": "Child app",
+      "note": "podinfo",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "s",
+      "label": "Deployment",
+      "note": "web",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "t",
+      "label": "Deployment",
+      "note": "podinfo",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "y",
+      "to": "r"
+    },
+    {
+      "from": "g",
+      "to": "r",
+      "label": "read"
+    },
+    {
+      "from": "r",
+      "to": "a",
+      "label": "create"
+    },
+    {
+      "from": "r",
+      "to": "b",
+      "label": "create"
+    },
+    {
+      "from": "a",
+      "to": "s"
+    },
+    {
+      "from": "b",
+      "to": "t"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "y>r",
+      "text": "You apply the root Application once."
+    },
+    {
+      "edge": "g>r",
+      "text": "It reads the directory apps/ in Git."
+    },
+    {
+      "edge": "r>a",
+      "text": "It creates the first child Application."
+    },
+    {
+      "edge": "r>b",
+      "text": "It creates the other children in the same way."
+    },
+    {
+      "edge": "a>s",
+      "text": "Each child deploys its own service."
+    }
+  ]
+}

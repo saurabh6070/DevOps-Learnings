@@ -1,0 +1,88 @@
+{
+  "title": "Two different limits",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "u",
+      "label": "User",
+      "note": "developer",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "r",
+      "label": "RBAC",
+      "note": "may they sync?",
+      "at": [
+        1,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "a",
+      "label": "Application",
+      "note": "shop-staging",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p",
+      "label": "Project shop",
+      "note": "what is allowed?",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "g",
+      "label": "Allowed repositories",
+      "note": "sourceRepos",
+      "at": [
+        1,
+        2
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "d",
+      "label": "Allowed namespaces",
+      "note": "destinations",
+      "at": [
+        3,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "r"
+    },
+    {
+      "from": "r",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "p"
+    },
+    {
+      "from": "p",
+      "to": "g"
+    },
+    {
+      "from": "p",
+      "to": "d"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ Hands-on notes for students learning DevOps, from Linux basics to Kubernetes, AW
 | 5 | ☸️ Kubernetes | [Study order](04-K8s/README.md) | Cluster setup, workloads, security, storage, networking, troubleshooting |
 | 6 | 🏗️ Terraform | [Study order](05-Terraform/README.md) | Securing infrastructure as code (no Terraform basics yet) |
 | 7 | 🔧 Jenkins | [Study order](06-Jenkins/README.md) | CI/CD, pipelines, webhooks, security, agents, Docker images, shared libraries, backup |
-| 8 | 🐙 Argo CD | [Study order](07-ArgoCD/README.md) | GitOps, installation, first application, drift and rollback (more to come) |
+| 8 | 🐙 Argo CD | [Study order](07-ArgoCD/README.md) | GitOps, sync and health, hooks, Helm and Kustomize, projects, ApplicationSets, secrets, full pipeline |
 | 9 | ☁️ AWS | [Study order](08-AWS/README.md) | Core services and architecture for Solution Architect preparation |
 | 10 | 🔷 Azure | [Study order](09-Azure/README.md) | Azure basics, CLI, resource groups (more to come) |
 | 11 | 🧠 DevOps using AI | [Day-by-day plan](12-DevOps_Using_AI/README.md) | Prompting, local LLMs with Ollama, AI agents, AI in CI/CD, AIOps |

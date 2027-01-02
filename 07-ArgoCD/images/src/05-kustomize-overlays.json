@@ -1,0 +1,74 @@
+{
+  "title": "One base, two environments",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "b",
+      "label": "base/",
+      "note": "Deployment, Service",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "s",
+      "label": "overlays/staging",
+      "note": "1 replica, new tag",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p",
+      "label": "overlays/production",
+      "note": "3 replicas, tested tag",
+      "at": [
+        2,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "as",
+      "label": "App shop-staging",
+      "note": "Argo CD",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "ap",
+      "label": "App shop-production",
+      "note": "Argo CD",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "b",
+      "to": "s"
+    },
+    {
+      "from": "b",
+      "to": "p"
+    },
+    {
+      "from": "s",
+      "to": "as"
+    },
+    {
+      "from": "p",
+      "to": "ap"
+    }
+  ]
+}

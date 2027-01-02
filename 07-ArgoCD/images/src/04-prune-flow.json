@@ -1,0 +1,97 @@
+{
+  "title": "A manifest is removed from Git",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "g",
+      "label": "Git",
+      "note": "service.yaml removed",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "a",
+      "label": "Argo CD",
+      "note": "compares",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "q",
+      "label": "Prune allowed?",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "k",
+      "label": "Resource stays",
+      "note": "OutOfSync",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "d",
+      "label": "Resource deleted",
+      "note": "Synced",
+      "at": [
+        2,
+        1
+      ],
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "g",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "q"
+    },
+    {
+      "from": "q",
+      "to": "k",
+      "label": "no"
+    },
+    {
+      "from": "q",
+      "to": "d",
+      "label": "yes"
+    }
+  ],
+  "steps": [
+    {
+      "node": "g",
+      "text": "Someone removes a manifest from Git."
+    },
+    {
+      "edge": "g>a",
+      "text": "Argo CD finds a resource in the cluster that Git no longer has."
+    },
+    {
+      "edge": "a>q",
+      "text": "Is pruning allowed?"
+    },
+    {
+      "edge": "q>k",
+      "text": "No: the resource stays, and the Application is OutOfSync."
+    },
+    {
+      "edge": "q>d",
+      "text": "Yes: the resource is deleted from the cluster."
+    }
+  ]
+}

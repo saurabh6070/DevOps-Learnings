@@ -1,0 +1,81 @@
+{
+  "title": "Phases and waves",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "p",
+      "label": "PreSync",
+      "note": "migration job",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "a",
+      "label": "Wave 0",
+      "note": "database",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b",
+      "label": "Wave 1",
+      "note": "application",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "t",
+      "label": "PostSync",
+      "note": "smoke test",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "p",
+      "to": "a",
+      "label": "success"
+    },
+    {
+      "from": "a",
+      "to": "b",
+      "label": "healthy"
+    },
+    {
+      "from": "b",
+      "to": "t",
+      "label": "healthy"
+    }
+  ],
+  "steps": [
+    {
+      "node": "p",
+      "text": "PreSync jobs run first, for example a database migration."
+    },
+    {
+      "edge": "p>a",
+      "text": "The Sync phase starts with the lowest wave."
+    },
+    {
+      "edge": "a>b",
+      "text": "When that wave is healthy, the next wave is applied."
+    },
+    {
+      "edge": "b>t",
+      "text": "When everything is healthy, PostSync jobs run."
+    }
+  ]
+}
