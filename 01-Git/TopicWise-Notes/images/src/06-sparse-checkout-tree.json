@@ -1,0 +1,13 @@
+{
+  "title": "Sparse checkout: backend only",
+  "shows": "structure",
+  "tree": [
+    ["shop/", "the repository"],
+    ["  README.md", "on disk: top-level files always are"],
+    ["  backend/", "on disk: you chose it"],
+    ["    main.py", "on disk"],
+    ["  frontend/", "in Git, not on disk"],
+    ["  infra/", "in Git, not on disk"],
+    ["  docs/", "in Git, not on disk"]
+  ]
+}

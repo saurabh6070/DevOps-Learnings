@@ -7,7 +7,7 @@ Hands-on notes for students learning DevOps, from Linux basics to Kubernetes, AW
 | # | Topic | Start here | What you will learn |
 |---|---|---|---|
 | 1 | 🐧 Linux | [Topic-wise notes](00-Linux/Topicwise-Notes/README.md) | Commands, users, systemd, storage, networking, servers, hardening |
-| 2 | 🌿 Git | [Topic-wise notes](01-Git/TopicWise-Notes/README.md) | Everyday workflow, branching, undoing changes, rebase, Git security |
+| 2 | 🌿 Git | [Topic-wise notes](01-Git/TopicWise-Notes/README.md) | Everyday workflow, branching, undoing changes, rebase, Git LFS, sparse checkout, Git security |
 | 3 | 🤖 Ansible | [Introduction](02-Ansible/01-Introduction.md) | Configuration management, playbooks, logging, dynamic inventory |
 | 4 | 🐳 Docker | [Introduction](03-Docker/01-Introduction.md) | Containers, common commands, networking, container security |
 | 5 | ☸️ Kubernetes | [Study order](04-K8s/README.md) | Cluster setup, workloads, security, storage, networking, troubleshooting |

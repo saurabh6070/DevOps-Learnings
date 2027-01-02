@@ -1,0 +1,25 @@
+{
+  "title": "Clone without LFS content",
+  "shows": "flow",
+  "nodes": [
+    {"id": "git", "label": "Git", "note": "skip smudge = 1", "at": [0, 0], "color": "blue"},
+    {"id": "server", "label": "Git server", "note": "commits, pointers", "at": [2, 0], "color": "purple"},
+    {"id": "tree", "label": "Working tree", "note": "your files", "at": [0, 1], "color": "green"},
+    {"id": "lfs", "label": "LFS server", "note": "large files", "at": [2, 1], "color": "orange"}
+  ],
+  "groups": [{"label": "Your machine", "nodes": ["git", "tree"]}],
+  "edges": [
+    {"from": "git", "to": "server", "label": "clone"},
+    {"from": "server", "to": "git", "label": "pointers"},
+    {"from": "git", "to": "tree", "label": "write"},
+    {"from": "tree", "to": "lfs", "label": "git lfs pull"},
+    {"from": "lfs", "to": "tree", "label": "chosen files"}
+  ],
+  "steps": [
+    {"edge": "git>server", "text": "git clone asks the Git server for the repository."},
+    {"edge": "server>git", "text": "The server sends commits and small files, including the LFS pointers."},
+    {"edge": "git>tree", "text": "Smudge is skipped, so the pointers are written to disk as they are."},
+    {"edge": "tree>lfs", "text": "Later, git lfs pull asks the LFS server for the files you chose."},
+    {"edge": "lfs>tree", "text": "The LFS server sends them, and they replace their pointers."}
+  ]
+}

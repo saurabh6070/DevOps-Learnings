@@ -13,7 +13,7 @@ Markdown notes that teach DevOps tools to students. There is no build, test suit
 - **Kubernetes is one flat folder.** `04-K8s` holds every lesson, numbered in study order; its `README.md` groups them into parts. The former `10-K8s` was merged into it. Some topics have two notes that overlap: 01 with 02 and 09, 14 with 15, 16 with 17, and 22 with 19 to 21. Carry corrections across.
 - **Linux and Git exist twice.** `00-Linux/01-Introduction.md` and `01-Git/01-Introduction.md` are the long source notes; the topic-wise folders reorganise them. The Linux lessons are complete; the Git lessons leave out hooks, submodules, bisect, internals and more. Carry corrections across. The Git interview questions and Git DevSecOps notes also appear in both places.
 - **Empty placeholders.** The AKS, GKE and Kind setup files in `04-K8s` contain no content.
-- **Numbering has gaps** (for example, no `06-` in the Git topic-wise notes). Don't renumber files to close them; links depend on the names.
+- **Numbering has gaps** (for example, no `09-` in `AWS`). Don't renumber files to close them; links depend on the names.
 - **Misspelled names are the real paths**: `Miscelleneous`, `Questionaire`, `Dyanmic`, `Inompleted`. Don't rename them unless asked.
 - **`Topicwise-Notes` (Linux) and `TopicWise-Notes` (Git)** differ in case.
 - Many paths contain spaces, `&`, commas and parentheses. Quote them in the shell and percent-encode spaces and parentheses in Markdown links.

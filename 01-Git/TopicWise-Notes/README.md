@@ -17,5 +17,6 @@ This directory contains a complete, teaching-oriented reorganization of the Git 
 3. [03-Git-Branching-Merging-and-PRs.md](03-Git-Branching-Merging-and-PRs.md)
 4. [04-Git-Undo-Restore-and-Revert.md](04-Git-Undo-Restore-and-Revert.md)
 5. [05-Git-Rebase-Stash-and-Advanced-Commands.md](05-Git-Rebase-Stash-and-Advanced-Commands.md)
+6. [06-Git-LFS-and-Sparse-Checkout.md](06-Git-LFS-and-Sparse-Checkout.md)
 6. [07-DevSecOps-for-Git.md](07-DevSecOps-for-Git.md)
 7. [08-Git-Interview-Questions-and-Quick-Reference.md](08-Git-Interview-Questions-and-Quick-Reference.md)

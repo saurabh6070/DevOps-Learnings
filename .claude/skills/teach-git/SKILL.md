@@ -32,7 +32,7 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 Seen when this skill was written; confirm each still applies.
 
 - `git reflog` is taught only in the interview questions; it belongs in the undo lesson.
-- The topic-wise lessons leave out hooks, submodules, bisect, internals and other sections of the source note, and their DevSecOps lesson omits most of its commands. Lesson number `06-` is free.
+- The topic-wise lessons leave out hooks, submodules, bisect, internals and other sections of the source note, and their DevSecOps lesson omits most of its commands.
 - `git worktree` is not covered.
 - `git filter-branch` appears for removing secrets. Git's own docs recommend `git filter-repo`; also stress that a leaked secret must be revoked first.
 - The topic-wise lessons are much shorter than the source note; many sections there lack a worked example.
