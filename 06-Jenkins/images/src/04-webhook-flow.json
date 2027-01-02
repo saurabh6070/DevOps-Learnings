@@ -1,0 +1,90 @@
+{
+  "title": "From push to status",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "y",
+      "label": "You",
+      "note": "git push",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "g",
+      "label": "GitHub",
+      "note": "webhook",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "j",
+      "label": "Jenkins",
+      "note": "finds the jobs",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "a",
+      "label": "Agent",
+      "note": "checkout, build",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "y",
+      "to": "g",
+      "label": "push"
+    },
+    {
+      "from": "g",
+      "to": "j",
+      "label": "HTTP"
+    },
+    {
+      "from": "j",
+      "to": "a",
+      "label": "build"
+    },
+    {
+      "from": "j",
+      "to": "g",
+      "label": "status"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "y>g",
+      "text": "You push a commit."
+    },
+    {
+      "edge": "g>j",
+      "text": "GitHub sends an HTTP request to Jenkins."
+    },
+    {
+      "node": "j",
+      "text": "Jenkins finds the jobs that use this repository."
+    },
+    {
+      "edge": "j>a",
+      "text": "An agent checks out the commit and builds it."
+    },
+    {
+      "edge": "j>g",
+      "text": "Jenkins reports the result to GitHub."
+    }
+  ]
+}

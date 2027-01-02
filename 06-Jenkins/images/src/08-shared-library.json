@@ -1,0 +1,102 @@
+{
+  "title": "One library, many pipelines",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "shop",
+      "note": "Jenkinsfile",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "b",
+      "label": "cart",
+      "note": "Jenkinsfile",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "c",
+      "label": "payment",
+      "note": "Jenkinsfile",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "l",
+      "label": "Shared library",
+      "note": "shop-lib@v1.0.0",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "v",
+      "label": "vars/",
+      "note": "steps",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "s",
+      "label": "src/",
+      "note": "classes",
+      "at": [
+        1,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r",
+      "label": "resources/",
+      "note": "other files",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "l"
+    },
+    {
+      "from": "b",
+      "to": "l"
+    },
+    {
+      "from": "c",
+      "to": "l"
+    },
+    {
+      "from": "l",
+      "to": "v"
+    },
+    {
+      "from": "l",
+      "to": "s"
+    },
+    {
+      "from": "l",
+      "to": "r"
+    }
+  ]
+}

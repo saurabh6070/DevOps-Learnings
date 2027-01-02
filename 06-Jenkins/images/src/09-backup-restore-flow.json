@@ -1,0 +1,109 @@
+{
+  "title": "Backup and tested restore",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "j",
+      "label": "Jenkins",
+      "note": "stopped",
+      "at": [
+        0,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b",
+      "label": "Backup",
+      "note": "without the key",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "k",
+      "label": "Safe place",
+      "note": "master.key",
+      "at": [
+        0,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "v",
+      "label": "New volume",
+      "note": "empty",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "t",
+      "label": "Test Jenkins",
+      "note": "jobs, credentials",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "j",
+      "to": "b",
+      "label": "tar"
+    },
+    {
+      "from": "j",
+      "to": "k",
+      "label": "key"
+    },
+    {
+      "from": "b",
+      "to": "v",
+      "label": "unpack"
+    },
+    {
+      "from": "k",
+      "to": "v",
+      "label": "copy"
+    },
+    {
+      "from": "v",
+      "to": "t",
+      "label": "start"
+    }
+  ],
+  "steps": [
+    {
+      "node": "j",
+      "text": "Stop Jenkins, so that files don't change while they are copied."
+    },
+    {
+      "edge": "j>b",
+      "text": "Save Jenkins home without the key and the temporary files."
+    },
+    {
+      "edge": "j>k",
+      "text": "Save the key in a different, safer place."
+    },
+    {
+      "edge": "b>v",
+      "text": "Unpack the backup into a new, empty volume."
+    },
+    {
+      "edge": "k>v",
+      "text": "Copy the key into the same volume."
+    },
+    {
+      "edge": "v>t",
+      "text": "Start Jenkins from that volume and check it."
+    }
+  ]
+}

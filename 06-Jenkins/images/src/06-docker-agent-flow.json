@@ -1,0 +1,81 @@
+{
+  "title": "A container as the agent",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "r",
+      "label": "Registry",
+      "note": "node:22-alpine",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "a",
+      "label": "Agent",
+      "note": "has Docker",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "c",
+      "label": "Container",
+      "note": "runs the steps",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "w",
+      "label": "Workspace",
+      "note": "files stay here",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "r",
+      "to": "a",
+      "label": "pull"
+    },
+    {
+      "from": "a",
+      "to": "c",
+      "label": "start"
+    },
+    {
+      "from": "c",
+      "to": "w",
+      "label": "mounted"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "r>a",
+      "text": "The agent pulls the image if it isn't there yet."
+    },
+    {
+      "edge": "a>c",
+      "text": "It starts a container and mounts the workspace."
+    },
+    {
+      "node": "c",
+      "text": "The steps run inside the container."
+    },
+    {
+      "edge": "c>w",
+      "text": "The container is removed. The files stay in the workspace."
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "title": "Parallel stages",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "b",
+      "label": "Build",
+      "note": "creates files",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "u",
+      "label": "Unit tests",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "l",
+      "label": "Lint",
+      "at": [
+        1,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "j",
+      "label": "Both passed?",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "d",
+      "label": "Deploy",
+      "at": [
+        3,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "b",
+      "to": "u"
+    },
+    {
+      "from": "b",
+      "to": "l"
+    },
+    {
+      "from": "u",
+      "to": "j"
+    },
+    {
+      "from": "l",
+      "to": "j"
+    },
+    {
+      "from": "j",
+      "to": "d",
+      "label": "yes"
+    }
+  ],
+  "steps": [
+    {
+      "node": "b",
+      "text": "Build creates the files that everything else needs."
+    },
+    {
+      "edge": "b>u",
+      "text": "Unit tests start."
+    },
+    {
+      "edge": "b>l",
+      "text": "Lint starts at the same time."
+    },
+    {
+      "node": "j",
+      "text": "Both must pass. If one fails, Deploy does not start."
+    },
+    {
+      "edge": "j>d",
+      "text": "Deploy uses the tested result."
+    }
+  ]
+}

@@ -282,3 +282,5 @@ What differs between the machines: tool versions, environment variables, permiss
 - [Installing Jenkins on Linux](https://www.jenkins.io/doc/book/installing/linux/) and [with Docker](https://www.jenkins.io/doc/book/installing/docker/)
 - [Java support policy](https://www.jenkins.io/doc/book/platform-information/support-policy-java/)
 - [Pipeline syntax](https://www.jenkins.io/doc/book/pipeline/syntax/)
+
+➡️ **Next:** [Declarative pipelines and the Jenkinsfile](03-Declarative-Pipelines-and-Jenkinsfile.md)

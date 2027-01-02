@@ -1,0 +1,97 @@
+{
+  "title": "An image pipeline",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "g",
+      "label": "Checkout",
+      "note": "one commit",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "b",
+      "label": "Build",
+      "note": "tag = commit",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "t",
+      "label": "Smoke test",
+      "note": "call the page",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "s",
+      "label": "Scan",
+      "note": "Trivy",
+      "at": [
+        2,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "p",
+      "label": "Push",
+      "note": "to the registry",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "g",
+      "to": "b"
+    },
+    {
+      "from": "b",
+      "to": "t"
+    },
+    {
+      "from": "t",
+      "to": "s"
+    },
+    {
+      "from": "s",
+      "to": "p",
+      "label": "passed"
+    }
+  ],
+  "steps": [
+    {
+      "node": "g",
+      "text": "Jenkins checks out the commit."
+    },
+    {
+      "edge": "g>b",
+      "text": "Docker builds an image and tags it with the commit."
+    },
+    {
+      "edge": "b>t",
+      "text": "A smoke test starts the image and calls it."
+    },
+    {
+      "edge": "t>s",
+      "text": "Trivy scans the image. Serious problems stop the pipeline."
+    },
+    {
+      "edge": "s>p",
+      "text": "Only then is the image pushed to the registry."
+    }
+  ]
+}

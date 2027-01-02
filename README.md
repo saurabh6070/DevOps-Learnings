@@ -12,7 +12,7 @@ Hands-on notes for students learning DevOps, from Linux basics to Kubernetes, AW
 | 4 | 🐳 Docker | [Study order](03-Docker/README.md) | Containers, common commands, networking, container security |
 | 5 | ☸️ Kubernetes | [Study order](04-K8s/README.md) | Cluster setup, workloads, security, storage, networking, troubleshooting |
 | 6 | 🏗️ Terraform | [Study order](05-Terraform/README.md) | Securing infrastructure as code (no Terraform basics yet) |
-| 7 | 🔧 Jenkins | [Study order](06-Jenkins/README.md) | CI/CD, installation, first pipeline (more to come) |
+| 7 | 🔧 Jenkins | [Study order](06-Jenkins/README.md) | CI/CD, pipelines, webhooks, security, agents, Docker images, shared libraries, backup |
 | 8 | 🐙 Argo CD | [Study order](07-ArgoCD/README.md) | GitOps, installation, first application, drift and rollback (more to come) |
 | 9 | ☁️ AWS | [Study order](08-AWS/README.md) | Core services and architecture for Solution Architect preparation |
 | 10 | 🔷 Azure | [Study order](09-Azure/README.md) | Azure basics, CLI, resource groups (more to come) |

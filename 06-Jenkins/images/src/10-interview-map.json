@@ -1,0 +1,74 @@
+{
+  "title": "What interviewers ask about",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "Safe, repeatable release",
+      "note": "the goal",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "p",
+      "label": "Pipelines",
+      "note": "stages, when, parallel",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "i",
+      "label": "Infrastructure",
+      "note": "agents, labels",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "s",
+      "label": "Security",
+      "note": "credentials, plugins",
+      "at": [
+        0,
+        2
+      ],
+      "color": "red"
+    },
+    {
+      "id": "o",
+      "label": "Operations",
+      "note": "backup, upgrades",
+      "at": [
+        2,
+        2
+      ],
+      "color": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "p",
+      "to": "c"
+    },
+    {
+      "from": "i",
+      "to": "c"
+    },
+    {
+      "from": "s",
+      "to": "c"
+    },
+    {
+      "from": "o",
+      "to": "c"
+    }
+  ]
+}
