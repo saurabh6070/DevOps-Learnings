@@ -1,0 +1,87 @@
+{
+  "title": "AKS with a registry",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "c",
+      "label": "Control plane",
+      "note": "managed by Azure",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "r",
+      "label": "ACR",
+      "note": "images",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "a",
+      "label": "Node pool: system",
+      "note": "DNS, metrics",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "b",
+      "label": "Node pool: apps",
+      "note": "your Pods",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "l",
+      "label": "Load balancer",
+      "note": "public IP",
+      "at": [
+        2,
+        2
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "u",
+      "label": "Users",
+      "at": [
+        1,
+        2
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "c",
+      "to": "a"
+    },
+    {
+      "from": "c",
+      "to": "b"
+    },
+    {
+      "from": "r",
+      "to": "a"
+    },
+    {
+      "from": "u",
+      "to": "l"
+    },
+    {
+      "from": "l",
+      "to": "b"
+    }
+  ]
+}

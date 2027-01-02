@@ -183,6 +183,15 @@ Put `$APP_NAME` back and check that the build is green again.
 
 ## 🌿 8. Load the Pipeline from Git
 
+![Animated flow: the job reads the Jenkinsfile from Git, starts a build, runs the stages and shows the result](images/02-pipeline-from-git-flow.gif)
+
+*From the repository to a result*
+
+1. The job reads the Jenkinsfile from the repository.
+2. It starts a build, and the code is checked out.
+3. The stages run one after the other.
+4. If a stage fails, the later stages are skipped and the build fails.
+
 Typing pipelines into Jenkins is only for experiments. In real projects the file lives in the repository.
 
 1. Save the pipeline from section 5 as a file named `Jenkinsfile`, with no extension, at the top of a Git repository.

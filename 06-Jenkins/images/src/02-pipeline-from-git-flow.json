@@ -1,0 +1,95 @@
+{
+  "title": "Pipeline from Git",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "g",
+      "label": "Git repository",
+      "note": "Jenkinsfile",
+      "at": [
+        0,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "c",
+      "label": "Jenkins job",
+      "note": "reads the file",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "a",
+      "label": "Agent",
+      "note": "checkout",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "s",
+      "label": "Stages",
+      "note": "build, test",
+      "at": [
+        2,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "r",
+      "label": "Result",
+      "note": "success or failure",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "g",
+      "to": "c",
+      "label": "read"
+    },
+    {
+      "from": "c",
+      "to": "a",
+      "label": "start"
+    },
+    {
+      "from": "a",
+      "to": "s",
+      "label": "run"
+    },
+    {
+      "from": "s",
+      "to": "r"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "g>c",
+      "text": "The job reads the Jenkinsfile from the repository."
+    },
+    {
+      "edge": "c>a",
+      "text": "It starts a build, and the code is checked out."
+    },
+    {
+      "edge": "a>s",
+      "text": "The stages run one after the other."
+    },
+    {
+      "edge": "s>r",
+      "text": "If a stage fails, the later stages are skipped and the build fails."
+    }
+  ]
+}

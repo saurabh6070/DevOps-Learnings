@@ -28,7 +28,7 @@ If the user named a topic or file, work on that. Otherwise write the next lesson
 
 ## Suggested lessons
 
-Lessons 1 and 2 are written. Continue in this order, using the same numbers, one file per request unless asked for more:
+All eleven are written. Extend them, or give a new lesson the next free number, one file per request unless asked for more:
 
 1. Introduction: regions, hierarchy and Resource Manager
 2. Azure CLI and resource groups

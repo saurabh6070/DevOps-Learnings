@@ -1,0 +1,112 @@
+{
+  "title": "From manifest to web page",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "y",
+      "label": "You",
+      "note": "kubectl apply",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "c",
+      "label": "API server",
+      "note": "managed",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "n",
+      "label": "Node",
+      "note": "runs the Pod",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r",
+      "label": "ACR",
+      "note": "shop:1.0.0",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "l",
+      "label": "Load balancer",
+      "note": "public IP",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "u",
+      "label": "Users",
+      "at": [
+        0,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "y",
+      "to": "c"
+    },
+    {
+      "from": "c",
+      "to": "n",
+      "label": "schedule"
+    },
+    {
+      "from": "r",
+      "to": "n",
+      "label": "pull"
+    },
+    {
+      "from": "c",
+      "to": "l",
+      "label": "create"
+    },
+    {
+      "from": "u",
+      "to": "l"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "y>c",
+      "text": "You send the manifest to the API server."
+    },
+    {
+      "edge": "c>n",
+      "text": "The scheduler chooses a node."
+    },
+    {
+      "edge": "r>n",
+      "text": "The node pulls the image from ACR, using its managed identity."
+    },
+    {
+      "edge": "c>l",
+      "text": "AKS creates a public address on the load balancer."
+    },
+    {
+      "edge": "u>l",
+      "text": "Users reach the Pods through this address."
+    }
+  ]
+}

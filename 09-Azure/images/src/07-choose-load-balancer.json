@@ -1,0 +1,103 @@
+{
+  "title": "Which service do I need?",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "q",
+      "label": "HTTP or HTTPS?",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "h",
+      "label": "Worldwide?",
+      "note": "HTTP",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "t",
+      "label": "Worldwide?",
+      "note": "TCP, UDP, other",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "f",
+      "label": "Front Door",
+      "note": "yes",
+      "at": [
+        0,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g",
+      "label": "Application Gateway",
+      "note": "no: one region",
+      "at": [
+        1,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "m",
+      "label": "Traffic Manager",
+      "note": "yes",
+      "at": [
+        2,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "l",
+      "label": "Load Balancer",
+      "note": "no: one region",
+      "at": [
+        3,
+        2
+      ],
+      "color": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q",
+      "to": "h",
+      "label": "yes"
+    },
+    {
+      "from": "q",
+      "to": "t",
+      "label": "no"
+    },
+    {
+      "from": "h",
+      "to": "f"
+    },
+    {
+      "from": "h",
+      "to": "g"
+    },
+    {
+      "from": "t",
+      "to": "m"
+    },
+    {
+      "from": "t",
+      "to": "l"
+    }
+  ]
+}

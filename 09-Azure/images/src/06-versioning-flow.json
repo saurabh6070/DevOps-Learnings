@@ -1,0 +1,95 @@
+{
+  "title": "Versioning in action",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "u",
+      "label": "Upload",
+      "note": "report.txt",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "a",
+      "label": "Version 1",
+      "note": "first content",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "b",
+      "label": "Version 2",
+      "note": "new content",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "d",
+      "label": "Deleted",
+      "note": "no current version",
+      "at": [
+        2,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "r",
+      "label": "Restored",
+      "note": "current again",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "b",
+      "label": "overwrite"
+    },
+    {
+      "from": "b",
+      "to": "d",
+      "label": "delete"
+    },
+    {
+      "from": "a",
+      "to": "r",
+      "label": "copy back"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "u>a",
+      "text": "You upload report.txt. It is version 1."
+    },
+    {
+      "edge": "a>b",
+      "text": "Someone overwrites it. Version 1 is kept."
+    },
+    {
+      "edge": "b>d",
+      "text": "Someone deletes the file. The old versions still exist."
+    },
+    {
+      "edge": "a>r",
+      "text": "You restore it by copying an old version back."
+    }
+  ]
+}

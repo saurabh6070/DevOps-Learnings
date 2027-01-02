@@ -1,0 +1,86 @@
+{
+  "title": "Access without a password",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Application",
+      "note": "on a VM",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "m",
+      "label": "Metadata service",
+      "note": "local address",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "i",
+      "label": "Entra ID",
+      "note": "issues tokens",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "s",
+      "label": "Blob Storage",
+      "note": "checks the role",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "m",
+      "label": "asks"
+    },
+    {
+      "from": "i",
+      "to": "m",
+      "label": "token"
+    },
+    {
+      "from": "a",
+      "to": "s",
+      "label": "token"
+    },
+    {
+      "from": "s",
+      "to": "a",
+      "label": "data"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "a>m",
+      "text": "The application asks Azure's local metadata service for a token."
+    },
+    {
+      "edge": "i>m",
+      "text": "Entra ID issues a short-lived token for the VM's identity."
+    },
+    {
+      "edge": "a>s",
+      "text": "The application calls Blob Storage with the token."
+    },
+    {
+      "edge": "s>a",
+      "text": "Storage checks the role and returns the data."
+    }
+  ]
+}

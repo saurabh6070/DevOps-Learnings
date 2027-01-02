@@ -1,0 +1,88 @@
+{
+  "title": "One account, four services",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Storage account",
+      "note": "unique name",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b",
+      "label": "Blob Storage",
+      "note": "files",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "f",
+      "label": "Azure Files",
+      "note": "shared folders",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "q",
+      "label": "Queues, Tables",
+      "note": "messages, simple data",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "c",
+      "label": "Container",
+      "note": "reports",
+      "at": [
+        0,
+        2
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "x",
+      "label": "Blob",
+      "note": "2027/01/report.txt",
+      "at": [
+        0,
+        3
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "b"
+    },
+    {
+      "from": "a",
+      "to": "f"
+    },
+    {
+      "from": "a",
+      "to": "q"
+    },
+    {
+      "from": "b",
+      "to": "c"
+    },
+    {
+      "from": "c",
+      "to": "x"
+    }
+  ]
+}

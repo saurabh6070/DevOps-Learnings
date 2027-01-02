@@ -1,0 +1,73 @@
+{
+  "title": "Three kinds of protection",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "a",
+      "label": "Application",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "p",
+      "label": "Primary",
+      "note": "zone 1",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "s",
+      "label": "Standby",
+      "note": "zone 2, synchronous",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "r",
+      "label": "Read replica",
+      "note": "asynchronous",
+      "at": [
+        0,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "b",
+      "label": "Backups",
+      "note": "restore to a time",
+      "at": [
+        2,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "a",
+      "to": "p"
+    },
+    {
+      "from": "p",
+      "to": "s"
+    },
+    {
+      "from": "p",
+      "to": "r"
+    },
+    {
+      "from": "p",
+      "to": "b"
+    }
+  ]
+}

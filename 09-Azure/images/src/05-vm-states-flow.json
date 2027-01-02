@@ -1,0 +1,80 @@
+{
+  "title": "Two ways to stop a VM",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "r",
+      "label": "Running",
+      "note": "compute and disks billed",
+      "at": [
+        0,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "s",
+      "label": "Stopped",
+      "note": "compute still billed",
+      "at": [
+        1,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "d",
+      "label": "Deallocated",
+      "note": "compute not billed",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "k",
+      "label": "Disks",
+      "note": "always billed",
+      "at": [
+        1,
+        1
+      ],
+      "color": "orange"
+    }
+  ],
+  "edges": [
+    {
+      "from": "r",
+      "to": "s",
+      "label": "shutdown"
+    },
+    {
+      "from": "r",
+      "to": "d",
+      "label": "deallocate"
+    },
+    {
+      "from": "d",
+      "to": "k"
+    }
+  ],
+  "steps": [
+    {
+      "node": "r",
+      "text": "The VM runs: you pay for compute and disks."
+    },
+    {
+      "edge": "r>s",
+      "text": "Shutdown inside the VM: Stopped. Compute is still billed."
+    },
+    {
+      "edge": "r>d",
+      "text": "az vm deallocate: compute is no longer billed."
+    },
+    {
+      "edge": "d>k",
+      "text": "Disks are billed until you delete them."
+    }
+  ]
+}

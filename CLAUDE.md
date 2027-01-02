@@ -12,7 +12,7 @@ Markdown notes that teach DevOps tools to students. There is no build, test suit
 
 - **Every topic is one flat folder.** Lessons are numbered in study order, and the folder's `README.md` groups them into parts. Other content, such as `Assignments/`, `Manuscript/`, `Mini-Projects/` and `images/`, sits in subfolders. In `04-K8s` some topics have two notes that overlap: 01 with 02 and 09, 14 with 15, 16 with 17, and 22 with 19 to 21. Carry corrections across.
 - **Some content exists twice.** `00-Linux/18-Complete-Reference.md` is the long source note that lessons 01 to 17 reorganise. Many `01-Git` lessons hold a detailed section followed by a shorter one on the same topic. Carry corrections across.
-- **Empty placeholders.** The AKS, GKE and Kind setup files in `04-K8s` contain no content. `09-Azure` has only its first two lessons; its teacher skill lists the planned order.
+- **Empty placeholders.** The AKS, GKE and Kind setup files in `04-K8s` contain no content.
 - **Don't renumber files.** Links depend on the names, so give a new lesson the next free number and place it in the right part of the `README.md`.
 - **Misspelled names are the real paths**, such as `Inompleted` in `04-K8s`. Don't rename them unless asked.
 - Many paths contain spaces, `&`, commas and parentheses. Quote them in the shell and percent-encode spaces and parentheses in Markdown links.

@@ -1,0 +1,81 @@
+{
+  "title": "No stored secret",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "j",
+      "label": "Pipeline job",
+      "note": "on an agent",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "i",
+      "label": "Entra ID",
+      "note": "trusts the job",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "r",
+      "label": "ACR",
+      "note": "images",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "k",
+      "label": "AKS",
+      "note": "cluster",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "i",
+      "to": "j",
+      "label": "token"
+    },
+    {
+      "from": "j",
+      "to": "r",
+      "label": "push"
+    },
+    {
+      "from": "j",
+      "to": "k",
+      "label": "deploy"
+    }
+  ],
+  "steps": [
+    {
+      "node": "j",
+      "text": "A pipeline job starts."
+    },
+    {
+      "edge": "i>j",
+      "text": "Entra ID checks the job's identity and issues a short-lived token."
+    },
+    {
+      "edge": "j>r",
+      "text": "With this token the job pushes the image to ACR."
+    },
+    {
+      "edge": "j>k",
+      "text": "With the same identity it deploys to AKS."
+    }
+  ]
+}

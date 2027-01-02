@@ -112,6 +112,15 @@ az group update --name rg-notes-lab --set tags.owner=team-a
 
 A **lock** blocks accidental changes, even by owners.
 
+![Animated flow: a delete request reaches Resource Manager, which finds a lock and refuses, so the group stays](images/02-lock-flow.gif)
+
+*A delete request meets a lock*
+
+1. You ask Azure to delete the group.
+2. Resource Manager looks for locks.
+3. It finds a CanNotDelete lock and refuses, even for an owner.
+4. The group and everything in it stay.
+
 | Lock | You can read | You can change | You can delete |
 |---|---|---|---|
 | `CanNotDelete` | Yes | Yes | No |
@@ -287,3 +296,5 @@ Terraform or Bicep for creating and changing resources, because changes are revi
 - [Manage resource groups with the CLI](https://learn.microsoft.com/azure/azure-resource-manager/management/manage-resource-groups-cli)
 - [Lock resources](https://learn.microsoft.com/azure/azure-resource-manager/management/lock-resources)
 - [Terraform azurerm provider](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs)
+
+➡️ **Next:** [Entra ID, RBAC and managed identities](03-Entra-ID%2C%20RBAC%2C%20Managed-Identities.md)

@@ -1,0 +1,102 @@
+{
+  "title": "A VM is several resources",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "v",
+      "label": "Virtual machine",
+      "note": "size, image",
+      "at": [
+        1,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "o",
+      "label": "OS disk",
+      "note": "managed disk",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "d",
+      "label": "Data disk",
+      "note": "optional",
+      "at": [
+        0,
+        2
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "i",
+      "label": "Managed identity",
+      "note": "no password",
+      "at": [
+        1,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "n",
+      "label": "Network card",
+      "note": "private IP",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    },
+    {
+      "id": "g",
+      "label": "NSG",
+      "note": "allowed ports",
+      "at": [
+        2,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "p",
+      "label": "Public IP",
+      "note": "optional",
+      "at": [
+        2,
+        2
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "v",
+      "to": "o"
+    },
+    {
+      "from": "v",
+      "to": "d"
+    },
+    {
+      "from": "v",
+      "to": "i"
+    },
+    {
+      "from": "v",
+      "to": "n"
+    },
+    {
+      "from": "g",
+      "to": "n"
+    },
+    {
+      "from": "p",
+      "to": "n"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "title": "The life of an alert",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "v",
+      "label": "VM",
+      "note": "CPU 95%",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "m",
+      "label": "Azure Monitor",
+      "note": "avg > 80, 5 min",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "a",
+      "label": "Alert",
+      "note": "fired",
+      "at": [
+        1,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "g",
+      "label": "Action group",
+      "note": "on duty",
+      "at": [
+        0,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "v",
+      "to": "m",
+      "label": "metric"
+    },
+    {
+      "from": "m",
+      "to": "a",
+      "label": "true"
+    },
+    {
+      "from": "a",
+      "to": "g",
+      "label": "notify"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "v>m",
+      "text": "The VM sends its CPU value every minute."
+    },
+    {
+      "node": "m",
+      "text": "Azure Monitor checks the rule."
+    },
+    {
+      "edge": "m>a",
+      "text": "The average is above 80% for 5 minutes, so the alert fires."
+    },
+    {
+      "edge": "a>g",
+      "text": "The action group informs the people on duty."
+    }
+  ]
+}

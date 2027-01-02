@@ -1,0 +1,95 @@
+{
+  "title": "How a lock protects a group",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "u",
+      "label": "You",
+      "note": "Owner",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "r",
+      "label": "Resource Manager",
+      "note": "checks locks",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "l",
+      "label": "Lock",
+      "note": "CanNotDelete",
+      "at": [
+        2,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "x",
+      "label": "Refused",
+      "note": "ScopeLocked",
+      "at": [
+        2,
+        1
+      ],
+      "color": "gray"
+    },
+    {
+      "id": "g",
+      "label": "Resource group",
+      "note": "still there",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "r",
+      "label": "delete"
+    },
+    {
+      "from": "r",
+      "to": "l",
+      "label": "check"
+    },
+    {
+      "from": "l",
+      "to": "x",
+      "label": "blocked"
+    },
+    {
+      "from": "x",
+      "to": "g"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "u>r",
+      "text": "You ask Azure to delete the group."
+    },
+    {
+      "edge": "r>l",
+      "text": "Resource Manager looks for locks."
+    },
+    {
+      "edge": "l>x",
+      "text": "It finds a CanNotDelete lock and refuses, even for an owner."
+    },
+    {
+      "edge": "x>g",
+      "text": "The group and everything in it stay."
+    }
+  ]
+}

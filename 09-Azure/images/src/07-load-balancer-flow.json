@@ -1,0 +1,94 @@
+{
+  "title": "A request and a broken server",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "u",
+      "label": "User",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "f",
+      "label": "Frontend IP",
+      "note": "port 80",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "a",
+      "label": "VM 1",
+      "note": "healthy",
+      "at": [
+        2,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "p",
+      "label": "Health probe",
+      "note": "asks regularly",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "b",
+      "label": "VM 2",
+      "note": "no answer",
+      "at": [
+        2,
+        1
+      ],
+      "color": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "f"
+    },
+    {
+      "from": "f",
+      "to": "a",
+      "label": "rule"
+    },
+    {
+      "from": "p",
+      "to": "a",
+      "label": "OK"
+    },
+    {
+      "from": "p",
+      "to": "b",
+      "label": "fails"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "u>f",
+      "text": "A user calls the frontend address."
+    },
+    {
+      "edge": "f>a",
+      "text": "The rule chooses a healthy server, here VM 1."
+    },
+    {
+      "edge": "p>a",
+      "text": "The health probe asks every server regularly."
+    },
+    {
+      "edge": "p>b",
+      "text": "VM 2 doesn't answer, so it gets no new requests."
+    }
+  ]
+}

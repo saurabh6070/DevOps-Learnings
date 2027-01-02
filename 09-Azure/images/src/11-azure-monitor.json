@@ -1,0 +1,78 @@
+{
+  "title": "From a resource to a message",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "r",
+      "label": "Resources",
+      "note": "VM, AKS, database",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "m",
+      "label": "Metrics",
+      "note": "numbers",
+      "at": [
+        1,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "l",
+      "label": "Log Analytics",
+      "note": "logs, KQL",
+      "at": [
+        1,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "a",
+      "label": "Alert rule",
+      "note": "condition",
+      "at": [
+        2,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "g",
+      "label": "Action group",
+      "note": "email, app, webhook",
+      "at": [
+        3,
+        0
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "r",
+      "to": "m"
+    },
+    {
+      "from": "r",
+      "to": "l"
+    },
+    {
+      "from": "m",
+      "to": "a"
+    },
+    {
+      "from": "l",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "g"
+    }
+  ]
+}

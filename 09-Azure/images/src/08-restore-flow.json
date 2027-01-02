@@ -1,0 +1,96 @@
+{
+  "title": "Point-in-time restore",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "d",
+      "label": "Mistake",
+      "note": "10:15",
+      "at": [
+        0,
+        0
+      ],
+      "color": "red"
+    },
+    {
+      "id": "t",
+      "label": "Choose a time",
+      "note": "10:14",
+      "at": [
+        1,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "n",
+      "label": "New server",
+      "note": "state of 10:14",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "c",
+      "label": "Check the data",
+      "at": [
+        2,
+        1
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "b",
+      "label": "Copy back or switch",
+      "at": [
+        1,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "d",
+      "to": "t"
+    },
+    {
+      "from": "t",
+      "to": "n",
+      "label": "restore"
+    },
+    {
+      "from": "n",
+      "to": "c"
+    },
+    {
+      "from": "c",
+      "to": "b",
+      "label": "correct"
+    }
+  ],
+  "steps": [
+    {
+      "node": "d",
+      "text": "Someone deletes data at 10:15."
+    },
+    {
+      "edge": "d>t",
+      "text": "You choose a time just before, 10:14."
+    },
+    {
+      "edge": "t>n",
+      "text": "Azure creates a new server with the state of 10:14."
+    },
+    {
+      "edge": "n>c",
+      "text": "You check the data there."
+    },
+    {
+      "edge": "c>b",
+      "text": "You copy the rows back, or switch the application."
+    }
+  ]
+}

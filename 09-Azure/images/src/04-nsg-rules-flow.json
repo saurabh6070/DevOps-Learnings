@@ -1,0 +1,94 @@
+{
+  "title": "Port 22 from the internet",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "r",
+      "label": "Request",
+      "note": "Internet, port 22",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "a",
+      "label": "Rule 100",
+      "note": "allow 443",
+      "at": [
+        1,
+        0
+      ],
+      "color": "green"
+    },
+    {
+      "id": "b",
+      "label": "Rule 65000",
+      "note": "allow inside VNet",
+      "at": [
+        2,
+        0
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "c",
+      "label": "Rule 65500",
+      "note": "deny all",
+      "at": [
+        2,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "x",
+      "label": "Blocked",
+      "at": [
+        1,
+        1
+      ],
+      "color": "gray"
+    }
+  ],
+  "edges": [
+    {
+      "from": "r",
+      "to": "a"
+    },
+    {
+      "from": "a",
+      "to": "b",
+      "label": "no match"
+    },
+    {
+      "from": "b",
+      "to": "c",
+      "label": "no match"
+    },
+    {
+      "from": "c",
+      "to": "x",
+      "label": "match"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "r>a",
+      "text": "A request for port 22 arrives from the internet."
+    },
+    {
+      "edge": "a>b",
+      "text": "Rule 100 allows port 443 only. It doesn't match."
+    },
+    {
+      "edge": "b>c",
+      "text": "Rule 65000 is for traffic inside the VNet. It doesn't match."
+    },
+    {
+      "edge": "c>x",
+      "text": "Rule 65500 matches everything and denies it."
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "title": "From sign-in to action",
+  "shows": "flow",
+  "nodes": [
+    {
+      "id": "u",
+      "label": "You",
+      "at": [
+        0,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "i",
+      "label": "Entra ID",
+      "note": "who are you?",
+      "at": [
+        2,
+        0
+      ],
+      "color": "purple"
+    },
+    {
+      "id": "r",
+      "label": "Resource Manager",
+      "note": "one door",
+      "at": [
+        0,
+        1
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "b",
+      "label": "Azure RBAC",
+      "note": "role and scope",
+      "at": [
+        1,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "x",
+      "label": "Action runs",
+      "at": [
+        2,
+        1
+      ],
+      "color": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "u",
+      "to": "i",
+      "label": "sign in"
+    },
+    {
+      "from": "i",
+      "to": "u",
+      "label": "token"
+    },
+    {
+      "from": "u",
+      "to": "r",
+      "label": "request"
+    },
+    {
+      "from": "r",
+      "to": "b",
+      "label": "check"
+    },
+    {
+      "from": "b",
+      "to": "x",
+      "label": "allowed"
+    }
+  ],
+  "steps": [
+    {
+      "edge": "u>i",
+      "text": "You sign in to Microsoft Entra ID, with a second factor."
+    },
+    {
+      "edge": "i>u",
+      "text": "Entra ID gives you a token that proves who you are."
+    },
+    {
+      "edge": "u>r",
+      "text": "You send a request with this token to Resource Manager."
+    },
+    {
+      "edge": "r>b",
+      "text": "Azure RBAC looks for a role that allows this action here."
+    },
+    {
+      "edge": "b>x",
+      "text": "If there is one, the action runs. If not: AuthorizationFailed."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "title": "A simple, safe network",
+  "shows": "structure",
+  "nodes": [
+    {
+      "id": "i",
+      "label": "Internet",
+      "at": [
+        2,
+        0
+      ],
+      "color": "orange"
+    },
+    {
+      "id": "g",
+      "label": "NSG web",
+      "note": "allows 443",
+      "at": [
+        2,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "w",
+      "label": "snet-web",
+      "note": "10.10.1.0/24",
+      "at": [
+        2,
+        2
+      ],
+      "color": "blue"
+    },
+    {
+      "id": "d",
+      "label": "snet-data",
+      "note": "10.10.2.0/24",
+      "at": [
+        1,
+        2
+      ],
+      "color": "green"
+    },
+    {
+      "id": "h",
+      "label": "NSG data",
+      "note": "only web, 5432",
+      "at": [
+        1,
+        1
+      ],
+      "color": "red"
+    },
+    {
+      "id": "t",
+      "label": "NAT gateway",
+      "note": "outgoing only",
+      "at": [
+        0,
+        2
+      ],
+      "color": "gray"
+    }
+  ],
+  "groups": [
+    {
+      "label": "VNet 10.10.0.0/16",
+      "nodes": [
+        "g",
+        "w",
+        "d",
+        "h",
+        "t"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "i",
+      "to": "g"
+    },
+    {
+      "from": "g",
+      "to": "w"
+    },
+    {
+      "from": "w",
+      "to": "h"
+    },
+    {
+      "from": "h",
+      "to": "d"
+    },
+    {
+      "from": "d",
+      "to": "t"
+    }
+  ]
+}
