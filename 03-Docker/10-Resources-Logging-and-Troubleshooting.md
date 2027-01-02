@@ -1,6 +1,132 @@
-# Miscelleneous
+# 📊 Resources, Logging, and Troubleshooting
 
-## ❌ 1. Docker `ps` Command Not Running
+## 1. 📊 Docker Resource Management
+
+### 1.1 Limit CPU
+
+```bash
+# Limit to 0.5 CPU cores:
+docker run --cpus="0.5" nginx
+
+# Set CPU shares (relative weight, default 1024):
+docker run --cpu-shares=512 nginx
+
+# Pin to specific CPU cores:
+docker run --cpuset-cpus="0,1" nginx
+```
+
+### 1.2 Limit Memory
+
+```bash
+# Limit memory to 512MB:
+docker run --memory="512m" nginx
+
+# Limit memory + swap:
+docker run --memory="512m" --memory-swap="1g" nginx
+
+# Set memory reservation (soft limit):
+docker run --memory-reservation="256m" nginx
+```
+
+### 1.3 Limit Disk I/O
+
+```bash
+# Limit read speed to 10MB/s:
+docker run --device-read-bps /dev/sda:10mb nginx
+
+# Limit write IOPS:
+docker run --device-write-iops /dev/sda:100 nginx
+```
+
+### 1.4 Monitor Resource Usage
+
+```bash
+# Real-time stats for all containers:
+docker stats
+
+# Stats for specific container (no-stream):
+docker stats --no-stream webserver
+
+# Output:
+# CONTAINER  CPU %   MEM USAGE / LIMIT   MEM %   NET I/O    BLOCK I/O
+# webserver  0.1%    10MiB / 512MiB      1.95%   1.2kB / 0B 0B / 0B
+```
+
+---
+
+## 2. 🔍 Docker Logging & Monitoring
+
+### 2.1 Log Drivers
+
+Docker supports multiple logging backends:
+
+| Driver | Description |
+|--------|-------------|
+| `json-file` | Default — stores logs as JSON on the host |
+| `syslog` | Sends logs to the syslog daemon |
+| `journald` | Sends logs to systemd journal |
+| `fluentd` | Sends logs to Fluentd |
+| `awslogs` | Sends logs to AWS CloudWatch |
+| `splunk` | Sends logs to Splunk |
+| `none` | Disables logging |
+
+```bash
+# View container logs:
+docker logs webserver
+docker logs -f webserver             # Follow
+docker logs --tail=50 webserver      # Last 50 lines
+docker logs --since="2024-01-01" webserver
+
+# Set log driver when running:
+docker run -d --log-driver=syslog nginx
+
+# Set max log size (prevent disk fill):
+docker run -d \
+  --log-opt max-size=10m \
+  --log-opt max-file=3 \
+  nginx
+```
+
+### 2.2 Global Logging Config (`/etc/docker/daemon.json`)
+
+```json
+{
+  "log-driver": "json-file",
+  "log-opts": {
+    "max-size": "10m",
+    "max-file": "3"
+  }
+}
+```
+
+### 2.3 Health Checks
+
+```dockerfile
+# In Dockerfile:
+HEALTHCHECK --interval=30s --timeout=10s --start-period=5s --retries=3 \
+  CMD curl -f http://localhost:8080/health || exit 1
+```
+
+```yaml
+# In docker-compose.yml:
+healthcheck:
+  test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+  interval: 30s
+  timeout: 10s
+  start_period: 40s
+  retries: 3
+```
+
+```bash
+# Check container health status:
+docker inspect --format='{{.State.Health.Status}}' webserver
+```
+
+---
+
+## Miscelleneous
+
+## ❌ 3. Docker `ps` Command Not Running
 
 ### 🔍 **Problem:**
 When running `docker ps`, you get a **permission denied** error related to `/var/run/docker.sock`.
@@ -57,8 +183,7 @@ sudo usermod -aG docker $USER
 newgrp docker   # or log out and log back in
 ```
 
-
-## 2. 📁 More Info on `/run/containerd/containerd.sock`
+## 4. 📁 More Info on `/run/containerd/containerd.sock`
 
 When troubleshooting issues with **containerd** or attempting to connect to it via its Unix socket, here are some key steps to follow:
 
@@ -92,7 +217,7 @@ View containerd logs for any runtime issues.
 journalctl -u containerd
 ```
 
-## 📊 3. More Info on the ss Command (Advanced Version of netstat)
+## 📊 5. More Info on the ss Command (Advanced Version of netstat)
 The ss (socket statistics) command is a powerful tool for viewing network connections and socket information. It is a modern replacement for netstat, offering faster performance and better filtering.
 
 🔍 Key Benefits:
@@ -154,4 +279,3 @@ ss -s
 ```
 
 📈 Shows summary of TCP, UDP, and other active socket types.
-

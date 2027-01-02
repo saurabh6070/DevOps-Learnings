@@ -2,39 +2,6 @@
 
 ---
 
-## 📑 Table of Contents
-
-1. [Why Container Security Matters](#1-why-container-security-matters)
-   - 1.1 [Container Security Threat Surface](#11-container-security-threat-surface)
-   - 1.2 [Docker Security Checklist at a Glance](#12-docker-security-checklist-at-a-glance)
-2. [Run as Non-Root User](#2-run-as-non-root-user)
-   - 2.1 [The Problem with Root](#21-the-problem-with-root)
-   - 2.2 [Creating and Using a Non-Root User](#22-creating-and-using-a-non-root-user)
-3. [Multi-Stage Builds](#3-multi-stage-builds)
-   - 3.1 [Why Multi-Stage Builds Matter for Security](#31-why-multi-stage-builds-matter-for-security)
-   - 3.2 [How Multi-Stage Builds Work](#32-how-multi-stage-builds-work)
-   - 3.3 [Dockerfile Without Multi-Stage (~400 MB)](#33-dockerfile-without-multi-stage-400-mb)
-   - 3.4 [Dockerfile With Multi-Stage (~80 MB)](#34-dockerfile-with-multi-stage-80-mb)
-4. [Distroless Images](#4-distroless-images)
-   - 4.1 [What Are Distroless Images?](#41-what-are-distroless-images)
-   - 4.2 [Dockerfile With Distroless (~75 MB)](#42-dockerfile-with-distroless-75-mb)
-   - 4.3 [Image Size and Security Comparison](#43-image-size-and-security-comparison)
-5. [.dockerignore](#5-dockerignore)
-   - 5.1 [Why .dockerignore is a Security Control](#51-why-dockerignore-is-a-security-control)
-   - 5.2 [Example .dockerignore](#52-example-dockerignore)
-6. [Hardening Docker Runtime](#6-hardening-docker-runtime)
-   - 6.1 [docker run Security Flags](#61-docker-run-security-flags)
-   - 6.2 [Flags Explained](#62-flags-explained)
-7. [Scanning Container Images — Trivy](#7-scanning-container-images--trivy)
-   - 7.1 [What is Trivy?](#71-what-is-trivy)
-   - 7.2 [Installing and Running Trivy](#72-installing-and-running-trivy)
-   - 7.3 [Trivy in CI/CD Pipeline](#73-trivy-in-cicd-pipeline)
-8. [Docker Security in CI/CD](#8-docker-security-in-cicd)
-9. [Container Security — Defence in Depth](#9-container-security--defence-in-depth)
-10. [Summary](#10-summary)
-
----
-
 ## 🔐 1. Why Container Security Matters
 
 Containers have transformed how we package and deploy applications. But a container is only as secure as the image it runs from and the runtime configuration it uses. A misconfigured or bloated container image can expose your entire infrastructure to attackers.
@@ -632,7 +599,92 @@ A secure container posture requires multiple overlapping layers. If one layer is
 
 ---
 
-## ✅ 10. Summary
+## 10. 🔐 Docker Security
+
+### 10.1 Run as Non-Root User
+
+```dockerfile
+# ❌ Bad — running as root:
+FROM python:3.11
+COPY app.py .
+CMD ["python3", "app.py"]
+
+# ✅ Good — running as non-root:
+FROM python:3.11
+RUN useradd -m -u 1001 appuser
+WORKDIR /home/appuser/app
+COPY --chown=appuser:appuser . .
+USER appuser
+CMD ["python3", "app.py"]
+```
+
+### 10.2 Use Read-Only Filesystem
+
+```bash
+docker run --read-only --tmpfs /tmp nginx
+```
+
+### 10.3 Limit Container Capabilities
+
+```bash
+# Drop ALL capabilities and add only what's needed:
+docker run --cap-drop ALL --cap-add NET_BIND_SERVICE nginx
+```
+
+### 10.4 Scan Images for Vulnerabilities
+
+```bash
+# Docker Scout (built-in):
+docker scout cves nginx:latest
+
+# Trivy (popular open-source scanner):
+trivy image nginx:latest
+trivy image --severity HIGH,CRITICAL myapp:1.0
+```
+
+### 10.5 Use Secrets (Not Environment Variables)
+
+```bash
+# ❌ Bad — password in environment variable (visible in docker inspect):
+docker run -e DB_PASSWORD=supersecret myapp
+
+# ✅ Good — use Docker secrets (Swarm mode):
+echo "supersecret" | docker secret create db_password -
+docker service create --secret db_password myapp
+
+# ✅ Good — use secret files in Compose:
+```
+
+```yaml
+# docker-compose.yml with secrets:
+services:
+  app:
+    image: myapp
+    secrets:
+      - db_password
+
+secrets:
+  db_password:
+    file: ./secrets/db_password.txt
+```
+
+### 10.6 Security Best Practices Summary
+
+| Practice | Why |
+|----------|-----|
+| ✅ Use non-root user | Limit damage if container is compromised |
+| ✅ Use minimal base images (alpine, distroless) | Smaller attack surface |
+| ✅ Scan images regularly | Catch known vulnerabilities early |
+| ✅ Never store secrets in images | Secrets in environment/image history are exposed |
+| ✅ Use read-only filesystem | Prevent malicious file writes |
+| ✅ Drop unnecessary capabilities | Follow principle of least privilege |
+| ✅ Set resource limits | Prevent DoS via resource exhaustion |
+| ✅ Use trusted base images only | Avoid supply chain attacks |
+| ✅ Keep images up to date | Patch known CVEs |
+
+---
+
+## ✅ 11. Summary
 
 | 🏷️ Topic | 💡 Key Takeaway |
 |---|---|
