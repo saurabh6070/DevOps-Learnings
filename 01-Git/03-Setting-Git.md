@@ -1,3 +1,5 @@
+# 🔑 Git First-Time Setup and SSH Key
+
 git --version
 ssh-keygen -t ed25519
 git config --global user.name "Your Name"
