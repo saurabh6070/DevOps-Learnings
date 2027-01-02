@@ -12,4 +12,4 @@ All the Terraform notes in one folder, numbered in study order. They focus on se
 | 04 | [Vault-Dynamic-Secrets](04-Vault-Dynamic-Secrets.md) | Short-lived credentials from HashiCorp Vault |
 | 05 | [End-to-End-Demo-and-Summary](05-End-to-End-Demo-and-Summary.md) | Terraform, Vault and GitHub Actions together, then a summary |
 
-🔗 More Terraform examples: [CloudFormation and Terraform on AWS](../AWS/12-CloudFormation-and-Terraform.md).
+🔗 More Terraform examples: [CloudFormation and Terraform on AWS](../08-AWS/12-CloudFormation-and-Terraform.md).

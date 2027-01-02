@@ -20,7 +20,7 @@ NN-Tool/
 └── Manuscript/            added later by create-manuscript
 ```
 
-Create only the parts that have content. Every topic folder, including `AWS` and `04-K8s`, is flat and numbered; keep it that way. Interview questions are a numbered lesson. Leave files that already fit where they are.
+Create only the parts that have content. Every topic folder, including `08-AWS` and `04-K8s`, is flat and numbered; keep it that way. Interview questions are a numbered lesson. Leave files that already fit where they are.
 
 ## 1. Map
 

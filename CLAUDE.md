@@ -12,7 +12,7 @@ Markdown notes that teach DevOps tools to students. There is no build, test suit
 
 - **Every topic is one flat folder.** Lessons are numbered in study order, and the folder's `README.md` groups them into parts. Other content, such as `Assignments/`, `Manuscript/`, `Mini-Projects/` and `images/`, sits in subfolders. In `04-K8s` some topics have two notes that overlap: 01 with 02 and 09, 14 with 15, 16 with 17, and 22 with 19 to 21. Carry corrections across.
 - **Some content exists twice.** `00-Linux/18-Complete-Reference.md` is the long source note that lessons 01 to 17 reorganise. Many `01-Git` lessons hold a detailed section followed by a shorter one on the same topic. Carry corrections across.
-- **Empty placeholders.** The AKS, GKE and Kind setup files in `04-K8s` contain no content.
+- **Empty placeholders.** The AKS, GKE and Kind setup files in `04-K8s` contain no content. `06-Jenkins`, `07-ArgoCD` and `09-Azure` hold only a `README.md` so far.
 - **Don't renumber files.** Links depend on the names, so give a new lesson the next free number and place it in the right part of the `README.md`.
 - **Misspelled names are the real paths**, such as `Inompleted` in `04-K8s`. Don't rename them unless asked.
 - Many paths contain spaces, `&`, commas and parentheses. Quote them in the shell and percent-encode spaces and parentheses in Markdown links.
@@ -28,7 +28,7 @@ python3 .claude/scripts/check_preserved.py          # or pass a base branch: mai
 
 ## Skills and agents
 
-Each topic has a teacher skill in `.claude/skills/`; load it before working on that folder: `teach-linux`, `teach-git`, `teach-ansible`, `teach-docker`, `teach-kubernetes`, `teach-terraform`, `teach-aws`, `teach-ai-devops`.
+Each topic has a teacher skill in `.claude/skills/`; load it before working on that folder: `teach-linux`, `teach-git`, `teach-ansible`, `teach-docker`, `teach-kubernetes`, `teach-terraform`, `teach-jenkins`, `teach-argocd`, `teach-aws`, `teach-azure`, `teach-ai-devops`.
 
 - `create-manuscript` skill: writes a Hinglish video script for any note.
 - `add-visuals` skill: draws PNG diagrams and animated GIFs for a note. Flows are always GIFs. Images sit in `images/` beside the note, with their specs in `images/src/`; change the spec and render again rather than editing an image.
@@ -41,11 +41,11 @@ When you add a topic folder, add a matching skill and list it here and in the `s
 
 ## Writing notes
 
-- Write for a beginner: define the concept, say why it exists, show an example, then give the commands. AWS topics follow `AWS/19-Teaching-Playbook.md` (concept, diagram, manual lab, Terraform version, interview questions).
+- Write for a beginner: define the concept, say why it exists, show an example, then give the commands. AWS topics follow `08-AWS/19-Teaching-Playbook.md` (concept, diagram, manual lab, Terraform version, interview questions).
 - Name files `NN-Title.md`, with a number that orders them within the folder.
 - Use one `#` title, then numbered `##` sections. Headings carry an emoji, usually before the number: `## ⚙️ 2. How HPA Works`. Match the file you are editing where it differs.
 - Tag code fences with a language (`bash`, `yaml`, `hcl`). Explain non-obvious flags, and show how to verify the result.
-- Use tables for comparisons and `>` callouts for warnings and key ideas. Text diagrams are Mermaid in `AWS` and ASCII elsewhere.
+- Use tables for comparisons and `>` callouts for warnings and key ideas. Text diagrams are Mermaid in `08-AWS` and ASCII elsewhere.
 - Students run these commands as written. Check version-specific ones (Kubernetes, Helm, package repositories) against official docs, and warn before destructive or billable steps.
 - Use obvious placeholders for credentials, such as `AKIAIOSFODNN7EXAMPLE`. Never add real keys, emails or account IDs.
 

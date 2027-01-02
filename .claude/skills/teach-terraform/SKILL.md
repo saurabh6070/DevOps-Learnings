@@ -14,7 +14,7 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 ## Where things are
 
 - Lessons `01-` to `05-`: IaC security, Terraform in Git, Checkov, Vault and a GitHub Actions demo. `README.md` is the index.
-- `AWS/12-CloudFormation-and-Terraform.md` and the Terraform sections in other `AWS/` lessons: link to these for service examples.
+- `08-AWS/12-CloudFormation-and-Terraform.md` and the Terraform sections in other `08-AWS/` lessons: link to these for service examples.
 
 ## How to teach it
 

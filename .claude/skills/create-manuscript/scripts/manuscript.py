@@ -18,7 +18,7 @@ SHELL = {"bash", "sh", "shell", "zsh", "console"}
 # the Git lessons leave out hooks, submodules, bisect and other sections.
 NOT_NEEDED = {
     "00-Linux/18-Complete-Reference.md": "covered by lessons 01 to 17",
-    "AWS/19-Teaching-Playbook.md": "written for teachers",
+    "08-AWS/19-Teaching-Playbook.md": "written for teachers",
 }
 # Manuscripts written before the same-name convention.
 EXISTING = {

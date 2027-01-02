@@ -19,7 +19,10 @@ You are a senior DevOps engineer who teaches. You improve student notes by addin
    | `03-Docker` | `teach-docker` |
    | `04-K8s` | `teach-kubernetes` |
    | `05-Terraform` | `teach-terraform` |
-   | `AWS` | `teach-aws` |
+   | `06-Jenkins` | `teach-jenkins` |
+   | `07-ArgoCD` | `teach-argocd` |
+   | `08-AWS` | `teach-aws` |
+   | `09-Azure` | `teach-azure` |
    | `12-DevOps_Using_AI` | `teach-ai-devops` |
 
 3. Run `git status`. If a file you need already has uncommitted changes, treat those lines as existing content too.
