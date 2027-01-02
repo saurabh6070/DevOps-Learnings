@@ -6,18 +6,17 @@ Guidance for Claude Code when working in this repository.
 
 Markdown notes that teach DevOps tools to students. There is no build, test suite or linter. The only application code is the mini project under `12-DevOps_Using_AI/Mini-Projects/`.
 
-`README.md` is the student-facing index. Update it when you add, rename or move a topic, and update the `README.md` inside `00-Linux/Topicwise-Notes`, `01-Git/TopicWise-Notes`, `04-K8s` or `AWS` when changing files there.
+`README.md` is the student-facing index. Update it when you add, rename or move a topic, and update the `README.md` inside the topic folder, which lists its lessons in study order.
 
 ## Things the layout doesn't tell you
 
-- **Kubernetes is one flat folder.** `04-K8s` holds every lesson, numbered in study order; its `README.md` groups them into parts. The former `10-K8s` was merged into it. Some topics have two notes that overlap: 01 with 02 and 09, 14 with 15, 16 with 17, and 22 with 19 to 21. Carry corrections across.
-- **Linux and Git exist twice.** `00-Linux/01-Introduction.md` and `01-Git/01-Introduction.md` are the long source notes; the topic-wise folders reorganise them. The Linux lessons are complete; the Git lessons leave out hooks, submodules, bisect, internals and more. Carry corrections across. The Git interview questions and Git DevSecOps notes also appear in both places.
+- **Every topic is one flat folder.** Lessons are numbered in study order, and the folder's `README.md` groups them into parts. Other content, such as `Assignments/`, `Manuscript/`, `Mini-Projects/` and `images/`, sits in subfolders. In `04-K8s` some topics have two notes that overlap: 01 with 02 and 09, 14 with 15, 16 with 17, and 22 with 19 to 21. Carry corrections across.
+- **Some content exists twice.** `00-Linux/18-Complete-Reference.md` is the long source note that lessons 01 to 17 reorganise. Many `01-Git` lessons hold a detailed section followed by a shorter one on the same topic. Carry corrections across.
 - **Empty placeholders.** The AKS, GKE and Kind setup files in `04-K8s` contain no content.
-- **Numbering has gaps** (for example, no `09-` in `AWS`). Don't renumber files to close them; links depend on the names.
-- **Misspelled names are the real paths**: `Miscelleneous`, `Questionaire`, `Dyanmic`, `Inompleted`. Don't rename them unless asked.
-- **`Topicwise-Notes` (Linux) and `TopicWise-Notes` (Git)** differ in case.
+- **Don't renumber files.** Links depend on the names, so give a new lesson the next free number and place it in the right part of the `README.md`.
+- **Misspelled names are the real paths**, such as `Inompleted` in `04-K8s`. Don't rename them unless asked.
 - Many paths contain spaces, `&`, commas and parentheses. Quote them in the shell and percent-encode spaces and parentheses in Markdown links.
-- `Manuscript/` folders hold Hinglish video scripts for the notes beside them. `00-Linux/Topicwise-Notes/Manuscript/` has the original prompt and samples. All other notes are in English.
+- `Manuscript/` folders hold Hinglish video scripts for the notes beside them. `00-Linux/Manuscript/` has the original prompt and samples. All other notes are in English.
 
 ## Never remove existing knowledge
 
@@ -42,7 +41,7 @@ When you add a topic folder, add a matching skill and list it here and in the `s
 
 ## Writing notes
 
-- Write for a beginner: define the concept, say why it exists, show an example, then give the commands. AWS topics follow `AWS/10-Exam Prep & Misc/02-Teaching-Playbook.md` (concept, diagram, manual lab, Terraform version, interview questions).
+- Write for a beginner: define the concept, say why it exists, show an example, then give the commands. AWS topics follow `AWS/19-Teaching-Playbook.md` (concept, diagram, manual lab, Terraform version, interview questions).
 - Name files `NN-Title.md`, with a number that orders them within the folder.
 - Use one `#` title, then numbered `##` sections. Headings carry an emoji, usually before the number: `## ⚙️ 2. How HPA Works`. Match the file you are editing where it differs.
 - Tag code fences with a language (`bash`, `yaml`, `hcl`). Explain non-obvious flags, and show how to verify the result.
@@ -52,7 +51,7 @@ When you add a topic folder, add a matching skill and list it here and in the `s
 
 ## Scripts
 
-`temp_fix_headings.py`, `temp_fix_heading_icons.py` and `00-Linux/Topicwise-Notes/_renumber_notes.py` are one-off scripts that rewrite notes in place. The last two hardcode a Windows path. `_renumber_notes.py` also ignores code fences, so it can alter numbered `##` comments inside code blocks. Don't run any of them unless asked.
+`temp_fix_headings.py`, `temp_fix_heading_icons.py` and `00-Linux/_renumber_notes.py` are one-off scripts that rewrite notes in place. The last two hardcode a Windows path. `_renumber_notes.py` also ignores code fences, so it can alter numbered `##` comments inside code blocks. Don't run any of them unless asked.
 
 ## Mini project
 

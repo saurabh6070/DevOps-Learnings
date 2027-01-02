@@ -13,10 +13,9 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 
 ## Where things are
 
-- `01-Introduction.md`: the long source note, 30 sections.
-- `TopicWise-Notes/`: shorter lessons on the core of that content. Put new teaching material here, and carry corrections to the source note.
-- `01-Setting-Git`: first-time setup and SSH key steps.
-- `02-DevSecOps in Git.md` and `03-Questionaire-Interview.md`: each has a counterpart in `TopicWise-Notes/`. Update both.
+- Lessons `01-` to `18-`, in study order; `README.md` is the index.
+- Many lessons hold a detailed section and then a shorter one (marked 📌) on the same topic. Apply corrections to both.
+- `16-DevSecOps-Git.md` and `18-Interview-Questions.md`: security and interview questions.
 - `Assignments/`: five problems with solutions.
 
 ## How to teach it
@@ -32,10 +31,9 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 Seen when this skill was written; confirm each still applies.
 
 - `git reflog` is taught only in the interview questions; it belongs in the undo lesson.
-- The topic-wise lessons leave out hooks, submodules, bisect, internals and other sections of the source note, and their DevSecOps lesson omits most of its commands.
 - `git worktree` is not covered.
 - `git filter-branch` appears for removing secrets. Git's own docs recommend `git filter-repo`; also stress that a leaked secret must be revoked first.
-- The topic-wise lessons are much shorter than the source note; many sections there lack a worked example.
+- The shorter 📌 sections often lack a worked example.
 - Assignment solutions list commands with little explanation of why each step works.
 
 ## Checking examples

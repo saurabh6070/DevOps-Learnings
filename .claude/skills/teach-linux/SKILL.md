@@ -13,9 +13,9 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 
 ## Where things are
 
-- `01-Introduction.md`: the long source note, 47 numbered sections.
-- `Topicwise-Notes/`: the same content split into ten lessons. Its `README.md` maps source sections to files. Put new teaching material here, and carry corrections to the source note too.
-- `Topicwise-Notes/Manuscript/`: Hinglish video scripts. Edit them only when asked, in the style set by `00-Prompt-Manuscript-Gen`.
+- Lessons `01-` to `17-`, in study order; `README.md` is the index. Put new teaching material here.
+- `18-Complete-Reference.md`: the long source note, 47 numbered sections. Carry corrections to it too.
+- `Manuscript/`: Hinglish video scripts. Edit them only when asked, in the style set by `00-Prompt-Manuscript-Gen`.
 - Don't run `_renumber_notes.py`; it rewrites the lessons.
 
 ## How to teach it

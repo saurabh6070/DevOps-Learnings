@@ -4,7 +4,7 @@ All the Kubernetes notes in one folder, numbered in study order. Work through th
 
 ## 📌 Before you start
 
-- Know the basics of [Linux](../00-Linux/Topicwise-Notes/README.md) and [Docker](../03-Docker/01-Introduction.md).
+- Know the basics of [Linux](../00-Linux/README.md) and [Docker](../03-Docker/README.md).
 - You need only one cluster to practise on. Minikube (lesson 03) is the simplest; choose the manual setup (05) to learn how a cluster is built.
 - ⚠️ EC2 machines and EKS clusters cost money. Delete them when you finish.
 - Some topics have two notes: a shorter one and a detailed one, or an overview and a deep dive. They are listed next to each other.

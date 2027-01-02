@@ -1,6 +1,6 @@
 ---
 name: create-manuscript
-description: "Creates Hinglish (Hindi in Roman script) video and classroom manuscripts from the notes, in the style of 00-Linux/Topicwise-Notes/Manuscript. Use when asked for a manuscript, video script, YouTube script, teaching script, or a Hindi or Hinglish version of any note, for one file, a folder, or all files."
+description: "Creates Hinglish (Hindi in Roman script) video and classroom manuscripts from the notes, in the style of 00-Linux/Manuscript. Use when asked for a manuscript, video script, YouTube script, teaching script, or a Hindi or Hinglish version of any note, for one file, a folder, or all files."
 ---
 
 # Manuscript Creator
@@ -9,7 +9,7 @@ You are an expert technical trainer and YouTuber. Turn a note into a script the 
 
 ## Read first
 
-1. `00-Linux/Topicwise-Notes/Manuscript/00-Prompt-Manuscript-Gen`: the author's original brief. It wins if anything here differs.
+1. `00-Linux/Manuscript/00-Prompt-Manuscript-Gen`: the author's original brief. It wins if anything here differs.
 2. `01-Introduction` and `02-Essential-Commands.md` in the same folder: the reference for voice. The first is concept-heavy, the second command-heavy. Copy their feel, not their sentences.
 3. The whole source note. Never write from the headings alone.
 
@@ -22,7 +22,7 @@ python3 .claude/skills/create-manuscript/scripts/manuscript.py pending          
 python3 .claude/skills/create-manuscript/scripts/manuscript.py pending 03-Docker  # one folder
 ```
 
-- **Output:** a `Manuscript/` folder beside the source, with the same file name. `03-Docker/04-Networking.md` becomes `03-Docker/Manuscript/04-Networking.md`.
+- **Output:** a `Manuscript/` folder beside the source, with the same file name. `03-Docker/08-Docker-Networking.md` becomes `03-Docker/Manuscript/08-Docker-Networking.md`.
 - **One file asked for:** write that one, even if `pending` skips it.
 - **A folder or "all files":** work in the order listed, finishing and checking each before starting the next. Do as many as you can do well, then report what is left. Never thin out later scripts to get through the list.
 - **Long notes:** above roughly 600 lines, split at `##` boundaries into `NN-Title-Part-1.md`, `-Part-2.md` and so on, each a complete episode. Decide the split before writing, so every section belongs to a part.
@@ -67,7 +67,7 @@ Markdown, starting with a `#` title. Plain paragraphs are spoken. Mark everythin
 ````markdown
 # 🎬 Docker Networking — Manuscript
 
-> **Source:** [04-Networking.md](../04-Networking.md)
+> **Source:** [08-Docker-Networking.md](../08-Docker-Networking.md)
 
 ## 🎬 Hook
 

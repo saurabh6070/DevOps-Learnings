@@ -17,13 +17,13 @@ SHELL = {"bash", "sh", "shell", "zsh", "console"}
 # Notes that need no manuscript of their own. The long Git notes are not listed:
 # the Git lessons leave out hooks, submodules, bisect and other sections.
 NOT_NEEDED = {
-    "00-Linux/01-Introduction.md": "covered by 00-Linux/Topicwise-Notes",
-    "AWS/10-Exam Prep & Misc/02-Teaching-Playbook.md": "written for teachers",
+    "00-Linux/18-Complete-Reference.md": "covered by lessons 01 to 17",
+    "AWS/19-Teaching-Playbook.md": "written for teachers",
 }
 # Manuscripts written before the same-name convention.
 EXISTING = {
-    "00-Linux/Topicwise-Notes/01-Introduction-and-Architecture.md": "01-Introduction",
-    "00-Linux/Topicwise-Notes/02-Essential-Commands-and-File-Management.md":
+    "00-Linux/01-Introduction-and-Architecture.md": "01-Introduction",
+    "00-Linux/02-Essential-Commands-and-File-Management.md":
         "02-Essential-Commands.md",
 }
 

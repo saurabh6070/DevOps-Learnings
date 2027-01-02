@@ -6,14 +6,14 @@ Hands-on notes for students learning DevOps, from Linux basics to Kubernetes, AW
 
 | # | Topic | Start here | What you will learn |
 |---|---|---|---|
-| 1 | 🐧 Linux | [Topic-wise notes](00-Linux/Topicwise-Notes/README.md) | Commands, users, systemd, storage, networking, servers, hardening |
-| 2 | 🌿 Git | [Topic-wise notes](01-Git/TopicWise-Notes/README.md) | Everyday workflow, branching, undoing changes, rebase, Git LFS, sparse checkout, Git security |
-| 3 | 🤖 Ansible | [Introduction](02-Ansible/01-Introduction.md) | Configuration management, playbooks, logging, dynamic inventory |
-| 4 | 🐳 Docker | [Introduction](03-Docker/01-Introduction.md) | Containers, common commands, networking, container security |
+| 1 | 🐧 Linux | [Study order](00-Linux/README.md) | Commands, users, systemd, storage, networking, servers, hardening |
+| 2 | 🌿 Git | [Study order](01-Git/README.md) | Everyday workflow, branching, undoing changes, rebase, Git LFS, sparse checkout, Git security |
+| 3 | 🤖 Ansible | [Study order](02-Ansible/README.md) | Configuration management, playbooks, logging, dynamic inventory |
+| 4 | 🐳 Docker | [Study order](03-Docker/README.md) | Containers, common commands, networking, container security |
 | 5 | ☸️ Kubernetes | [Study order](04-K8s/README.md) | Cluster setup, workloads, security, storage, networking, troubleshooting |
-| 6 | 🏗️ Terraform | [IaC security](05-Terraform/02-DevSecOps-Guidelines.md) | Securing infrastructure as code (no Terraform basics yet) |
-| 7 | ☁️ AWS | [AWS overview](AWS/README.md) | Core services and architecture for Solution Architect preparation |
-| 8 | 🧠 DevOps using AI | [Day-by-day plan](12-DevOps_Using_AI/01-Introduction.md) | Prompting, local LLMs with Ollama, AI agents, AI in CI/CD, AIOps |
+| 6 | 🏗️ Terraform | [Study order](05-Terraform/README.md) | Securing infrastructure as code (no Terraform basics yet) |
+| 7 | ☁️ AWS | [Study order](AWS/README.md) | Core services and architecture for Solution Architect preparation |
+| 8 | 🧠 DevOps using AI | [Day-by-day plan](12-DevOps_Using_AI/README.md) | Prompting, local LLMs with Ollama, AI agents, AI in CI/CD, AIOps |
 
 New to DevOps? Follow the table from top to bottom. Linux and Git come first because every later topic relies on them. AWS can be studied earlier: several labs use EC2 machines.
 
@@ -45,13 +45,13 @@ All Kubernetes notes are in [`04-K8s`](04-K8s/README.md), numbered in study orde
 
 ## 🎯 Interview Preparation
 
-- [Git questions](01-Git/03-Questionaire-Interview.md)
-- [Ansible questions](02-Ansible/02-Questionaire-Interview.md)
-- [AWS questions](AWS/10-Exam%20Prep%20&%20Misc/01-Interview-Questions.md)
+- [Git questions](01-Git/18-Interview-Questions.md)
+- [Ansible questions](02-Ansible/17-Interview-Questions.md)
+- [AWS questions](AWS/18-Interview-Questions.md)
 
 ## 🔐 DevSecOps Track
 
-Security notes for each tool: [Git](01-Git/02-DevSecOps%20in%20Git.md) → [Docker](03-Docker/05-DevSecOps-Docker.md) → [Kubernetes](04-K8s/55-DevSecOps-Kubernetes.md) → [Terraform](05-Terraform/02-DevSecOps-Guidelines.md)
+Security notes for each tool: [Git](01-Git/16-DevSecOps-Git.md) → [Docker](03-Docker/11-Container-Security.md) → [Kubernetes](04-K8s/55-DevSecOps-Kubernetes.md) → [Terraform](05-Terraform/01-IaC-Security-and-Terraform-Basics.md)
 
 ## 💻 Getting Started
 

@@ -13,10 +13,9 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 
 ## Where things are
 
-- `01-Introduction.md`: the main note, 31 sections from beginner to advanced.
-- `01-Introduction-Built-In-Functions.md`: list of built-in modules.
-- `02-Questionaire-Interview.md`: interview questions.
-- `03-` to `05-Use-Case-*.md`: manual logging, callback plugins, EC2 dynamic inventory.
+- Lessons `01-` to `17-`, in study order; `README.md` is the index.
+- `05-Modules.md` ends with a list of built-in modules. `12-Logging-Use-Cases.md` and `14-Dynamic-Inventory.md` contain the use cases.
+- `17-Interview-Questions.md`: interview questions.
 - `Assignments/`: five problems with solutions, building from a 3-node to a 5-node cluster.
 
 ## How to teach it
@@ -31,8 +30,8 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 
 Seen when this skill was written; confirm each still applies.
 
-- `03-Use-Case-1-Manual-Logging.md` says `mode: 'a'` makes `copy` append. It doesn't: `mode` sets file permissions. Add a correction using `lineinfile` or `blockinfile`. The last task is also mis-indented, and `//` is not a YAML comment.
-- `05-Use-Case-3` jumps from step 4 to step 6; check whether a step was lost. Its `group_vars` file name must match a group that `keyed_groups` really creates.
+- `12-Logging-Use-Cases.md` says `mode: 'a'` makes `copy` append. It doesn't: `mode` sets file permissions. Add a correction using `lineinfile` or `blockinfile`. The last task is also mis-indented, and `//` is not a YAML comment.
+- The EC2 use case in `14-Dynamic-Inventory.md` jumps from step 4 to step 6; check whether a step was lost. Its `group_vars` file name must match a group that `keyed_groups` really creates.
 - The use cases and assignments show YAML as indented text with no `yaml` fence. Use fences in what you add.
 - Molecule is mentioned but not taught, and `ansible-lint` is absent.
 - Assignments don't show how to verify the result or that a second run changes nothing.

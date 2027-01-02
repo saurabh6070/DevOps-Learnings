@@ -13,8 +13,8 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 
 ## Where things are
 
-- `AWS/01-*` to `AWS/08-*`: lessons by area. `AWS/README.md` is the index.
-- `AWS/10-Exam Prep & Misc/02-Teaching-Playbook.md`: the lesson pattern to follow here.
+- `AWS/01-*` to `AWS/18-*`: lessons in study order. `AWS/README.md` is the index.
+- `AWS/19-Teaching-Playbook.md`: the lesson pattern to follow here.
 - The EC2 and VPC lessons are the most complete; use them as the model for the others.
 - Folder names contain spaces and `&`. Quote every path.
 

@@ -13,8 +13,8 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 
 ## Where things are
 
-- `02-DevSecOps-Guidelines.md`: the only file. It covers IaC security, Checkov, Vault and a GitHub Actions demo.
-- `AWS/06-Containers & Automation/02-CloudFormation-and-Terraform.md` and the Terraform sections in other `AWS/` lessons: link to these for service examples.
+- Lessons `01-` to `05-`: IaC security, Terraform in Git, Checkov, Vault and a GitHub Actions demo. `README.md` is the index.
+- `AWS/12-CloudFormation-and-Terraform.md` and the Terraform sections in other `AWS/` lessons: link to these for service examples.
 
 ## How to teach it
 
@@ -28,13 +28,13 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 
 Seen when this skill was written; confirm each still applies.
 
-The fundamentals are missing, so this folder mostly needs new files. `01-` is free for the introduction the existing file assumes. Suggested order, one file per request unless asked for more:
+The fundamentals are missing, so this folder mostly needs new files. Number them from `06-`, and list the introduction first in the `README.md`, because the existing lessons assume it. Suggested order, one file per request unless asked for more:
 
-1. `01-Introduction.md`: why IaC, installation, first configuration, core workflow
-2. `03-`: variables, locals, outputs, data sources, expressions
-3. `04-`: state, remote backends, locking, drift, `import`
-4. `05-`: modules, `count` and `for_each`, lifecycle rules
-5. `06-`: environments, CI/CD, testing
+1. `06-Introduction.md`: why IaC, installation, first configuration, core workflow
+2. `07-`: variables, locals, outputs, data sources, expressions
+3. `08-`: state, remote backends, locking, drift, `import`
+4. `09-`: modules, `count` and `for_each`, lifecycle rules
+5. `10-`: environments, CI/CD, testing
 6. `Assignments/` and interview questions
 
 - Mention OpenTofu and Terraform's licence change briefly and neutrally.

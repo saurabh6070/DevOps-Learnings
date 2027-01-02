@@ -14,13 +14,13 @@ Read `.claude/teaching-standards.md` first. An approved map is the only exceptio
 ```
 NN-Tool/
 ├── README.md              study order and links
-├── Topicwise-Notes/       NN-Title.md, one lesson per topic
+├── NN-Title.md            one lesson per topic, all in this folder
 ├── Assignments/
-├── Interview-Questions.md
+├── images/                pictures, with specs in images/src/
 └── Manuscript/            added later by create-manuscript
 ```
 
-Create only the parts that have content. Keep existing folder names, such as `TopicWise-Notes` in `01-Git`, and leave files that already fit where they are. AWS already uses module folders; keep those and tidy inside them. `04-K8s` is one flat, numbered folder; keep it flat.
+Create only the parts that have content. Every topic folder, including `AWS` and `04-K8s`, is flat and numbered; keep it that way. Interview questions are a numbered lesson. Leave files that already fit where they are.
 
 ## 1. Map
 

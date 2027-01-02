@@ -41,7 +41,7 @@ python3 $V check   03-Docker                 # missing files, alt text, size, fo
 
 It needs Pillow. If that is missing, ask before installing it.
 
-For `03-Docker/04-Networking.md`, save `03-Docker/images/04-bridge-packet-flow.gif` with its spec in `03-Docker/images/src/04-bridge-packet-flow.json`. Start names with the note's number, and don't reuse a name that exists.
+For `03-Docker/08-Docker-Networking.md`, save `03-Docker/images/08-bridge-packet-flow.gif` with its spec in `03-Docker/images/src/08-bridge-packet-flow.json`. Start names with the note's number, and don't reuse a name that exists.
 
 Copy the closest file in `examples/`: `architecture.json`, `directory.json` or `flow.json`.
 

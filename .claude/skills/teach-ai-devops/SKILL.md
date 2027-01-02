@@ -13,7 +13,7 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 
 ## Where things are
 
-- `01-Introduction.md`: the day-by-day plan, nearly 4,000 lines, days 1 to 25. Find a day with `grep -n '^## 📅 Day'` and read that part.
+- `01-` to `25-`: one lesson per day; the lesson number is the day. `README.md` is the index.
 - `Mini-Projects/01-Local-AI-Analyser/`: a Python script that sends `logs.txt` to a local Ollama model. This is Day 14's project.
 
 ## How to teach it

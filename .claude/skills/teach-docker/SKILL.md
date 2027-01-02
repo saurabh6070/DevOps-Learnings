@@ -13,11 +13,10 @@ If the user named a topic or file, work on that. Otherwise pick the most valuabl
 
 ## Where things are
 
-- `01-Introduction.md`: the main note, 20 sections from virtualization to Swarm.
-- `02-Common-Commands.md`: command list, showing that containers are host processes.
-- `03-Miscelleneous.md`: `docker ps` failures, the containerd socket, `ss`.
-- `04-Networking.md`: Linux networking as groundwork for Kubernetes. It overlaps `04-K8s/33-Linux-Networking-Fundamentals.md`; carry corrections across.
-- `05-DevSecOps-Docker.md`: container security.
+- Lessons `01-` to `14-`, in study order; `README.md` is the index.
+- `07-Linux-Networking-Fundamentals.md`: groundwork for Kubernetes. It overlaps `04-K8s/33-Linux-Networking-Fundamentals.md`; carry corrections across.
+- `10-Resources-Logging-and-Troubleshooting.md`: includes `docker ps` failures, the containerd socket and `ss`.
+- `11-Container-Security.md`: container security.
 
 ## How to teach it
 
@@ -36,7 +35,7 @@ Seen when this skill was written; confirm each still applies.
 - `HEALTHCHECK` is described as self-healing. Plain Docker only marks a container unhealthy; restarting it needs Swarm or another orchestrator.
 - The Compose example has a top-level `version:` key, which current Compose ignores as obsolete.
 - `docker system prune --all` is said to clean volumes. It doesn't without `--volumes`; also warn how much it deletes.
-- The Trivy install in `05-DevSecOps-Docker.md` uses the deprecated `apt-key`.
+- The Trivy install in `11-Container-Security.md` uses the deprecated `apt-key`.
 
 ## Checking examples
 
